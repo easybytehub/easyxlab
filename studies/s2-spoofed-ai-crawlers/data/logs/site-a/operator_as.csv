@@ -14,11 +14,10 @@ site-a,DuckDuckBot,spoofed,0,17
 site-a,GPTBot,spoofed,0,529
 site-a,Google-Extended,spoofed,0,371
 site-a,Google-fetcher,spoofed,0,1
-site-a,Google-special,spoofed,0,4
-site-a,Googlebot,spoofed,0,822
+site-a,Googlebot,spoofed,0,821
 site-a,Meta-ExternalAgent,unverifiable,106,292
 site-a,MistralAI-User,spoofed,0,146
-site-a,OAI-SearchBot,spoofed,0,671
+site-a,OAI-SearchBot,spoofed,0,670
 site-a,Perplexity-User,spoofed,0,309
 site-a,PerplexityBot,spoofed,0,510
 site-a,YandexBot,spoofed,0,122

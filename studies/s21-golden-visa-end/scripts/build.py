@@ -17,6 +17,7 @@ Outputs (aggregates of public tables only):
 - data/fx_quarter.csv          ECB reference rates, quarterly averages (USD, GBP, CNY per euro)
 Requires xlrd (requirements.txt)."""
 import csv
+import datetime
 import glob
 import json
 import os
@@ -30,6 +31,9 @@ from s21lib import GROUPS, CODE_LABEL, province_code, sheet_quarter, qid  # noqa
 
 RAW = os.path.join(R, "data", "raw")
 OUT = os.path.join(R, "data")
+# Last-Modified header of table 1.6 and 1.7 in the release of 1 October 2026, keyed by table 1.6's SHA-256
+LAST_MODIFIED = {"1efd447a9ac38e8c252f48c7e6d65f344b85a7677a5986f6b85df9c15851c2cd":
+                 "Thu, 01 Oct 2026 06:48:35 GMT (table 1.6), 06:48:38 GMT (table 1.7)"}
 
 
 def num(v):
@@ -233,9 +237,11 @@ def main():
             n, v = n11[k], v31[k]
             w.writerow([q, c, "Spain" if c == "00" else CODE_LABEL[c], int(n), round(v, 1),
                         round(1000 * v / n, 1) if n else ""])
+    t16 = os.path.join(RAW, "mivau", "340101d0.XLS")
     srcinfo = {
-        "fetched": "2026-10-04",
-        "mivau_last_modified": "Thu, 01 Oct 2026 06:48:35 GMT (table 1.6), 06:48:38 GMT (table 1.7)",
+        # the day table 1.6 was downloaded (fetch.py writes the file then), in UTC
+        "fetched": datetime.datetime.fromtimestamp(os.path.getmtime(t16), datetime.timezone.utc).date().isoformat(),
+        "mivau_last_modified": LAST_MODIFIED.get(sha(t16), "not recorded for this release"),
         "files": {os.path.relpath(p, R): sha(p) for p in sorted(glob.glob(os.path.join(RAW, "*", "*.XLS")))},
         "identity_failures_live_table_1_6": len(bad),
         "provisional_quarters": sorted(prov),

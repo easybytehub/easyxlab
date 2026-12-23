@@ -138,6 +138,9 @@ def main():
         S.put("d", ("mct", i), r["dwellings_outside_all_zones_centroid_in_envelope"])
         S.put("b", ("g", i, "in"), r["gva_buildings_with_dwellings_in_footprint"]); S.put("d", ("g", i, "in"), r["gva_dwellings_in_footprint"])
         S.put("d", ("g", i, "out"), r["gva_dwellings_outside_all_zones"])
+        S.put("d", ("mfp", i), r["dwellings_outside_all_zones_footprint_on_grid"])
+        S.put("d", ("gct", i), r["gva_dwellings_outside_all_zones_centroid_in_envelope"])
+        S.put("d", ("gfp", i), r["gva_dwellings_outside_all_zones_footprint_on_grid"])
         for v in ("b", "d"):
             S.eq(v, ("m", i, "in"), [("c", i, s, bd) for s in S5 for bd in B3])
             S.eq(v, ("m", i, "out"), [("c", i, OUT, bd) for bd in B3])
@@ -145,10 +148,11 @@ def main():
         S.eq("d", ("m", i, "b1724out"), [("c", i, OUT, "2017-2024")])
         for num, den in (("dwellings_outside_all_zones", "dwellings_in_extent"),
                          ("dwellings_outside_all_zones_centroid_in_envelope", "dwellings_in_extent"),
-                         ("gva_dwellings_outside_all_zones", "gva_dwellings_in_footprint")):
-            sh = {"dwellings_outside_all_zones": "share_outside_all_zones",
-                  "dwellings_outside_all_zones_centroid_in_envelope": "share_outside_centroid_in_envelope",
-                  "gva_dwellings_outside_all_zones": "gva_share_outside_all_zones"}[num]
+                         ("gva_dwellings_outside_all_zones", "gva_dwellings_in_footprint"),
+                         ("dwellings_outside_all_zones_footprint_on_grid", "dwellings_in_extent"),
+                         ("gva_dwellings_outside_all_zones_centroid_in_envelope", "gva_dwellings_in_footprint"),
+                         ("gva_dwellings_outside_all_zones_footprint_on_grid", "gva_dwellings_in_footprint")):
+            sh = num.replace("dwellings_outside_all_zones_", "share_outside_").replace("dwellings_outside", "share_outside")
             if r[sh] != "" and ("<5" in (r[num], r[den]) or r[num] == "" or r[den] == ""):
                 bad.append(f"municipalities.csv: {i} {sh} published although a count is suppressed")
     # 3. extent comparison
@@ -246,6 +250,10 @@ def main():
     pc = sens[("all", "fp", "envct", "dwellings")]
     S.put("d", ("mctt",), pc["n_outside_all_zones"])
     S.eq("d", ("mctt",), [("mct", i) for i in munis])
+    for tag, key in (("mfp", ("all", "fp", "fp", "dwellings")), ("gct", ("gva_footprint", "fp", "envct", "dwellings")),
+                     ("gfp", ("gva_footprint", "fp", "fp", "dwellings"))):
+        S.put("d", (tag + "t",), sens[key]["n_outside_all_zones"])
+        S.eq("d", (tag + "t",), [(tag, i) for i in munis])
     pa = sens[("all", "fp", "envfp", "all buildings")]
     S.put("a", ("pat",), pa["n_in_extent"])
     S.eq("a", ("pat",), [("ut", u) for u in uses])

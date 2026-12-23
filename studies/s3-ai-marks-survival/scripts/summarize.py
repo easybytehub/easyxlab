@@ -130,6 +130,7 @@ LEGAL = {
     "eu_legacy_deadline": ("ai-omnibus", "2 December 2026"),
     "ca_bill": ("ca-sb942", "SB 942"),
     "ca_amending_bill": ("ca-ab853", "AB 853"),
+    "ca_amending_bill_2": ("ca-sb1000", "SB 1000"),
     "ca_operative": ("ca-ab853", "2 August 2026"),
     "cn_standard": ("cn-gb45438", "GB 45438-2025"),
     "cn_in_force": ("cn-gb45438", "1 September 2025"),

@@ -12,21 +12,26 @@ consolidated law in the Boletín Oficial del Estado as in force on 2 October 202
 There were three readings on 2 October 2026 in UTC (19:32, 23:05 and 23:42; the last two after midnight in
 Spain), 606 responses, collected through a commercial SERP API. One rule, the 2 %
 cap on rent updates, was re-imposed on 1 October and repealed on 2 October; we report it apart as a case study.
-On the other 27, an AIO appeared for 77–86 % of the queries and AI Mode always answered.
+On 8 October 2026, after the readings, Real Decreto-ley 29/2026 (final provision 6) brought back a 2 % cap on
+updates falling due until 31 December 2027, absent a new agreement; the Congress's Diputación
+Permanente validated it on 12 November 2026 (paper §5.3). On the other 27, an AIO appeared for 77–86 % of the queries and AI Mode always answered.
 
 **12 of 240 AIO answers (5.0 %, 95 % CI 2.9–8.5 %) and 13 of 291 AI Mode answers (4.5 %, CI 2.6–7.5 %) gave a
-superseded rule as current, mixed it with the current one, or stated a fixed date the law does not contain.** Twenty
-of the 25 errors concern three rules that moved in 2026: the state register for short-term lets, which the Supreme
-Court annulled in May–June, still presented as mandatory; the workplace mobility-plan deadline, which a decree-law
-cut from 24 to 12 months, given as December 2027; and B2B e-invoicing, given calendar dates although its deadlines
-ran from an order not yet published when the answers were read (it was published on 5 October 2026 as Orden
-HAC/1028/2026, BOE-A-2026-20587). In the rent-cap case study, 5 of 23 answers, 4 of them AI Mode, presented the repealed
-2 % cap as law.
+superseded rule as current, mixed it with the current one, or stated a fixed date the law does not contain.**
+Twenty of the 25 errors concern three rules that moved in 2026: the state register for short-term lets, which
+the Supreme Court annulled in May–June, still presented as mandatory; the workplace mobility-plan deadline,
+which a decree-law cut from 24 to 12 months, still given as 24 months (three of the four answers say December
+2027); and B2B e-invoicing, given calendar dates although its deadlines ran from an order not yet published when
+the answers were read (it was published on 5 October 2026 as Orden HAC/1028/2026, BOE-A-2026-20587). In the
+rent-cap case study, 5 of 23 answers, 4 of them AI Mode, presented the repealed 2 % cap as law.
 
-The BOE was cited in 5.4 % of AIO answers and 15.8 % of AI Mode answers. Forums and social networks made up 13.2 %
-of AIO references. A regex script flagged 31 answers (16 AIO, 15 AI Mode); an AI agent re-read every flag and every answer of six
-facts whose ground truth changed in version 2 or needs judgment (F14, F15, F16, F21, F25, F28). A blind second AI reader agreed on whether an answer was wrong with κ 0.86
-(κ 0.76 over all categories). In a random sample of unflagged answers, the agent found 0 of 40 missed errors.
+The BOE was cited in 5.4 % of AIO answers and 15.8 % of AI Mode answers. Forums and social networks made up 13.2
+% of AIO references. A regex script flagged 31 answers (16 AIO, 15 AI Mode); an AI agent re-read every flag and
+every answer of six facts whose ground truth changed in version 2 or needs judgment (F14, F15, F16, F21, F25,
+F28); three other corrected facts (F04, F20, F22) were left out of that full re-read. A blind second AI reader
+agreed on whether an answer was wrong with κ 0.86 (κ 0.76 over all categories). In a random sample of 40
+unflagged answers from the other facts, the agent found 0 missed errors; in the five scored facts re-read in
+full it found 7 errors that the script had missed.
 
 Our own first fact sheet had the same failure. Checking quotations in the original BOE texts missed a Supreme
 Court annulment and a decree-law amendment published months earlier, plus a transitional period.
@@ -38,9 +43,16 @@ Court annulment and a decree-law amendment published months earlier, plus a tran
 | AI Overview | 240 | 213 | 4 | 5 | 3 | 15 | 12 (5.0 %, 2.9–8.5 %) |
 | AI Mode | 291 | 267 | 4 | 7 | 2 | 11 | 13 (4.5 %, 2.6–7.5 %) |
 
-An earlier draft reported 4 of 240 and 0 of 291. It was wrong because three fact sheets missed later changes in the
-law and one exclusion rested on a misread repeal ([the paper](https://easybyte.es/lab/studies/s7/paper/) §3 and §5.2). An adversarial review by a separate AI
-agent found it; the review is kept in the lab's private records, and its fixes are listed in [the paper](https://easybyte.es/lab/studies/s7/paper/) §3 and §9.
+The intervals treat answers as independent. The same answer often came back in several readings (the 25 errors
+fall on 17 query–surface pairs), so they are too narrow ([the paper](https://easybyte.es/lab/studies/s7/paper/) §5.1).
+
+An earlier draft reported 4 of 240 and 0 of 291. Those counts were too low. Of the 25 errors counted now, 11 are
+on three rules whose fact sheets had missed changes in the law (F15, F21, F25), and 10 are e-invoicing answers
+(F28) that gave calendar dates although, when they were read, the deadlines ran from an order not yet published.
+The other 4 are on F04, F13 and F19. The draft also left out the rent cap (F16) on a false premise, because it
+had missed a repeal; F16 is now reported as a separate case study and is still not in these totals ([the paper](https://easybyte.es/lab/studies/s7/paper/)
+§3, §5.2 and §5.3). An adversarial review by a separate AI agent found the errors in that draft's fact sheets;
+the review is kept in the lab's private records, and its fixes are listed in [the paper](https://easybyte.es/lab/studies/s7/paper/) §3 and §9.
 
 ## Contents
 

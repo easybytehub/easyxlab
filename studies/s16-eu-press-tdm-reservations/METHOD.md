@@ -3,7 +3,7 @@
 *EasyxLab · study S16 · method frozen 2026-10-03 before the main collection (sha256 and time in the private status file; deviations are logged at the end of this file)*
 
 > Freeze trail: EasyxLab keeps the frozen text (sha256 `875ec0afcf1de846d252022ed8334bdac38d83d30259d6f427e9056ecc92c6ea`,
-> 2026-10-03 11:18 UTC). This file differs from it only in the passages marked *[after the freeze]* and in the
+> 2026-10-03 11:18 UTC). This file differs from it only in the passages marked *[after the freeze]* or "after D6"/"after deviation D6" and in the
 > Deviations section, which then read "(none yet)". Corrections of fact are marked; changes of rule are deviations.
 
 ## 1. Question
@@ -65,7 +65,8 @@ for countries with n ≥ 30. Country bands: **large** (n ≥ 100),
 
 - Every request goes through one helper. For every host, `robots.txt` is fetched first (HTTPS,
   then HTTP if HTTPS fails) and parsed with the RFC 9309 parser of EasyxLab study S8
-  (`scripts/robots9309.py`, copied unchanged). Every other URL — `/.well-known/tdmrep.json`, the
+  (`scripts/robots9309.py`, copied unchanged). *[after the freeze: S8 was withdrawn on
+  14 October 2026; the parser is in this study's `scripts/`]* Every other URL — `/.well-known/tdmrep.json`, the
   home page, `/llms.txt`, and every redirect hop — is requested only if that host's `robots.txt`
   allows it for our product token `EasyxLab-research`. 4xx on `robots.txt` = no restriction;
   5xx, timeouts or network errors = complete disallow (RFC 9309 s. 2.3.1.4): nothing else is
@@ -76,7 +77,7 @@ for countries with n ≥ 30. Country bands: **large** (n ≥ 100),
   `robots.txt` alone (a lower bound: its TDMRep file, headers and `<meta>` are unknown).
 - User-Agent `EasyxLab-research/0.1 (+https://easybyte.es/lab/; contact@easybyte.es)`; at most one
   request per second per host; at most 8 resource fetches per host; 15 s timeout. *[after the freeze, correction: a fetch can take several requests through redirects; the most requests any host
-  received was 10, an official gazette later excluded under D6]*
+  received was 10, at two official gazettes later excluded under D6]*
 - *[after the freeze, D5]* **What we read, and why a purpose-specific notice is not a prohibition of
   this reading** (decision of the study's coordinating AI agent): beyond `robots.txt` we read only the channels a site declares for
   machines (`/.well-known/tdmrep.json`, the response headers and `<meta>` elements of the home page,
@@ -162,7 +163,7 @@ Raw `robots.txt` bodies and documents stay in `data/raw/` (not published).
 | Provider documentation | 14 hosts (`data/sources_manifest.csv`) | pages, where robots.txt allows | 1 req/s | short quotes only |
 | Press sites | 1,511 frame hosts | robots.txt, then declared policy channels only | 1 req/s per host | robots.txt and comment prohibitions obeyed (s. 3) |
 
-All requests: User-Agent `EasyxLab-research/0.1 (+https://easybyte.es/lab/; contact@easybyte.es)`,
+All requests of the 2026-10-03 collection: User-Agent `EasyxLab-research/0.1 (+https://easybyte.es/lab/; contact@easybyte.es)`,
 through `scripts/politefetch.py`. EasyxLab's lab-wide rule of 3 October 2026 treats `robots.txt` as
 binding at the legal minimum. S16 keeps the stricter rule of s. 3 on purpose, because its subject is
 those reservations.
@@ -170,18 +171,20 @@ those reservations.
 ## Deviations (logged after the freeze)
 
 **D1 — a redirect hop to a third host before its `robots.txt` (scan, 2026-10-03).** The
-`robots.txt` of two frame hosts redirected to a single-sign-on host of their publishing platform
-(`sso.worldoftulo.com`). The helper followed `robots.txt` redirects without checking the new
-host (RFC 9309 s. 2.3.1.2 asks crawlers to follow them), so 7 requests reached that host before
+`robots.txt` of one frame host (www.kotimaa.fi) redirected to a single-sign-on host of its publishing
+platform (`sso.worldoftulo.com`). The helper followed `robots.txt` redirects without checking the new
+host (RFC 9309 s. 2.3.1.2 asks crawlers to follow them), so 4 requests reached that host before
 its own `robots.txt` was read. That host answers 404 for `/robots.txt` (no restriction), and the
-two frame hosts ended as "robots.txt unreachable" (redirect loop) or were read normally. The code
+frame host ended as "robots.txt unreachable" (redirect loop). The home page of a second frame host
+(www.dagensjuridik.se) redirected to the same host later, after its `robots.txt` had been read; those 2
+requests are not a breach (the figure given here before 2026-12-22, 7, counted them and that `robots.txt`). The code
 now checks every cross-host hop, including those of a `robots.txt` fetch
 (`politefetch.get`). Found by `scripts/audit_requests.py` (`data/request_audit.json`).
 
 **D0 — the scouting pilot (before the study).** The pilot that proposed S16 read the home pages
 of up to 14 hosts whose `robots.txt` comments prohibit "the use of programs or robots". Those
-requests breached the access rule this study adopted. The pilot's records were deleted with its
-scratch and nothing from them is used.
+requests breached the access rule this study adopted. The pilot's report says that its records were deleted with its
+scratch; no figure of this study uses them.
 
 **D2 — comment detector version 2 and deleted data (after the scan, before any analysis).**
 Reading the audit sample showed that detector v1 missed natural-language prohibitions when the
@@ -191,8 +194,8 @@ words, and in the phrasing "is not to be used … programs or robots". Version 2
 (`nlcomments.VERSION = 2`) fixes these three points and nothing else. Because the frozen access
 rule says no request beyond `robots.txt` to such hosts, the D2 step (now in `scripts/apply_detectors.py`) re-ran the
 detectors over the stored `robots.txt` bodies (no new request) and **deleted** the TDMRep-file,
-home-page and `llms.txt` data of the **92 hosts** that v2 newly flags; they had received **245
-requests** beyond `robots.txt` (`data/deviation_d2.json`). They are classified on `robots.txt`
+home-page and `llms.txt` data of the **92 hosts** that v2 newly flags; 80 of them had received **245
+requests** beyond `robots.txt` (`data/deviation_d2.json`), and the other 12 disallow the whole site. They are classified on `robots.txt`
 alone, like the 135 hosts v1 had already stopped at. These 245 requests breached the study's own
 access rule. Their response status was also removed from the request log; URL and time are kept as
 the accountability record. 26 of the 92 are not general prohibitions under D5 and were re-read in
@@ -260,11 +263,44 @@ study's own access rule. Detector v4 (`nlcomments.VERSION = 4`) changes exactly 
   kristeligt-dagblad.dk's reservation flag).
 
 Applied to the stored bodies, v4 changes the status of exactly these 25 hosts. Every field beyond
-`robots.txt` of the 24 was deleted from `data/`, and the response status of the 72 requests was
+`robots.txt` of the 24 was deleted from `data/` (*[correction, 2026-12-23]* from the private file
+`data/raw/rescan_d5.jsonl` only on that date), and the response status of the 72 requests was
 removed from the log, keeping URL and time. The 24 are classified on `robots.txt` alone
 (`data/deviation_d7.json`). Fully read sites go from 1,380 to 1,356.
 
 **D8 — headline denominator (found by the third review, logged 2026-10-05).** The frozen rule (§5)
 puts the 1,510 sites that answered for `robots.txt` in the headline denominator. We headline the
-1,356 sites read in full instead, because the 154 read on `robots.txt` alone have unknown TDMRep,
+1,356 sites read in full instead, because the 154 classified on `robots.txt` alone have unknown TDMRep,
 headers and `<meta>`. Under the frozen denominator the agnostic count is at least 110 of 1,510 (7.3%).
+
+**D9 — www.ici.fr (found by an independent AI review, 2026-12-22).** Its comments say, in a list, "No scraping,
+crawling, or systematic extraction of content", with no purpose named, after "like a human person, not a bot".
+We read that line as a general prohibition (s. 3); other lines of the list name AI purposes. Detectors v1–v4 had no
+pattern for "No" + noun. The scan read its TDMRep file, home page and `llms.txt` (3 requests, 2026-10-03
+11:21 UTC), in breach of the access rule. Every field beyond `robots.txt` was deleted from `data/`, the response
+status of those requests was removed from the log, and the site is classified on `robots.txt` alone
+(`data/deviation_d9.json`). Versions of `data/records.csv` published up to and including 2026-12-22 contain those fields.
+Detector v5 (`nlcomments.VERSION = 5`) adds two wordings: "No" + noun ("No scraping", "no AI training") and
+"may not be used". Applied to the stored bodies, it changes three frame hosts: www.ici.fr, and the
+reservation flag of pov.international ("Our articles may not be used to train AI models") and www.nd.nl ("no
+AI training"). A keyword search of the comments v4 left unflagged found no other general prohibition. Comments that
+only describe the rule below them ("Block any non-specified AI crawlers …", 4 Italian sites) stay unflagged, as
+section labels do. The builder agent's audit labels, written before D5, mark www.rd.nl as a general prohibition; under
+D5 its notice is purpose-specific. Its `robots.txt` disallows the whole site, so nothing else was requested. Fully read sites go from 1,356 to 1,355 and the headline from 99 (7.3%) to 98 (7.2%);
+sites classified on `robots.txt` alone go from 154 to 155, the all-site minimum from 110 (7.3%) to 109 of 1,510
+(7.2%), and the frozen-rule sensitivity from 93 of 1,282 (7.3%) to 92 of 1,281 (7.2%). D5 and D8 above give
+the figures before this correction.
+
+**Clarification — what "read in full" covers (2026-12-22).** The rule "4xx on `robots.txt` = no restriction" (s. 3)
+governs access. It does not say what a refused file contains. In the classification a channel that answered 403,
+406, 429 or 202 with a challenge page counts as "no reservation" without having been seen. `data/summary.json`
+(`channel_answers`) counts those cases, and `data/records.csv` now carries the status of the TDMRep file.
+
+**Correction — what was removed and what remains (2026-12-23).** D2, D4, D7 and D9 say that what was read beyond
+`robots.txt` was deleted. That holds for the files of this study: `data/records.csv`, the scan file and the request log,
+and since 2026-12-23 also `data/raw/rescan_d5.jsonl`, which had kept those fields for the 24 D7 sites, and
+`data/deviation_d5.json`, which named the D7 site whose home page redirected to `login.mediahuis.com`. It does not hold for
+older copies. Private ones still contain the D7 fields of that re-scan file; the D9 fields of the scan file, the request log and
+`data/records.csv`; and single results for sites of D0, D4 and D7 in the review notes, the status file and the pilot's
+report. Published versions of `data/records.csv` up to and including 2026-12-22 contain the D9 fields (see D9), and published versions of
+`data/deviation_d5.json` before 2026-12-23 that name.

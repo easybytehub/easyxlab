@@ -2,7 +2,8 @@
 """S12: assert every headline number of README.md (and paper.md, when present) against data/.
 
 Each number is recomputed from the published files in data/ (province_quarter.csv, districts.csv,
-cgpj_notes.csv, tests.csv, h5_years.csv, dq_summary.json, pooled_model.json, summary.json), formatted
+cgpj_notes.csv, tests.csv, h5_years.csv, dq_summary.json, pooled_model.json, summary.json and, for the
+out-of-sample test, q2_2026.json), formatted
 the way the text writes it, and searched for in each document (whitespace, including line breaks,
 collapsed). The verdict of each hypothesis must appear in its row of the results table. A missing
 paper.md is not an error: only README.md is checked then. Exit 1 on any mismatch.
@@ -178,6 +179,75 @@ tests = {r["test"]: r for r in load("tests.csv")}
 for k in ("H1a", "H1b", "H2", "H3", "H4"):
     if abs(float(tests[k]["b"]) - S[k]["b"]) > 1e-5 * max(1.0, abs(S[k]["b"])):  # CSV keeps 6 significant digits
         bad.append(f"summary.json and tests.csv disagree on {k}")
+
+# 8. The out-of-sample test on the Q2-2026 release (data/q2_2026.json, from scripts/q2.py) --------
+from datetime import datetime  # noqa: E402
+
+Q = load("q2_2026.json")
+t, rv, lev, yoy = Q["test"], Q["revisions"], Q["national_level"], Q["national_yoy_2026Q2"]
+if not Q["out_of_sample"]:
+    bad.append("q2_2026.json: the release is not out-of-sample, but the text says it was published after the freeze")
+pub = datetime.fromisoformat(Q["published_utc"])
+need("Q2-2026 published", f"The CGPJ published Q2-2026 on {pub.day} {pub:%B} {pub.year}")
+need("b3' (Q2-2026)", f"b3′ = {coef(t['b'])}")
+need("b3' one-sided p", f"one-sided p = {pv(t['p_one_sided'], 3)}")
+need("b3' permutation p", f"permutation p = {pv(t['p_perm'], 3)}")
+lo = minus(f"{t['ci95_low']:.2f}")
+need("b3' 95% interval", f"95% interval {lo} to {coef(t['ci95_high'])}")
+need("b3' SE and n", f"HC3 SE {t['se_hc3']:.2f}, {t['n']} provinces")
+need("Q2 classification", f"formal reading: {Q['classification']}")
+if any(Q["conditions"].values()):
+    bad.append(f"the text says neither rule is met, but q2_2026.json has {Q['conditions']}")
+if Q["h1a_verdict"] == "supported":
+    bad.append("the text reads b3' as a replication check, but H1a is supported")
+need("Q2 reading", "replication check")
+spec = load("predictions_q2_2026_spec.json")
+need("persistent threshold", f"−b3/2 = {-spec['b3_H1a'] / 2:.2f}", ("paper.md",))
+rm = Q["rmse"]
+need("RMSE transient", f"transient set scores {rm['pred_dev_transient']:.3f}", ("paper.md",))
+need("RMSE persistent", f"persistent set {rm['pred_dev_persistent']:.3f}", ("paper.md",))
+need("RMSE from H1a", f"estimate scores {rm['pred_dev_transient_h1a']:.3f}", ("paper.md",))
+need("scored provinces", f"of the {Q['n_scored']} provinces", ("paper.md",))
+if len(Q["not_scored"]) != 9:
+    bad.append(f"the paper says nine provinces are not scored; q2_2026.json lists {len(Q['not_scored'])}")
+need("not scored", "Nine provinces fail the count rule", ("paper.md",))
+need("Q1-2026 revision", f"from {num(rv['national']['locked'])} to {num(rv['national']['q2_release'])}")
+need("Q1-2026 revision, share", pct(rv["national"]["rel_change"]), ("paper.md",))
+if rv["national"]["flag"] or rv["provinces_flagged"]:
+    bad.append("the text says no revision meets the reporting rule, but q2_2026.json flags one")
+w = rv["watched"]
+need("Gipuzkoa revision", f"Gipuzkoa goes from {num(w['GIPUZKOA']['locked'])} to {num(w['GIPUZKOA']['q2_release'])}", ("paper.md",))
+for prov, label in (("ASTURIAS", "Asturias"), ("CASTELLON", "Castellón")):
+    if w[prov]["q2_release"] != w[prov]["locked"]:
+        bad.append(f"the paper says {label} is unchanged, but q2_2026.json revises it")
+    need(f"{label} Q1-2026", f"{label} ({num(w[prov]['locked'])})", ("paper.md",))
+h = Q["h1a_q2_vintage"]
+need("H1a on the Q2 vintage", f"gives {coef(h['b'])} (one-sided p {pv(h['p_one_sided'], 3)}, permutation p {pv(h['p_perm'], 3)})", ("paper.md",))
+nd = Q["release_notes"]["release_2026T2.xlsx"]["note_sheets"]["Nota falta datos"]
+need("Q2 note sheet", f"«{nd[0]}»", ("paper.md",))
+need("Q2 district without data", f"«{nd[1]}»", ("paper.md",))
+if len(nd) != 2:
+    bad.append(f"the paper quotes one district without data; the note sheet has {nd[1:]}")
+need("P-TOT Q2-2026 vs Q2-2025", f"{num(lev['P-TOT']['2026Q2'])} in Q2-2026, against {num(lev['P-TOT']['2025Q2'])}")
+need("P-TOT Q2-2026 year on year", pct(yoy["P-TOT"]), ("paper.md",))
+need("SC Q2-2026", f"received {num(lev['SC-REC']['2026Q2'])} evictions ({pct(yoy['SC-REC'])} on Q2-2025) and completed "
+     f"{num(lev['SC-POS']['2026Q2'])} ({pct(yoy['SC-POS'])})", ("paper.md",))
+need("SC receipts, Q2-2026 year on year", f"{pct(yoy['SC-REC'])} year on year")
+for doc, text in docs.items():  # the Q2-2026 rise left no ground for reading Q1-2026 as a rebound (2026-10-19)
+    if doc != "root row" and "rebound" in text:
+        bad.append(f"{doc} still reads the receipts of Q1-2026 as a rebound")
+if not all(lev[k]["2026Q2"] > lev[k]["2026Q1"] for k in ("SC-REC", "SC-POS")):
+    bad.append("the paper says the common services stayed above their Q1-2026 level, but q2_2026.json disagrees")
+ps = S["q2_2026"]["p_tot_series"]  # the ordering of low quarters in the Q2-2026 series (summarize.py)
+if not (ps["quarters_below_2026Q2"] == 2 and ps["lowest_excl_2020Q2_2026Q1_2026Q2_label"] == "2025Q3"):
+    bad.append(f"the text puts Q2-2026 third lowest and Q3-2025 next; summary.json q2_2026.p_tot_series says {ps}")
+need("next lowest after Q1-2026", f"is the next lowest ({num(ps['levels']['2026Q2'])}), then Q3-2025 ({num(ps['levels']['2025Q3'])})",
+     ("README.md",))
+need("Q2-2026 in the record section", f"Q2-2026, with {num(ps['levels']['2026Q2'])}", ("paper.md",))
+for doc, text in raw_docs.items():
+    rows = [ln for ln in text.splitlines() if ln.startswith("| H6 |")]
+    if len(rows) != 1 or "not read" not in rows[0] or Q["classification"] not in rows[0]:
+        bad.append(f"{doc}: results-table row for H6 missing, or not «not read» with «{Q['classification']}»")
 
 if bad:
     print("\nFAILED:")

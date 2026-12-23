@@ -108,7 +108,7 @@ add(id="ES-08", publisher="MIVAU, OVS", document="Boletín Especial Vivienda Soc
     ref_year="2023 (ECV 2023)", value="3.3", unit="% of households", concept="B", cited_source="INE, Encuesta de Condiciones de Vida 2023",
     quote="Si se considera el parque de vivienda en alquiler social en sentido amplio, más allá del parque de titularidad pública, se puede estimar que éste representa un 3,3% del parque de viviendas principales u hogares en España",
     raw="ovs/OVS_boletin_especial_vivienda_social_2024.pdf", url=OVS24, locator="Introducción, p. 4; Tabla 2.1",
-    notes="Tabla 2.1: «En el caso de España el porcentaje de alquiler social se ha estimado a partir de la Encuesta de condiciones de vida del INE, correspondiéndose con la categoría de alquiler inferior al precio de mercado».")
+    notes="Tabla 2.1: «En el caso de España el porcentaje de alquiler social se ha estimado a partir de la Encuesta de condiciones de vida del INE, correspondiéndose con la categoría de alquiler inferior al precio de mercado». The table prints 596,693 social rental dwellings for Spain beside the 3.3%.")
 add(id="ES-09", publisher="Gobierno de España (BOE)", document="Real Decreto 326/2026, Plan Estatal de Vivienda 2026-2030, preamble", doc_date="2026-04-22",
     ref_year="not stated (2023: traced to OVS 2024, ES-06)", value="318,000", unit="dwellings", concept="A", cited_source="",
     quote="el parque de vivienda de titularidad pública, de ámbito autonómico y municipal, apenas alcanza las 318.000 viviendas, lo que ofrece cobertura a alrededor del 1,7 % de los hogares",
@@ -169,7 +169,7 @@ add(id="ES-19", publisher="European Commission", document="SWD(2025) 209, 2025 C
 add(id="ES-20", publisher="European Commission", document="SWD(2025) 209, 2025 Country Report - Spain", doc_date="2025-06-04",
     ref_year="not stated", value="3.3", unit="% (base not stated)", concept="B", cited_source="Provivienda, Observatorio de Vivienda (footnote 242)",
     quote="Spain’s social housing stock is among the lowest in Europe (3.3% vs 8% EU average)",
-    raw="eu/52025SC0209", url=eurlex("52025SC0209"), locator="Annex 11 (also in the executive summary)",
+    raw="eu/52025SC0209", url=eurlex("52025SC0209"), locator="Annex 11 (also in the main text, in other words)",
     notes="3.3% and 8% match the OVS 2024 broad figure and its EU-27 average (ES-08, EU-02); we could not check what Provivienda cites, because its page is behind a CAPTCHA. The same document also uses 1.5% vs 9% (ES-19).")
 add(id="ES-21", publisher="Council of the EU", document="Council Recommendation of 8 July 2025 on the economic, social, employment, structural and budgetary policies of Spain", doc_date="2025-07-08",
     ref_year="not stated", value="1.5", unit="% of total dwellings (as stated)", concept="G", cited_source="«According to the Bank of Spain»",
@@ -179,7 +179,7 @@ add(id="ES-22", publisher="European Commission", document="SWD(2026) 209, 2026 C
     ref_year="not stated", value="318,000 (1.5-1.7%)", unit="dwellings / % of households", concept="A", cited_source="",
     quote="There are over 318 000 publicly owned rental dwellings, covering only 1.5-1.7% of households",
     raw="eu/52026SC0209", url=eurlex("52026SC0209"), locator="Annex on housing (footnotes 335-337)",
-    notes="Same paragraph: 197,000 regional and 121,000 municipal (= OVS 2024), and «Broader estimates that include all protected or regulated housing (rental and sale) ( 336 ) raise the share to around 2.5-3.4% of the total social housing stock. This remains well below the EU average of 6-7%.»")
+    notes="Same paragraph: 197,000 regional and 121,000 municipal (= OVS 2024), and «Broader estimates that include all protected or regulated housing (rental and sale) ( 336 ) raise the share to around 2.5-3.4% of the total social housing stock. This remains well below the EU average of 6-7%.» The main text puts the same range over another base: «representing just 1.5–1.7% of the total housing stock and far below the EU average of 6–7%». Over all dwellings (27.0 million, 2024) 318,000 is 1.2%.")
 add(id="ES-23", publisher="European Commission", document="SWD(2026) 209, 2026 Country Report - Spain", doc_date="2026-06-03",
     ref_year="not stated", value="2.5-3.4", unit="% (base not stated)", concept="F", cited_source="footnote 336: art. 3 of Ley 12/2023 (a definition, not a data source)",
     quote="raise the share to around 2.5-3.4% of the total social housing stock",
@@ -214,7 +214,7 @@ add(id="ES-29", publisher="Banco de España", document="Informe Anual 2023, cap.
     raw="bde/InfAnual_2023_Cap4.pdf", url=BDE23, locator="Cap. 4, section on public measures",
     notes="A pipeline of State-side programmes (available or in development), not a count of State-owned dwellings.")
 add(id="ES-30", publisher="CASA 47 (Entidad Estatal de Vivienda, formerly SEPES)", document="Web page «Traspaso vivienda y suelo» (Acuerdo del Consejo de Ministros de 1 de julio de 2025)", doc_date="2025-07-01",
-    ref_year="2025", value="40,000", unit="dwellings (identified for transfer from Sareb)", concept="I", cited_source="information provided by Sareb",
+    ref_year="2025", value=">40,000", unit="dwellings (identified for transfer from Sareb)", concept="I", cited_source="information provided by Sareb",
     quote="se han identificado de forma preliminar más de 40.000 viviendas y cerca de 2.400 suelos",
     raw="casa47/traspaso-vivienda-y-suelo.html", url="https://www.casa47.es/traspaso-vivienda-y-suelo", locator="Incorporación de viviendas y suelos de Sareb",
     notes="Dwellings to be transferred from Sareb to the State entity; a planned addition, not a stock count.")

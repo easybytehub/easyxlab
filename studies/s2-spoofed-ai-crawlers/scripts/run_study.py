@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Runs the whole S2 pipeline. The mapping from public labels (site-a, site-b, site-c) to
+"""Runs the S2 pipeline, except the prior-work search (prior_work.py); the edge pass runs only if
+$S2_CF_ENV names an env file with the Cloudflare token. The mapping from public labels (site-a, site-b, site-c) to
 real domains and log files is private: it is read from private/sites.json, or from the file
-named in $S2_SITES. Nothing in the outputs carries a domain name."""
+named in $S2_SITES. Nothing it writes outside data/raw/ (git-ignored)
+carries a domain name."""
 import json, os, subprocess, sys
 from pathlib import Path
 
@@ -11,7 +13,8 @@ withhold = Path(os.environ.get("S2_WITHHOLD_ASNS", ROOT / "private" / "withhold-
 excl = ROOT / "data" / "raw" / "exclude-ips.txt"
 cache = ROOT / "data" / "raw" / "cache"
 tool = [sys.executable, str(ROOT / "scripts" / "ai_bot_verify.py")]
-common = ["--cache-dir", str(cache), "--exclude-ip-file", str(excl), "--withhold-asn-file", str(withhold)]
+common = ["--cache-dir", str(cache), "--exclude-ip-file", str(excl), "--withhold-asn-file", str(withhold),
+          "--lookups", str(ROOT / "data" / "raw" / "lookups.json")]  # DNS and ASN answers, rebuilt 2026-12-22 (METHOD §8)
 for label, s in sites.items():
     log = str(ROOT / s["log"])
     subprocess.run(tool + [log, "--site", label, "--asn", "--out", str(ROOT / "data" / "logs" / label)] + common, check=True)
@@ -27,4 +30,5 @@ if env_file:
                     "--cache-dir", str(cache), "--exclude-ip-file", str(excl),
                     "--withhold-asn-file", str(withhold)], check=True, stdout=subprocess.DEVNULL)
 subprocess.run([sys.executable, str(ROOT / "scripts" / "aggregate.py")], check=True)
+subprocess.run([sys.executable, str(ROOT / "scripts" / "cross_checks.py")], check=True)  # reads the raw logs
 subprocess.run([sys.executable, str(ROOT / "scripts" / "summarize.py")], check=True)  # data/summary.json (offline)

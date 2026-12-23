@@ -3,8 +3,8 @@
 edge view (GraphQL Analytics, httpRequestsAdaptiveGroups) instead of the origin log.
 
 Why a second view: the origin only sees what Cloudflare let through, and the sites' nginx
-does not log some scanner paths (it closes them with 444 and `access_log off`). The edge
-sees every request, plus what Cloudflare did with it (securityAction).
+does not log some scanner paths (it closes them with 444, unlogged). The edge
+sees every request (the API returns estimates from a sample), plus what Cloudflare did with it (securityAction).
 
 Reads a Cloudflare API token (Zone Analytics: Read) from an env file. The token is never
 printed. Client IPs are used in memory for range/FCrDNS checks and dropped; only
@@ -134,9 +134,11 @@ def main():
     zones = {z["name"]: z["id"] for z in (api(tok, "/zones?per_page=50").get("result") or [])}
     ranges = abv.RangeStore(args.cache_dir)
     resolver = abv.Resolver()
-    today = dt.datetime.now(dt.UTC).replace(hour=0, minute=0, second=0, microsecond=0)
-    sampled = defaultdict(Counter)   # zone -> raw sampled count vs count x sampleInterval
+    today = dt.datetime.now(dt.timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
+    sampled = defaultdict(Counter)   # zone -> "rows": sum of count, which Cloudflare has already extrapolated;
+                                     # "estimated" applies the interval a second time: not used
     rows_all = []      # (zone, day, count, ua, ip, asn, path, status, action)  -- memory only
+    seen = set()       # every client IP received, for the privacy guard  -- memory only
     errors = []
     for name in args.zones:
         zid = zones.get(name)
@@ -157,6 +159,7 @@ def main():
                 si = (r.get("avg") or {}).get("sampleInterval") or 1
                 sampled[label[name]]["rows"] += r["count"]
                 sampled[label[name]]["estimated"] += r["count"] * si
+                seen.add(dm["clientIP"])
                 if abv.match_bot(dm["userAgent"] or "") is None:
                     continue
                 sampled[label[name] + "|declared-bots"]["rows"] += r["count"]
@@ -194,12 +197,10 @@ def main():
     by_asn = defaultdict(Counter)        # asn -> verdict counts (non-verified only)
     asn_ips = defaultdict(set)
     by_day = Counter()                   # (zone, day, verdict)
-    seen = set()
     for z, day, n, ua, ip, asn, path, st, act in rows_all:
         b = abv.match_bot(ua)
         if b is None:
             continue
-        seen.add(ip)
         v = abv.verdict_for(b, ip, ranges, resolver)
         by_bot[(z, b.name, b.operator, v)]["requests"] += n
         ips[(z, b.name, v)].add(ip)
@@ -222,7 +223,7 @@ def main():
         if not rows:
             return
         with open(out / fname, "w", newline="") as fh:
-            w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
+            w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()), lineterminator="\n")
             w.writeheader()
             w.writerows(rows)
 

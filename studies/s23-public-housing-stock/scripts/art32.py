@@ -28,6 +28,7 @@ def main():
     with open(os.path.join(DATA, "art32_text.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(text[0])); w.writeheader(); w.writerows(text)
     analisis = open(os.path.join(RAW, "boe", "ley12_2023_analisis.xml"), encoding="utf-8").read()
+    later = re.search(r"<posteriores>(.*?)</posteriores>", analisis, re.S).group(1)
     touches_32 = [m for m in re.findall(r"<texto>([^<]*)</texto>", analisis) if re.search(r"\b32\b", m)]
     meta = open(os.path.join(RAW, "boe", "ley12_2023_metadatos.xml"), encoding="utf-8").read()
     upd = re.search(r"<fecha_actualizacion>(\d{8})", meta).group(1)
@@ -38,7 +39,7 @@ def main():
         rows.append({"route": route, "what_was_checked": what, "n_checked": n_checked, "result": result, "url": url, "note": note})
 
     add("Law in force", "Consolidated text of Ley 12/2023 (BOE open-data API), versions of art. 32", len(vs),
-        f"one version, in force since {vs[0][1]}; none of the {len(re.findall(r'<texto>', analisis))} entries of the BOE's amendment record amends art. 32",
+        f"one version, in force since {vs[0][1]}; none of the {len(re.findall(r'<texto>', later))} later entries in the BOE's analysis of the law amends art. 32",
         "https://www.boe.es/buscar/act.php?id=BOE-A-2023-12203#a3-4", f"consolidated text updated {upd}")
     # ---- the Constitutional Court on art. 32 (rulings read from /buscar/doc.php, allowed by robots.txt)
     stc = [("STC 79/2024", "boe/stc_79_2024.html", "Por ello, los arts. 32 a 36 de la Ley 12/2023 quedan fuera del objeto de análisis de esta sentencia",
@@ -62,8 +63,9 @@ def main():
     hits = list(csv.DictReader(open(os.path.join(DATA, "boe_title_hits.csv"), encoding="utf-8")))
     memoria = [h for h in hits if re.search(r"memoria(?! Democr)|inventario|mapa de la vivienda|artículo 32", h["titulo"], re.I)]
     add("BOE", "Titles of every item in every BOE daily summary, 26 May 2023 to 3 October 2026 (open-data API)",
-        f"{issues} issues over {days} days, {items} items", f"{len(hits)} titles mention public/social housing stock; {len(memoria)} mention an inventory, report, map or art. 32 of the housing law",
-        "https://www.boe.es/datosabiertos/api/boe/sumario/{YYYYMMDD}", "titles in data/boe_title_hits.csv. A ministerial report would normally not be published in the BOE; this route can only find an order or resolution about it.")
+        f"{issues} issues over {days} days, {items} items", f"{len(hits)} titles match the pattern, {sum('Facilidad para promoción de vivienda social' in h['titulo'] for h in hits)} of them ICO social-housing facility agreements; {len(memoria)} announce an inventory, annual report or map of the housing stock. "
+        "Not caught by the pattern: BOE-B-2026-7707 and BOE-B-2026-19574 (CASA 47 notices that name its stock or the State's), BOE-A-2026-12494 (Court of Auditors report on SEPES's execution of public housing) and BOE-A-2023-20496 (appeal against several articles of Ley 12/2023, art. 32 included)",
+        "https://www.boe.es/datosabiertos/api/boe/sumario/{YYYYMMDD}", "titles in data/boe_title_hits.csv. This route can only find an order or resolution about it.")
 
     # ---- national open-data catalogue
     cat = list(csv.DictReader(open(os.path.join(DATA, "catalogue_search.csv"), encoding="utf-8")))
@@ -90,7 +92,7 @@ def main():
     mem = [t for t in seen.values() if re.search(r"memoria|inventario|parque p[uú]blico", t, re.I)]
     add("Centro de Publicaciones (publicaciones.transportes.gob.es)",
         "Every title in the categories 'Arquitectura, vivienda y suelo' and its MIVAU sub-category (the ministry's publications since 2023)",
-        f"{len(seen)} titles", f"{len(mem)} titles mention a report (memoria), an inventory or the public housing stock",
+        f"{len(seen)} titles", f"{len(mem)} titles match «memoria», «inventario» or «parque público»",
         "https://publicaciones.transportes.gob.es/arquitectura-vivienda-y-suelo-mivau",
         "Two bulletins on social housing exist: Boletín Especial Vivienda Social 2020 and 2024 (the sources of 290,000 and 318,000). They cover regional and municipal stock, not the State's own, and do not mention art. 32.")
 
@@ -98,13 +100,13 @@ def main():
     sm = open(os.path.join(RAW, "transparencia", "sitemap.xml"), encoding="utf-8").read()
     locs = re.findall(r"<loc>([^<]+)</loc>", sm)
     viv = [u for u in locs if re.search(r"vivienda|parque|alquiler", u, re.I)]
-    add("Portal de la Transparencia (transparencia.gob.es)", "Sitemap (all URLs), filtered for housing", f"{len(locs)} URLs; {len(viv)} on housing",
-        "no page for an art. 32 report; the housing pages are Observatory bulletins, a tenants' guide, the rent-index system, the 2021 census and the urban information system",
+    add("Portal de la Transparencia (transparencia.gob.es)", "Sitemap (all URLs), filtered for housing", f"{len(locs)} URLs; {len(viv)} match «vivienda», «parque» or «alquiler»",
+        "no page for an art. 32 report; the housing pages include Observatory bulletins, a tenants' guide, the rent-index system, the 2021 census and the urban information system",
         "https://transparencia.gob.es/sitemap.xml",
         "The page for the Boletín Especial Vivienda Social 2024 (published there 17 Feb 2025) links to a different publication (bulletin no. 39, 2021).")
 
     # ---- ministry websites
-    # ---- the electronic office that art. 32.2 names
+    # ---- the Ministry's electronic office, which we take to be the one art. 32.2 means
     st_ = source_text("sede/sitemap.html")[0]
     srch = {}
     for term in ("memoria", "inventario", "parque", "vivienda_social"):
@@ -123,7 +125,7 @@ def main():
     # ---- CASA 47, the State housing entity (an «ente adscrito» in the sense of art. 32.1)
     plan = source_text("casa47/plan_anual_2026.pdf")[0]
     add("CASA 47 (www.casa47.es)", "transparency page «Planificación, actuaciones y resultados»: Plan Anual de Actuación 2026, Informe de gestión 2024, evaluation of the annual plan; pages on the Sareb transfer and the rental portal",
-        5, "no inventory or annual report of the State's housing stock; the 2026 plan refers to the «parque estatal de vivienda» but gives no count; partial figures: 40,000 dwellings identified for transfer from Sareb (2025), 816 dwellings offered for affordable rent (September 2026)",
+        5, "no inventory or annual report of the State's housing stock; the 2026 plan refers to the «parque estatal de vivienda» but gives no count; partial figures: more than 40,000 dwellings identified for transfer from Sareb (2025), 816 dwellings offered for affordable rent (September 2026)",
         "https://www.casa47.es/planificacion-actuaciones-y-resultados", "figures ES-30 to ES-32 in data/figures.csv")
     add("La Moncloa (lamoncloa.gob.es)", "site search", 1, "the search URL we tried returns the site's not-found page; no other search route found",
         "https://www.lamoncloa.gob.es/", "")

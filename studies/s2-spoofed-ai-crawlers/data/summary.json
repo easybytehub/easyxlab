@@ -1,34 +1,41 @@
 {
  "sites": 3,
+ "spoofed_site_a_share": 0.9939870490286772,
+ "spoofed_share_by_site": {
+  "site_a": 0.4406397375435719,
+  "site_b": 0.0,
+  "site_c": 0.09133489461358314
+ },
  "bots": 23,
+ "bots_in_registry": 26,
  "operators": 13,
- "requests": 16548,
- "sites_declared_bot_requests": 16548,
+ "requests": 16536,
+ "sites_declared_bot_requests": 16536,
  "verdicts": {
   "verified": 8186,
-  "spoofed": 6498,
+  "spoofed": 6486,
   "unverifiable": 818,
   "indeterminate": 1046
  },
  "share": {
-  "verified": 0.4946821368141165,
-  "spoofed": 0.392675852066715,
-  "unverifiable": 0.049431955523326084,
-  "indeterminate": 0.0632100555958424,
-  "unverifiable_or_indeterminate": 0.11264201111916848
+  "verified": 0.49504112239961295,
+  "spoofed": 0.39223512336719885,
+  "unverifiable": 0.04946782776971456,
+  "indeterminate": 0.06325592646347364,
+  "unverifiable_or_indeterminate": 0.1127237542331882
  },
- "testable": 14684,
- "spoofed_of_testable": 0.44252247344047946,
+ "testable": 14672,
+ "spoofed_of_testable": 0.44206652126499457,
  "fcrdns_bots": 7,
- "testable_by_operator_method": 14684,
+ "testable_by_operator_method": 14672,
  "verified_by_ranges_or_fcrdns": 8186,
- "spoofed_by_ranges_or_fcrdns": 6127,
+ "spoofed_by_ranges_or_fcrdns": 6115,
  "spoofed_by_never_a_ua": 371,
  "purpose_spoofed_share": {
   "client_side": 0.0,
-  "other": 0.05454545454545454,
-  "search_engine": 0.23917995444191345,
-  "search_index": 0.3802739726027397,
+  "other": 0.0,
+  "search_engine": 0.23877980364656382,
+  "search_index": 0.3797641897449959,
   "training": 0.43839023287361517,
   "user_fetch": 0.6784771956275915
  },
@@ -66,23 +73,36 @@
   "unverifiable": 0,
   "indeterminate": 0
  },
- "spoofed_ips_upper_bound": 54,
- "spoofed_requests_by_behaviour": 6498,
- "spoofed_cloud_share": 0.8113265620190828,
+ "spoofed_ips_upper_bound": 51,
+ "spoofed_requests_by_behaviour": 6486,
+ "spoofed_cloud_share": 0.8128276287388221,
  "spoofed_top_asn": "396982",
- "spoofed_top_asn_share": 0.6598953524161281,
- "spoofed_probe_share": 0.9696829793782702,
- "spoofed_probe_path_share": 0.5829485995690982,
- "spoofed_multi_operator_share": 0.9222837796244998,
- "spoofed_status_total": 6498,
- "spoofed_4xx_share": 0.8784241305016929,
+ "spoofed_top_asn_share": 0.6611162503854455,
+ "spoofed_probe_share": 0.971477027443725,
+ "spoofed_probe_path_share": 0.5840271353684859,
+ "spoofed_multi_operator_share": 0.9221399938328708,
+ "spoofed_status_total": 6486,
+ "spoofed_4xx_share": 0.8800493370336109,
  "edge": {
   "days": 30,
   "site_a_spoofed_edge": 10454,
-  "site_a_spoofed_origin": 3412,
-  "site_a_ratio": 3.0638921453692847,
+  "site_a_spoofed_origin": 3406,
+  "site_a_ratio": 3.069289489136817,
   "site_a_blocked": 72,
   "site_a_blocked_share": 0.006887315859957911
+ },
+ "verified_ips_distinct": 1512,
+ "spoofed_page": {
+  "requests": 2412,
+  "share_4xx": 0.714759535655058,
+  "answered_share_of_spoofed": 0.10607462226333642
+ },
+ "with_amazon_list": {
+  "verified": 8373,
+  "spoofed": 7025,
+  "indeterminate": 320,
+  "spoofed_share": 0.4248306724721819,
+  "spoofed_of_testable": 0.45622808156903494
  },
  "published_ip_addresses": 0
 }

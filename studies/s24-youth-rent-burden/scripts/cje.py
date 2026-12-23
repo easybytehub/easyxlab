@@ -116,6 +116,9 @@ def main():
                          "value_pct": round(100 * sum(p["w"] for p in g) / tw, 1), "n_persons": len(g)})
         # renting alone: the CJE scenario, among those who do it
         rows += [
+            {"age_band": band, "step": "shared", "measure": "the same: share with no net personal income",
+             "value_pct": round(100 * sum(p["w"] for p in sharers if not (p["pinc"] or 0) > 0) / sum(p["w"] for p in sharers), 1),
+             "n_persons": sum(not (p["pinc"] or 0) > 0 for p in sharers)},
             {"age_band": band, "step": "alone", "measure": "living alone: median rent paid", "numerator_eur_month": round(wmed(alone, lambda p: p["rent"]), 1), "n_persons": len(alone)},
             {"age_band": band, "step": "alone", "measure": "living alone: median own net income per month", "denominator_eur_month": round(wmed(alone, lambda p: p["inc"] / 12), 1), "n_persons": len(alone)},
             {"age_band": band, "step": "alone", "measure": "living alone: median rent / income", "value_pct": round(100 * wmed(alone, lambda p: rent_ratio(p)), 1), "n_persons": len(alone)},
@@ -130,7 +133,7 @@ def main():
              "value_pct": round(100 * sum(p["w"] for p in earners if (p["pinc"] or 0) >= 12 * A / 0.4) / sum(p["w"] for p in earners), 2), "n_persons": len(earners)},
             {"age_band": band, "step": "able", "measure": "young wage earners whose net wage alone keeps the asking rent at or below 40%",
              "value_pct": round(100 * sum(p["w"] for p in earners if p["py010n"] >= 12 * A / 0.4) / sum(p["w"] for p in earners), 2), "n_persons": len(earners)},
-            {"age_band": band, "step": "ecv_salary", "measure": "median net employee cash income (PY010N > 0), all young people, per month", "denominator_eur_month": round(wmed([p for p in emp if (p.get('py010n') or 0) > 0], lambda p: p['py010n'] / 12), 1) if any('py010n' in p for p in emp) else "", "n_persons": len(emp)},
+            {"age_band": band, "step": "ecv_salary", "measure": "median net employee cash income (PY010N > 0), all young people, per month", "denominator_eur_month": round(wmed([p for p in emp if (p.get('py010n') or 0) > 0], lambda p: p['py010n'] / 12), 1) if any('py010n' in p for p in emp) else "", "n_persons": len(earners)},
         ]
     with open(D / "cje_reconciliation.csv", "w", newline="", encoding="utf-8") as f:
         keys = ["age_band", "step", "measure", "numerator_eur_month", "denominator_eur_month", "value_pct", "source",

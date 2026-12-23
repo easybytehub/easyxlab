@@ -54,5 +54,5 @@
   "www.steenwijkercourant.nl": "is not to be used for the purposes of text and data mining",
   "www.frieschdagblad.nl": "is not to be used for the purposes of text and data mining"
  },
- "note": "read in the D5 re-scan although their robots.txt comments prohibit automated collection (general prohibition with an open clause); the study's instructions classed the notice as purpose-specific; data deleted, response status removed from the log, URL and time kept."
+ "note": "read in the D5 re-scan although their robots.txt comments prohibit automated collection (general prohibition with an open clause); the study's instructions classed the notice as purpose-specific; data removed from the study's files, response status removed from the log, URL and time kept."
 }

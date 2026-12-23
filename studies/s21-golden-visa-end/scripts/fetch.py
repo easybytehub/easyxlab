@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Download every public source of S21 into data/raw/ (git-ignored). Resumable: files already
-present are skipped unless --force is given.
+"""Download every public source of S21 into data/raw/ (git-ignored). The MIVAU workbooks are
+always downloaded again; any other file already present is skipped unless --force is given.
 
     python3 scripts/fetch.py [--force] [mivau|wayback|fx|legal|portugal|all]
 
@@ -85,7 +85,8 @@ def main():
     what = a[0] if a else "all"
     if what in ("mivau", "all"):
         for t in MIVAU:
-            get(SEDAL + f"{t}.XLS", os.path.join(RAW, "mivau", f"{t}.XLS"), force)
+            # MIVAU replaces these workbooks at each release
+            get(SEDAL + f"{t}.XLS", os.path.join(RAW, "mivau", f"{t}.XLS"), True)
     if what in ("wayback", "all"):
         for t, ts in WAYBACK:
             get(f"https://web.archive.org/web/{ts}id_/{SEDAL}{t}.XLS",

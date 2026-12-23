@@ -11,6 +11,3 @@ site-b,ChatGPT-User,verified,0,0,24,24,0,0,0,0
 site-b,DuckDuckBot,verified,0,0,3,7,0,0,0,0
 site-b,DuckAssistBot,verified,0,0,2,2,0,0,0,0
 site-b,Claude-User,verified,0,0,1,2,0,0,0,0
-site-b,OAI-SearchBot,spoofed,0,0,1,1,0,0,1,1
-site-b,Googlebot,spoofed,0,0,1,1,0,0,1,1
-site-b,Google-special,spoofed,0,0,1,1,0,0,1,1

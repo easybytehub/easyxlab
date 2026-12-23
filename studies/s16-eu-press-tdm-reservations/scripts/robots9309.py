@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copied unchanged (apart from this line) from EasyxLab study S8, studies/s8-spanish-public-sector-web/scripts/robots9309.py (Apache-2.0).
+# EasyxLab's RFC 9309 parser (Apache-2.0), first written for an earlier EasyxLab study and copied here unchanged apart from this line.
 """robots.txt parsing and matching as specified by RFC 9309 (Robots Exclusion Protocol).
 
 Why not urllib.robotparser: it matches rules in file order instead of by the most specific

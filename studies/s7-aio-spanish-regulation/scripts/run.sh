@@ -5,7 +5,9 @@
 #   run.sh reading N        one reading of all queries on AIO + AI Mode (paid, DataForSEO; budget-guarded)
 #   run.sh classify         regex rules + the agent's review file -> data/answers.csv, data/citations.csv
 #                           (needs data/raw/responses/, the full answers, which are NOT redistributed)
-#   run.sh pages            fetch the cited pages of confirmed errors (+40 controls in reading 1) (online)
+#   run.sh pages            fetch the cited pages of confirmed errors (+40 controls in reading 1) (online) and
+#                           compare with data/; check_pages.py overwrites data/ only with --write
+#                           (needs data/raw/responses/ and data/raw/classified_full.jsonl, NOT redistributed)
 #   run.sh analyse          tables and summary from the published files only, then the headline check
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -18,5 +20,5 @@ case "${1:-}" in
             python3 scripts/check_pages.py --reading 2 --control 0
             python3 scripts/check_pages.py --reading 3 --control 0 ;;
   analyse)  python3 scripts/aggregate.py > /dev/null && python3 scripts/check_headline.py ;;
-  *) sed -n '2,10p' "$0"; exit 1 ;;
+  *) sed -n '2,11p' "$0"; exit 1 ;;
 esac

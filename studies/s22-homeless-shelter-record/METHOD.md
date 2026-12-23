@@ -6,15 +6,18 @@
 
 - **In sample (2012–2024): descriptive.** All editions had been seen before any analysis.
 - **Out of sample.** `PROTOCOL.md` registers predictions for the 2026 edition (expected around
-  September 2027, by inference). It was registered by commit `844d5a3` on 2026-10-04. Its §12 dates
-  the later clarifications D1–D5 and lists what the freeze commit must contain (code and frozen
+  September 2027, by inference). It was registered on 2026-10-04 by commit `844d5a3` of our research
+  repository, which is not public, and published the same day (PROTOCOL §12, D6). Its §12 dates the
+  later clarifications D1–D12 and lists what the freeze commit must contain (code and frozen
   values).
 - **The scoring rules are code**: `scripts/score_2026.py`.
 - **An independent adversarial review** followed. Its corrections are applied here, in the paper,
   and in PROTOCOL §12 (summarised in paper §10).
 - **A second independent review** (5 October 2026) checked the text against `data/` and the freeze
   commit `64b785d`. Its corrections are to the wording of the paper, the README and this file: no
-  number, protocol line or frozen file changed.
+  number, protocol line or frozen file changed. Later that day two D2 files changed by addition only
+  (PROTOCOL §12, D7; two more keys were added on 22 December 2026, D12); no frozen value or rule
+  changed.
 - **Scout figures.** The figures of the scout report that proposed the study were recomputed, not
   reused.
 
@@ -44,7 +47,7 @@ No access control was bypassed. Data were downloaded on 4 October 2026.
 | INE, EPSH 2022: methodology and release | `/daco/daco42/epsh/epshper_22.pdf`, `/prensa/epsh_2022.pdf` | definitions; the 28,552 estimate; «el 0,4% en centros de ayuda al refugiado» |
 | Ministerio de Inclusión, «Informe Sistema de Protección Internacional español», 20-Jun-2025 (and 20-Jun-2024) | as published on `www.lamoncloa.gob.es` (locked) | SAPI and PAH places 2015–2025, read from Gráficos 1 and 2 |
 | Eurostat `migr_asyappctza`, Spain | dissemination API 1.0 (locked) | asylum applicants, total and first-time |
-| AIDA (ECRE), country reports on Spain, updates 2015–2025 | `asylumineurope.org` | arrivals, as cited from the Ministry of the Interior. Typed from the reports, not locked |
+| AIDA (ECRE), country reports on Spain, updates 2020–2025 | `asylumineurope.org` | arrivals, as cited from the Ministry of the Interior. Typed from the reports, not locked |
 | Estrategia Nacional para la lucha contra el Sinhogarismo en España 2023-2030; operational plan 2023-2024; progress reports 2023 and 2024 | `www.dsca.gob.es` | ETHOS table, indicators and targets, the Ministry's readings |
 | European Observatory on Homelessness, *Non-EU Migrant Homelessness*, Comparative Studies 14 (December 2025) | `www.feantsa.org` | its view of ETHOS and ETHOS Light on reception; its Spain section |
 | Press and civil society (Europa Press, RTVE, La Razón, Diario de Sevilla, El Imparcial, Tribuna Madrid, Albergue Covadonga, HOGAR SÍ, FACIAM, fuentesinformadas.com, Europa Press/Accem, FEANTSA–Fondation pour le Logement 2026) | public pages | how the record was read; prior statements |
@@ -84,12 +87,15 @@ the first.
 **How the segments are defined and assigned.**
 - INE's definition, the same in 2020–2024: «Distintas situaciones que el centro atiende específica y
   exclusivamente».
-- The 2024 questionnaire asks the centre to tick «Centro especializado en la atención a migrantes»,
-  without "exclusively". The published 2020 and 2022 questionnaires have no such item.
+- The 2024 questionnaire carries the item «Centro especializado en la atención a migrantes», in the
+  block for changed details, without "exclusively". The published 2020 and 2022 questionnaires have
+  no such item.
 - INE does not break IMM down into asylum, humanitarian or seasonal-worker accommodation.
 
-**The 2024 definition change.** §5 of INE's methodology moved from the 2020/2022 definition, which
-added immigrant centres «para asegurar la continuidad de la serie histórica», to ETHOS. In ETHOS,
+**The 2024 definition change.** §5 of INE's methodology moved from the 2020/2022 definition to
+ETHOS. The 2020/2022 definition already covered «centros de inmigrantes irregulares» in its fourth
+situation (long-stay collective accommodation), and a list added «para asegurar la continuidad de
+la serie histórica» brought in CETI, CAR and housing for seasonal workers. In ETHOS,
 «Personas en centros de alojamiento para solicitantes de asilo e inmigrantes: Personas inmigrantes
 que viven en alojamientos temporales por su estatus de extranjeros o trabajadores temporeros» is a
 homelessness category.
@@ -124,8 +130,8 @@ summed), to show the mix effect.
 centre at the average size of its segment, so frame changes can sit in either term.
 - The centres term is not an upper bound on the frame effect.
 - The per-centre term is not "existing centres filling up".
-- Worked example: the 2025 correction added one IMM centre with 387 occupied places, and the split
-  books 100 of them as centres and 287 as per centre (`data/summary.json`, `revision_split`).
+- Worked example: the 2025 correction added, net, one IMM centre and 387 occupied places, and the
+  split books 100 of them as centres and 287 as per centre (`data/summary.json`, `revision_split`).
 
 The first-vintage IMM count of centres with accommodation (345) is inferred: the correction raised
 centres with accommodation from 1,119 to 1,120 and the IMM share of centres from 26.1% to 26.2%.
@@ -154,27 +160,31 @@ published tables.
   −1.02 to +1.69 and one interval crosses the 2022 rule, so the paper does not use it.
 - **Canary Islands by date.** Regional occupied places at each reference date, 2022 and 2024
   (`data/region_dates.csv`).
-- **Reception arithmetic.** INE IMM places against SAPI + PAH places (one value a year; dated
-  31 December only for 2024), first-time asylum applicants and arrivals. Growth is computed for both
-  intervals, 2020–2022 and 2022–2024. The ratio is not a coverage rate: we cannot show that IMM is a
-  subset of SAPI and PAH. The Ministry's figures are stocks on one day; INE's are a mean of two.
+- **Reception arithmetic.** INE IMM places against SAPI + PAH places (one value a year; of 2020,
+  2022 and 2024, the report dates only SAPI's 2024 value, to 31 December; the `*_yearend` column
+  names of `data/reception_link.csv` and the key `reception.coverage_pct` of `data/summary.json`,
+  which holds this ratio and not a coverage rate, come from frozen code), first-time asylum
+  applicants and arrivals. Growth is computed for both intervals, 2020–2022 and 2022–2024. The ratio
+  is not a coverage rate: we cannot show that IMM is a subset of SAPI and PAH. The Ministry's
+  figures are stocks on one day; INE's are a mean of two.
 - **Strategy indicator.** «Tasa de cobertura de la red de plazas de alojamiento» = places / 28,552
   (EPSH 2022).
   - The strategy's baseline uses December 2020 places (20,191). We compute December and mean bases,
     and the mean without IMM.
-  - EPSH's «el 0,4% en centros de ayuda al refugiado» is used to show that the two sides cover
-    different populations.
-  - The Ministry's progress reports do not publish the indicator; the values are ours.
+  - EPSH's «el 0,4% en centros de ayuda al refugiado» covers one type of collective centre. It does
+    not measure the share of reception residents in the denominator, which is unknown.
+  - The Ministry's progress reports do not publish the indicator. The 2020 December value (70.7%) is
+    the strategy's published baseline; the other values are ours.
 - **Regions (exploratory).** Change in occupied places, 2022 → 2024, against the change in IMM
-  centres and in other centres, across 19 regions (OLS slope, Pearson and Spearman correlation).
+  centres and in centres not specialised in immigrants, across 19 regions (OLS slope, Pearson and Spearman correlation).
 
 ## 7. Data-quality notes
 
 1. **The published 2024 figures changed after release.**
    - The results page: «Datos revisados y modificados con fecha 17/10/2025»; the release: «Actualizada
      el 22 de octubre de 2025».
-   - Between vintages: one centre; 387 places and 387 occupied places at both dates, all IMM; meals;
-     staff; the women's share.
+   - Between vintages: one centre; 387 places at both dates and 387 occupied places on the mean of
+     the two, all IMM; the response rate (79.9% → 80.0%); meals; staff; the women's share.
    - In the regional table only Navarre changed (403 → 790 mean places), and INE shows the changed
      cells in red. No note says what changed or why.
    - The IME's revision section names «revisiones extraordinarias (por ejemplo, las debidas a un error
@@ -184,7 +194,11 @@ published tables.
 2. **INE's chart disagrees with INE's tables** for 2012 (chart 16,334 / 14,038; table 9743 15,638 /
    13,991) and 2016 places (19,224 against 19,124).
 3. **The IME gives the 2024 response rate as 79.9%**, unit non-response as 20.4% and non-response as
-   18.2%. The release says 80.0%.
+   18.2%. The release said 79.9% when first published and says 80.0% since the revision; the IME
+   (metadata last updated 19 September 2025) was not revised. `data/national_series.csv` (frozen)
+   attributes the 80.0% to «metodología/nota 2024»: it is the revised release's figure, and the 2024
+   methodology gives no response rate. The same file leaves the 2022 rate blank; the 2022 release
+   gives 81.8%.
 4. **The IME says** «Posteriormente la información se somete a procesos de depuración e imputación»
    and «La tasa de imputación es A7 = 0%».
 5. **In 2020, public IMM centres had more occupants than places** (2,182 occupied, 1,399 places).

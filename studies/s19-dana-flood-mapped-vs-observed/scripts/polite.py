@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Polite fetcher for S19 (copied from S11 and S14): robots.txt (RFC 9309) checked before every request, at most one
+"""Polite fetcher for S19 (written by EasyxLab, reused across its studies): robots.txt (RFC 9309) checked before every request, at most one
 request per second per host (or the host's Crawl-delay, if larger), a fixed User-Agent, and a
 log of every request.
 
@@ -13,7 +13,7 @@ robots.txt handling (RFC 9309 s. 2.3.1): 2xx -> parse whatever the Content-Type 
 with no parseable rules allows everything; one that does contain rules is followed);
 4xx -> no restrictions; 5xx or network error -> complete disallow. Redirects are followed
 (up to 5) and robots.txt is checked again on every host the redirect reaches.
-Standard library only (robots9309.py is copied from study S8).
+Standard library only (robots9309.py is EasyxLab's RFC 9309 parser).
 """
 import os, sys, time, json, fcntl, urllib.request, urllib.error
 from urllib.parse import urlsplit, urljoin

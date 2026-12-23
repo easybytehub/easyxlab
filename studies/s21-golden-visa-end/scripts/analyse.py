@@ -51,7 +51,9 @@ TEXT = {
     "high_value_band_eur": 600000,                                          # MIVAU value table, top band
     "portugal_deadline": "1 January 2022", "portugal_growth_years": "2022 and 2023",
     "tax_announced": "13 January 2025", "tax_quoted_rate": 1.0,             # «hasta el 100%»
-    "boe_checked": "4 October 2026", "housing_decree_law": "29 September 2026",
+    "boe_checked": "22 December 2026", "housing_decree_law": "29 September 2026",
+    "housing_decree_law_repealed": "2 October", "housing_decree_law_reenacted": "6 October",  # RDL 29/2026
+    "housing_decree_law_reenacting": "29/2026", "housing_decree_law_validated": "12 November",
     "madrid_rate": 0.06, "madrid_rate_since": 2014,                         # DLeg 1/2010 (Madrid), art. 28
     "catalonia_threshold_eur": 600000, "catalonia_from": "27 June 2025", "catalonia_published": "26 March 2025",
     "catalonia_ley_11_2026": "9 July 2026",                                # Ley 11/2026 (Catalonia)

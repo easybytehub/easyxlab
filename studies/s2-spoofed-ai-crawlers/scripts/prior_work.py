@@ -3,7 +3,7 @@
 
   scripts/prior_work.py            # query the APIs; raw responses go to work/prior/ (git-ignored)
   scripts/prior_work.py --offline  # rebuild data/prior_work_search.csv and the digest from work/prior/
-  scripts/prior_work.py --retry    # re-query only what failed (HTTP 503/429) on the previous run
+  scripts/prior_work.py --retry    # re-query only what did not answer HTTP 200 on the previous run
 
 One CSV row per query: query, source, date_utc, hits, screened, used, used_ids, notes.
 `hits` is the total the API reports (Crossref's relevance search matches very loosely);

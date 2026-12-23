@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Download the official registries used by S11 and keep ONLY the columns needed to match a
-registration number (number, type, municipality, province, dates, status). Columns with
+"""Download the official registries used by S11 and keep ONLY the columns listed in METHOD.md
+§2.2 (number, type, municipality, province, dates, status, New York's ZIP code). Columns with
 personal data (holders' names, e-mails, phones, tax ids) or exact addresses are never written to
 disk: the files are filtered while streaming. Output: data/raw/registries/*_min.csv (git-ignored)
 and data/sources_registries.json (publishable metadata: URL, fetch time, rows, sha256).

@@ -61,6 +61,10 @@ TEXT = {
     "camarasa_2025_year": 2025, "camarasa_2025_share_of_area_outside": 0.141,
     "upc_thesis_embargo_until": 2030, "paper_section_prior_work": 3,
     "pilot_reported_dwellings_in_extent": 11986,
+    # press precedent (paper §3): Datadista's two counts and elDiario.es's Paiporta figure
+    "datadista_copernicus_date": "3 November 2024", "datadista_copernicus_dwellings_over": 75000,
+    "datadista_uv_date": "10 November 2024", "datadista_uv_dwellings_over": 130000,
+    "eldiario_dates": "8 and 11 January 2025", "eldiario_paiporta_t500_dwellings": 3500,
     # the floor the abstract quotes for Beniparrell and Massanassa; claims.csv checks that both
     # published lower bounds (places.*.arpsi_share_lower_bound) are at or above it
     "arpsi_floor_quoted": 0.98,
@@ -168,6 +172,10 @@ def main():
     use = collections.defaultdict(lambda: [0, 0, 0])          # (use, s) -> [a, b, d]
     gva = collections.defaultdict(lambda: [0, 0])             # (ine, 'in'|'out'|'both'|'either') -> [b, d]
     mct = collections.defaultdict(lambda: [0, 0])             # ine -> outside under centroid-in-envelope
+    # (tag, ine) -> outside under the other two rules: Copernicus footprint on the grid (mfp),
+    # Generalitat footprint with centroid in envelope (gct) and footprint on the grid (gfp)
+    alt = collections.defaultdict(lambda: [0, 0])
+    ALT = (("mfp", "fp"), ("gct", "envct"), ("gfp", "fp"))
     overlap = collections.defaultdict(lambda: [0, 0])
     for ine in munis:
         for r in data[ine]:
@@ -191,6 +199,9 @@ def main():
                 if status(r, "envct") == OUTSIDE:
                     mct[ine][0] += 1
                     mct[ine][1] += dw
+                if status(r, "fp") == OUTSIDE:
+                    alt[("mfp", ine)][0] += 1
+                    alt[("mfp", ine)][1] += dw
                 f = r["flags"]
                 sn = any(f[f"{k}_{ZR[ZP]}"] for k in ("t10", "t100", "t500"))
                 key = ("SNCZI" if sn else "-", "PATRICOVA 1-6" if f[f"pat16_{ZR[ZP]}"] else "-",
@@ -201,6 +212,10 @@ def main():
                 for k in ("in",) + (("out",) if status(r, ZP) == OUTSIDE else ()):
                     gva[(ine, k)][0] += 1
                     gva[(ine, k)][1] += dw
+                for tag, zr in ALT[1:]:
+                    if status(r, zr) == OUTSIDE:
+                        alt[(tag, ine)][0] += 1
+                        alt[(tag, ine)][1] += dw
             if a_in and g_in:
                 gva[(ine, "both")][0] += 1
                 gva[(ine, "both")][1] += dw
@@ -224,6 +239,8 @@ def main():
                        d=sum(cell[(ine, s, "2017-2024")][1] for s in S5))
         reg.total(m_17, [("c", ine, s, "2017-2024") for s in S5])
         reg.add(("mct", ine), b=mct[ine][0], d=mct[ine][1])
+        for tag, _ in ALT:
+            reg.add((tag, ine), b=alt[(tag, ine)][0], d=alt[(tag, ine)][1])
         for k in ("in", "out", "both", "either"):
             reg.add(("g", ine, k), b=gva[(ine, k)][0], d=gva[(ine, k)][1])
         # either = copernicus + gva - both
@@ -257,6 +274,9 @@ def main():
         reg.total(("gt", k), [("g", i, k) for i in munis])
     reg.add(("mctt",), b=sum(mct[i][0] for i in munis), d=sum(mct[i][1] for i in munis))
     reg.total(("mctt",), [("mct", i) for i in munis])
+    for tag, _ in ALT:
+        reg.add((tag + "t",), b=sum(alt[(tag, i)][0] for i in munis), d=sum(alt[(tag, i)][1] for i in munis))
+        reg.total((tag + "t",), [(tag, i) for i in munis])
     # uses (all buildings 'a', and dwellings)
     uses = sorted({u for u, _ in use})
     for u in uses:
@@ -306,7 +326,10 @@ def main():
                      F(mi, "b"), F(mi, "d"), F(mo, "b"), F(mo, "d"), share(mo, mi),
                      F(mc, "d"), share(mc, mi),
                      F(m17, "b"), F(m17, "d"), F(("c", ine, OUTSIDE, "2017-2024"), "d"),
-                     F(mg, "b"), F(mg, "d"), F(mgo, "d"), share(mgo, mg)])
+                     F(mg, "b"), F(mg, "d"), F(mgo, "d"), share(mgo, mg),
+                     F(("mfp", ine), "d"), share(("mfp", ine), mi),
+                     F(("gct", ine), "d"), share(("gct", ine), mg),
+                     F(("gfp", ine), "d"), share(("gfp", ine), mg)])
     write_csv("municipalities.csv", ["ine_code", "municipality", "flooded_area_ha", "dwellings_in_municipality",
                                      "buildings_with_dwellings_in_extent", "dwellings_in_extent",
                                      "buildings_outside_all_zones", "dwellings_outside_all_zones", "share_outside_all_zones",
@@ -314,7 +337,12 @@ def main():
                                      "buildings_built_2017_2024", "dwellings_built_2017_2024",
                                      "dwellings_built_2017_2024_outside_all_zones",
                                      "gva_buildings_with_dwellings_in_footprint", "gva_dwellings_in_footprint",
-                                     "gva_dwellings_outside_all_zones", "gva_share_outside_all_zones"], rows)
+                                     "gva_dwellings_outside_all_zones", "gva_share_outside_all_zones",
+                                     "dwellings_outside_all_zones_footprint_on_grid", "share_outside_footprint_on_grid",
+                                     "gva_dwellings_outside_all_zones_centroid_in_envelope",
+                                     "gva_share_outside_centroid_in_envelope",
+                                     "gva_dwellings_outside_all_zones_footprint_on_grid",
+                                     "gva_share_outside_footprint_on_grid"], rows)
     write_csv("by_year.csv", ["year_band", "map_status", "buildings_with_dwellings", "dwellings"],
               [[bd, s, F(("p", bd, s), "b"), F(("p", bd, s), "d")] for bd in B5 for s in S5])
     write_csv("by_use.csv", ["use", "map_status", "buildings", "buildings_with_dwellings", "dwellings"],
@@ -433,6 +461,8 @@ def main():
     P["grid_fp"] = {"dwellings": sum(cg["d"].values()), "dwellings_outside_all_zones": cg["d"][OUTSIDE],
                     "dwellings_inside_a_zone": sum(cg["d"][s] for s in ST if s != OUTSIDE),
                     "share_outside_all_zones": shares(cg["d"])["share_outside"]}
+    ce, _ = scenario(data, V, ER, "envct")
+    P["envct"] = {"share_outside_all_zones": shares(ce["d"])["share_outside"]}
     b17 = {s: F(("p", "2017-2024", s), "d") for s in S5}
     P["dwellings_2017_2024_by_status"] = b17
     P["dwellings_2017_2024_inside_arpsi"] = b17[S5[0]] + b17[S5[1]]
@@ -444,7 +474,8 @@ def main():
                       "share_outside_all_zones": reg.value(mo, "d") / reg.value(mi, "d")}
     for nm in ("Beniparrell", "Massanassa"):
         ine = by_name[nm]
-        # lower bound from the published cells only: suppressed cells (<5 buildings) count as zero
+        # lower bound from the published cells only: withheld cells (written <5, primary or
+        # complementary) count as zero
         low = sum(reg.value(("c", ine, s, bd), "d") for s in S5[:2] for bd in B3
                   if ("c", ine, s, bd) in reg.groups and reg.published(("c", ine, s, bd)))
         places[nm] = {"dwellings_in_extent": F(("m", ine, "in"), "d"), "arpsi_dwellings_lower_bound": low,

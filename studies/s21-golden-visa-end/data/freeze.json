@@ -4,6 +4,8 @@
  "plan_sha256": "3f0e6b4c7f756155bf2e42f93929fc02e7845334a59e9e2a5b6e34dae7d15914",
  "plan_frozen_at_utc": "2026-10-04T19:09:48Z",
  "predictions_md_first_commit": "204bcf6",
+ "predictions_md_first_commit_note": "private research repository, not in the public one",
+ "earliest_public_snapshot": "4940e56c59bf9a61e3448b335e98b279822bbf4a (2026-10-05T11:50:42Z), github.com/easybytehub/easyxlab, reachable by its SHA; PREDICTIONS.md, the plan block and the frozen CSV there are byte-identical to the versions hashed here",
  "frozen_csv": "data/predictions_2026Q3_frozen.csv",
  "frozen_csv_sha256": "9f9d6afad07e7dce0dba31f0ff7eb34bac9942b1dd83eb1589acc922b5d6e68a",
  "target_quarter": "2026Q3",

@@ -75,21 +75,21 @@ need("median burden value", pct(y25["median_burden_pct"]))
 b = S["bootstrap"]["2025_young_tenants_18_34_overburden"]
 need("overburden + interval", f"{pct(y25['overburden_pct'])} were overburdened")
 need("bootstrap interval", f"{b['ci95_low']:.1f}–{b['ci95_high']:.1f}")
-need("overburden 18-29", f"{pct(y29['overburden_pct'])} (n = {num(y29['n'])})")
-need("2021 overburden", f"{pct(y21['overburden_pct'])} (n = {num(y21['n'])})")
+need("overburden 18-29", f"{pct(y29['overburden_pct'])} (n = {num(y29['n'])}, 436 with a recorded burden)")
+need("2021 overburden", f"{pct(y21['overburden_pct'])} (n = {num(y21['n'])}, 837 with a recorded burden)")
 ch = S["young_18_34_change_2021_2025"]
 need("change 2021-2025", f"−{abs(ch['pp']):.1f} points", where=README)
 need("change interval", f"{pts(ch['ci95_low'])} to {pts(ch['ci95_high'])}")
 alone = [x for x in csvrows("young_tenants_breakdown.csv") if x["year"] == "2025" and x["age_band"] == "18-34"
          and x["breakdown"] == "household_type" and x["value"] == "alone"][0]
-need("living alone overburdened", f"{pct(alone['overburden_pct'])} were overburdened (n = {num(alone['n'])})", where=README)
+need("living alone overburdened", f"{pct(alone['overburden_pct'])} were overburdened (n = {num(alone['n'])}, 225 with a recorded burden)", where=README)
 need("root row: overburden 2025", f"In 2025, {pct(y25['overburden_pct'])} of people aged 18–34 in Spain who had left home and rented at market price lived in households that spent over 40% of their disposable income on housing", ROW)
 need("root row: overburden 2021", f"against {pct(y21['overburden_pct'])} in 2021", ROW)
 need("root row: median rent", f"their median rent was €{num(y25['median_rent'])} a month", ROW)
 need("root row: older tenants", "Older tenants' overburden fell about as much", ROW)
 need("root row: selection caveat", "for the young, that the fall reflects who leaves home cannot be ruled out.", ROW)
 need("abstract: selection caveat", "for young tenants it cannot be ruled out", README)
-need("living alone overburdened, paper", f"{pct(alone['overburden_pct'])} of them are overburdened (n = {num(alone['n'])})", where=PAPER)
+need("living alone overburdened, paper", f"{pct(alone['overburden_pct'])} of them are overburdened (n = {num(alone['n'])}, 225 with a recorded burden)", where=PAPER)
 yr = S["young_ref_households_18-34_2025"]
 need("reference-person households", f"{pct(yr['overburden_pct'])} ({num(yr['n'])} households)", where=PAPER)
 need("age at end of income year", f"overburdened share is {pct(S['young_tenants_18-34_2025_age_end']['overburden_pct'])}", where=PAPER)
@@ -128,6 +128,8 @@ need("age comparison power, paper", f"{d['pp']:.1f} points, with a 95% interval 
 ac = S["age_costs"]
 need("cost growth young vs 35-64", f"rose {pct(ac['young']['median_housing_cost'])}")
 need("cost growth 35-64", pct(ac["35-64"]["median_housing_cost"]))
+need("rent growth young vs 35-64", f"(rents: {pct(ac['young']['median_rent'])} against {pct(ac['35-64']['median_rent'])})", where=PAPER)
+need("income growth young vs 35-64", f"({pct(ac['young']['median_household_income'])} against {pct(ac['35-64']['median_household_income'])})", where=PAPER)
 need("young contribution", f"for {abs(dec['within_18-34_emancipated_2021_2025']['within_pp']):.1f}", where=PAPER)
 need("all-tenant fall", f"{abs(dec['all_by_age_2021_2025']['change_pp']):.1f}-point fall")
 ct = S["continuing_tenants"]
@@ -159,8 +161,7 @@ need("shift-share young, paper", f"{abs(dy['composition_pp']):.1f} of the {abs(d
 q = dec["all_by_quintile_2021_2025"]
 need("quintile composition", f"{abs(q['composition_pp']):.1f} points ({pct(q['composition_share_of_change_pct'])})", where=PAPER)
 sc = S["selection_cells"]
-t21 = sc["2021|18-34|G3"]["share_of_young_tenants_pct"] + sc["2021|18-34|G4"]["share_of_young_tenants_pct"]
-t25 = sc["2025|18-34|G3"]["share_of_young_tenants_pct"] + sc["2025|18-34|G4"]["share_of_young_tenants_pct"]
+t21, t25 = (S["upper_quarters_share_of_young_tenants_pct"][y] for y in ("2021", "2025"))
 need("upper quarters' share", f"{pct(t21)} of young tenants in 2021 and {pct(t25)} in 2025", where=PAPER)
 need("G1 tenants overburden", f"from {pct(sc['2021|18-34|G1']['tenants_overburden_pct'])} to {pct(sc['2025|18-34|G1']['tenants_overburden_pct'])} in the lowest income quarter", where=PAPER)
 for y in ("2008", "2019", "2021", "2025"):
@@ -176,9 +177,8 @@ need("within-household counterfactual", f"{pct(cp['overburden_to_if_incomes_had_
 need("cross-section counterfactual", f"{pct(cf['overburden_to_if_incomes_had_grown_like_housing_costs'])}")
 need("young panel counterfactual", f"({pct(cp['young_tenants_18_34_if_so'])} of young tenants)", where=PAPER)
 # Discussion: the within-household counterfactual's share of the 2021-2025 fall, and who rents
-cf_pts = float(cp["overburden_to_if_incomes_had_grown_like_housing_costs"]) - float(cp["overburden_to"])
-fall_pts = float(cp["overburden_from"]) - float(cp["overburden_to"])
-who_pts = float(cf["overburden_to_if_incomes_had_grown_like_housing_costs"]) - float(cp["overburden_to_if_incomes_had_grown_like_housing_costs"])
+P = S["income_counterfactual"]["points_of_the_fall_2021_2025"]
+cf_pts, fall_pts, who_pts = P["incomes_above_costs"], P["fall"], P["who_rents"]
 need("largest measured contribution", f"{cf_pts:.1f} of the {fall_pts:.1f} points of the fall", where=PAPER)
 need("who rents", f"who rents ({who_pts:.1f} points)", where=PAPER)
 ip = S["ipva"]
@@ -217,9 +217,12 @@ own = [r for r in S["cje_own"] if r["households"] == "an emancipated member aged
 hc = [float(r["ours"]) for r in own if r["measure"].startswith("mean monthly housing cost")]
 need("780 range", f"{min(hc):.0f}–{max(hc):.0f} €")
 assert min(hc) <= 780.0 <= max(hc), "780 not within our range"
+hr = [float(r["ours"]) for r in S["cje_own"] if r["households"] == "a responsible person aged 16-29"
+      and r["measure"].startswith("mean monthly housing cost")]
+need("responsible-person cost range", f"mean cost ({min(hr):.0f}–{max(hr):.0f} €)", where=PAPER)
 obs = [float(r["ours"]) for r in own if r["measure"].startswith("share with 12 x HH070")]
 need("48.9 not reproduced", f"{min(obs):.1f}–{max(obs):.1f}%", where=PAPER)
-need("48.9 same definition", f"48.9% overburden is not reproduced ({pct([float(r['ours']) for r in own if r['variant'] == 'age at interview; tenure 3 or 4' and r['measure'].startswith('share with 12')][0])}", where=README)
+need("48.9 same definition", f"48.9% overburden is not reproduced ({min(obs):.1f}–{max(obs):.1f}%", where=README)
 
 # 6. Emancipation series -----------------------------------------------------------------------------
 E2 = S["epa"]

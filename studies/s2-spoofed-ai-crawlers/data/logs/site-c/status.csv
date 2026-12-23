@@ -15,13 +15,11 @@ site-c,DuckDuckBot,verified,2xx,3
 site-c,DuckDuckBot,verified,4xx,3
 site-c,GPTBot,spoofed,4xx,2
 site-c,GPTBot,verified,2xx,23
-site-c,Google-special,spoofed,2xx,1
-site-c,Googlebot,spoofed,2xx,1
 site-c,Googlebot,spoofed,4xx,4
 site-c,Googlebot,verified,2xx,117
 site-c,Googlebot,verified,3xx,11
 site-c,Googlebot,verified,4xx,3
-site-c,OAI-SearchBot,spoofed,2xx,2
+site-c,OAI-SearchBot,spoofed,2xx,1
 site-c,OAI-SearchBot,spoofed,4xx,4
 site-c,OAI-SearchBot,verified,2xx,7
 site-c,PerplexityBot,spoofed,4xx,4

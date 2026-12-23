@@ -13,7 +13,7 @@ robots.txt handling (RFC 9309 s. 2.3.1): 2xx -> parse whatever the Content-Type 
 with no parseable rules allows everything; one that does contain rules is followed);
 4xx -> no restrictions; 5xx or network error -> complete disallow. Redirects are followed
 (up to 5) and robots.txt is checked again on every host the redirect reaches.
-Standard library only (robots9309.py is copied from study S8).
+Standard library only (robots9309.py is EasyxLab's own RFC 9309 parser).
 """
 import os, sys, time, json, fcntl, urllib.request, urllib.error
 from urllib.parse import urlsplit, urljoin

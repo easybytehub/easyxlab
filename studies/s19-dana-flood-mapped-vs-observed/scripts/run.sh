@@ -4,8 +4,8 @@
 #   bash scripts/run.sh            build: tests, extent, buildings, map flags, aggregates, headline
 #                                  check. If the raw inputs are missing (a fresh clone), it runs
 #                                  `fetch` first.
-#   bash scripts/run.sh fetch      download every public source (Copernicus EMS ~620 MB, Catastro
-#                                  ~230 MB, PATRICOVA, IGN, GVA, 1,153 hazard-map tiles).
+#   bash scripts/run.sh fetch      download every public source (Copernicus EMS ~630 MB, Catastro
+#                                  ~225 MB, PATRICOVA, IGN, GVA, 1,153 hazard-map tiles).
 #                                  At one request per second this takes about an hour.
 #   bash scripts/run.sh check      only check the headline numbers and the disclosure control
 #

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Stream each Inside Airbnb snapshot (data/raw/insideairbnb/*.csv.gz) and write one private,
-row-level extract per snapshot to work/extract/ (git-ignored, never published): the listing's
-area, municipality, activity fields and the parsed licence field. Host names, URLs,
+row-level extract per snapshot to work/extract/ (git-ignored, never published): the listing and
+host ids, the listing's area, the day it was read, municipality, activity fields and the parsed licence field. Host names, URLs,
 descriptions, coordinates and every other column are not copied.
 
     python3 scripts/extract_listings.py
@@ -17,7 +17,7 @@ os.makedirs(OUT, exist_ok=True)
 
 CITY_MUNI = {"barcelona": "Barcelona", "valencia": "València", "malaga": "Málaga", "sevilla": "Sevilla",
              "madrid": "Madrid"}
-FIELDS = ["id", "host_id", "area", "region", "snapshot", "municipality", "district", "room_type",
+FIELDS = ["id", "host_id", "area", "region", "snapshot", "last_scraped", "municipality", "district", "room_type",
           "minimum_nights", "reviews_ltm", "reviews_per_month", "availability_365", "active",
           "lic_labelled", "nat_in_reg", "nat_status", "nat_kind", "nat_exempt_reason",
           "reg_source", "reg_label", "reg_status", "reg_key", "reg_kind", "reg_tourist", "reg_open",
@@ -70,6 +70,7 @@ def extract(area, date):
                 ltm = 0
             w.writerow({
                 "id": row["id"], "host_id": row["host_id"], "area": area, "region": region, "snapshot": date,
+                "last_scraped": row["last_scraped"],
                 "municipality": muni,
                 "district": row["neighbourhood_group_cleansed"] or row["neighbourhood_cleansed"],
                 "room_type": row["room_type"], "minimum_nights": row["minimum_nights"],

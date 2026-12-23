@@ -125,6 +125,7 @@ def abstract_figures(S, facts, A_all):
     refs = {r["id"]: r for r in rows_csv(ROOT / "references.csv")}
     order = next(r for r in refs.values() if "(F28)" in r["note"] and "Orden" in r["note"])
     rdl26 = next(r for r in refs.values() if "RDL 26/2026" in r["note"])
+    rdl29 = next(r for r in refs.values() if "RDL 29/2026" in r["note"])  # the cap of 8 October, after the readings
     f25_old = " ".join(facts["F25"]["old_patterns"])  # regexes the classifier used for the superseded rule
     f25_cur = " ".join(facts["F25"]["cur_patterns"])
     old_month, old_year = re.search(r"(" + "|".join(MONTHS_ES) + r") de (\d{4})", f25_old).groups()
@@ -133,6 +134,10 @@ def abstract_figures(S, facts, A_all):
         "f16_cap_pct": int(one(r"(\d+)% cap", facts["F16"]["topic"], "F16 cap")),
         "f16_reimposed": one(r"re-imposed (\d{1,2} [A-Z][a-z]+)", rdl26["note"], "RDL 26/2026 re-imposition"),
         "f16_repealed": one(r"repealed (\d{1,2} [A-Z][a-z]+) \d{4}", rdl26["note"], "RDL 26/2026 repeal"),
+        "f16_after_cap_pct": int(one(r"(\d+)% cap", rdl29["note"], "RDL 29/2026 cap")),
+        "f16_after_in_force": one(r"in force (\d{1,2} [A-Z][a-z]+ \d{4})", rdl29["note"], "RDL 29/2026 entry into force"),
+        "f16_after_until": one(r"until (\d{1,2} [A-Z][a-z]+ \d{4})", rdl29["note"], "RDL 29/2026 cap end"),
+        "f16_after_validated": one(r"Validated by .*? on (\d{1,2} [A-Z][a-z]+ \d{4})", rdl29["note"], "RDL 29/2026 validation"),
         "f25_months_old": int(one(r"\((\d+)\|veinticuatro\) meses", f25_old, "F25 old months")),
         "f25_months_new": int(one(r"\((\d+)\|doce\) meses", f25_cur, "F25 new months")),
         "f25_old_deadline": f"{MONTHS_EN[MONTHS_ES.index(old_month)]} {old_year}",

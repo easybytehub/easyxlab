@@ -5,27 +5,31 @@
  "first_request_not_robots_hosts": [
   "sso.worldoftulo.com"
  ],
- "requests_to_those_hosts": 7,
- "nl_prohibition_hosts": 154,
- "requests_beyond_robots_to_nl_hosts": 314,
+ "requests_before_robots": 4,
+ "nl_prohibition_hosts": 155,
+ "requests_beyond_robots_to_nl_hosts": 317,
+ "nl_hosts_with_requests_beyond_robots": 81,
+ "d2_sites_with_requests_beyond_robots": 80,
  "requests_beyond_robots_to_nl_hosts_by_deviation": {
   "D2": 239,
   "D4": 3,
-  "D7": 72
+  "D7": 72,
+  "D9": 3
  },
- "status_removed_lines": 320,
+ "status_removed_lines": 323,
  "breach_requests_by_deviation": {
-  "D1 (before that host's robots.txt)": 7,
+  "D1 (before that host's robots.txt)": 4,
   "D2": 245,
   "D4": 3,
-  "D7": 72
+  "D7": 72,
+  "D9": 3
  },
  "max_requests_one_host": 10,
  "status_counts": {
-  "2xx": 3108,
-  "4xx": 2588,
+  "2xx": 3106,
+  "4xx": 2587,
   "3xx": 213,
-  "": 320,
+  "": 323,
   "5xx": 15,
   "timeout": 10,
   "URLError:SSLCertVerificationError": 1
@@ -33,14 +37,14 @@
  "deviation_d2": {
   "n_hosts": 92,
   "requests_beyond_robots_to_them": 245,
-  "note": "TDMRep file, home page and llms.txt requests made under detector v1 to hosts that detector v2 finds to prohibit automated access in robots.txt comments; their data were deleted and not used."
+  "note": "TDMRep file, home page and llms.txt requests made under detector v1 to hosts that detector v2 finds to prohibit automated access in robots.txt comments; their data were removed from the study's files and not used."
  },
  "deviation_d4": {
   "hosts": [
    "actu.fr"
   ],
   "requests_beyond_robots": 3,
-  "note": "read in the scan although robots.txt comments prohibit automated access (missed by detectors v1 and v2: list-style notice); data deleted, response status removed from the log."
+  "note": "read in the scan although robots.txt comments prohibit automated access (missed by detectors v1 and v2: list-style notice); data removed from the study's files, response status removed from the log."
  },
  "deviation_d5": {
   "n_hosts": 98,
@@ -49,7 +53,12 @@
   "robots_states": {
    "ok": 98
   },
-  "note": "targeted re-scan (frozen fetch rules: robots.txt first, 1 request/s/host) of the hosts that detector v3 no longer flags as a general prohibition"
+  "note": "targeted re-scan (frozen fetch rules: robots.txt first, 1 request/s/host) of the hosts that detector v3 no longer flags as a general prohibition",
+  "first_request_utc": "2026-10-03T11:55:54+00:00",
+  "last_request_utc": "2026-10-03T11:56:18+00:00",
+  "extra_host_robots_only": "login.mediahuis.com (robots.txt only, a redirect target of one re-read site)",
+  "rule_change": "D5 changed, after collection, which comment texts count as a general prohibition (coordinator's decision); the fetch mechanics were unchanged",
+  "later_correction": "D7: 24 of the 98 (23 Mediahuis, fd.nl) carry a general prohibition; their data were removed from the study's files"
  },
  "deviation_d7": {
   "hosts": [
@@ -81,7 +90,14 @@
   "n_hosts": 24,
   "requests_in_rescan": 96,
   "requests_beyond_robots": 72,
-  "note": "read in the D5 re-scan although their robots.txt comments prohibit automated collection (general prohibition with an open clause); the study's instructions classed the notice as purpose-specific; data deleted, response status removed from the log, URL and time kept."
+  "note": "read in the D5 re-scan although their robots.txt comments prohibit automated collection (general prohibition with an open clause); the study's instructions classed the notice as purpose-specific; data removed from the study's files, response status removed from the log, URL and time kept."
  },
- "note": "'requests_beyond_robots_to_nl_hosts' counts, by URL and time, every request beyond robots.txt to a host that is robots-only in the final records (detector v4), including those whose response status was removed; each is a breach of the study's access rule, declared as D2, D4 or D7."
+ "deviation_d9": {
+  "hosts": [
+   "www.ici.fr"
+  ],
+  "requests_beyond_robots": 3,
+  "note": "read in the scan although robots.txt comments prohibit scraping and crawling (missed by detectors v1 to v4: \"No scraping, crawling ...\"); found on 2026-12-22; data removed from the study's files, response status removed from the log."
+ },
+ "note": "'requests_beyond_robots_to_nl_hosts' counts, by URL and time, every request beyond robots.txt to a host that is robots-only in the final records (detector v5), including those whose response status was removed; each is a breach of the study's access rule, declared as D2, D4, D7 or D9."
 }

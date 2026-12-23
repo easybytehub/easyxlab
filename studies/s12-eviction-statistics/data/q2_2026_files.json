@@ -1,0 +1,26 @@
+{
+  "published_utc": "2026-10-16T07:30:39+00:00",
+  "published_source": "earliest HTTP Last-Modified of the files",
+  "fetched_utc": "2026-10-19T17:40:35+00:00",
+  "files": {
+    "series_provincias_2T2026.xlsx": {
+      "source": "https://www.poderjudicial.es/stfls/ESTADISTICA/FICHEROS/Crisis/Series - Efecto de la crisis en los organos judiciales por provincias 2T-2026.xlsx",
+      "last_modified_utc": "2026-10-16T07:30:39+00:00",
+      "bytes": 2055265,
+      "sha256": "5f3b4ebb9082ad215dd89a7a65dbac2097d99a5c1884591e3a1fe1a6c8bc1595"
+    },
+    "series_tsj_2T2026.xlsx": {
+      "source": "https://www.poderjudicial.es/stfls/ESTADISTICA/FICHEROS/Crisis/Series - Efecto de la crisis en los organos judiciales por TSJ 2T-2026.xlsx",
+      "last_modified_utc": "2026-10-16T07:30:39+00:00",
+      "bytes": 982393,
+      "sha256": "4fe82e565f993978e6249db97dd1c4bc9ec588f1d33418e6532e16af38a92e4f"
+    },
+    "release_2026T2.xlsx": {
+      "source": "https://www.poderjudicial.es/stfls/ESTADISTICA/FICHEROS/Crisis/Datos sobre el efecto de la crisis en los organos judiciales 2T-2026- con Microempresas.xlsx",
+      "last_modified_utc": "2026-10-16T07:30:39+00:00",
+      "bytes": 632392,
+      "sha256": "ed7ead2da63efa17bf41cae3855a0c9e2a2d39cdd2f1516e74b5ae7d46e14b4c"
+    }
+  },
+  "optional_missing": []
+}

@@ -42,6 +42,9 @@
    "dwellings_inside_a_zone": 39726,
    "share_outside_all_zones": 0.5314722428616919
   },
+  "envct": {
+   "share_outside_all_zones": 0.6192076802415407
+  },
   "dwellings_2017_2024_by_status": {
    "SNCZI T100 or T10": 156,
    "SNCZI T500 (not T100)": 579,
@@ -52,7 +55,7 @@
   "dwellings_2017_2024_inside_arpsi": 735
  },
  "disclosure": {
-  "primary_suppressed_groups": 271,
+  "primary_suppressed_groups": 315,
   "complementary_suppressed_groups": 69
  },
  "gva_footprint": {
@@ -168,6 +171,12 @@
   "upc_thesis_embargo_until": 2030,
   "paper_section_prior_work": 3,
   "pilot_reported_dwellings_in_extent": 11986,
+  "datadista_copernicus_date": "3 November 2024",
+  "datadista_copernicus_dwellings_over": 75000,
+  "datadista_uv_date": "10 November 2024",
+  "datadista_uv_dwellings_over": 130000,
+  "eldiario_dates": "8 and 11 January 2025",
+  "eldiario_paiporta_t500_dwellings": 3500,
   "arpsi_floor_quoted": 0.98
  },
  "year_bands": [

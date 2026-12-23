@@ -28,8 +28,7 @@ site-c,GPTBot,verified,asset,1
 site-c,GPTBot,verified,home,2
 site-c,GPTBot,verified,page,13
 site-c,GPTBot,verified,sitemap,7
-site-c,Google-special,spoofed,page,1
-site-c,Googlebot,spoofed,page,2
+site-c,Googlebot,spoofed,page,1
 site-c,Googlebot,spoofed,vuln-probe,3
 site-c,Googlebot,verified,asset,4
 site-c,Googlebot,verified,home,12
@@ -37,7 +36,6 @@ site-c,Googlebot,verified,page,70
 site-c,Googlebot,verified,robots.txt,22
 site-c,Googlebot,verified,sitemap,23
 site-c,OAI-SearchBot,spoofed,asset,1
-site-c,OAI-SearchBot,spoofed,home,1
 site-c,OAI-SearchBot,spoofed,robots.txt,1
 site-c,OAI-SearchBot,spoofed,vuln-probe,3
 site-c,OAI-SearchBot,verified,robots.txt,7

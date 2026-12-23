@@ -1,0 +1,68 @@
+check,item,count
+amazon_list,prefixes,1292
+amazon_requests,amazonbot: not on the list,539
+amazon_requests,amazonbot: on the list,187
+amazon_requests,amzn-searchbot: not checked,320
+distinct_ips,verified,1512
+distinct_ips,spoofed,51
+distinct_ips,unverifiable,209
+distinct_ips,indeterminate,180
+requests_by_name,"Bingbot: bingbot, spoofed",112
+requests_by_name,"Bingbot: bingbot, verified",1781
+requests_by_name,"Bingbot: bingpreview, verified",9
+requests_by_name,"ClaudeBot: anthropic-ai, spoofed",66
+requests_by_name,"ClaudeBot: claude-web, spoofed",70
+requests_by_name,"ClaudeBot: claudebot, spoofed",533
+requests_by_name,"ClaudeBot: claudebot, verified",1139
+requests_by_name,"Googlebot: google-cloudvertexbot, spoofed",131
+requests_by_name,"Googlebot: google-inspectiontool, verified",52
+requests_by_name,"Googlebot: googlebot, spoofed",682
+requests_by_name,"Googlebot: googlebot, verified",1369
+requests_by_name,"Googlebot: googleother, spoofed",12
+requests_by_name,"Googlebot: googleother, verified",299
+requests_by_name,"YandexBot: yandexbot, spoofed",129
+requests_by_name,"YandexBot: yandexbot, verified",504
+requests_by_name,"YandexBot: yandeximages, verified",2
+requests_by_name,"YandexBot: yandexrenderresourcesbot, verified",7
+spoofed_page_category,2xx,403
+spoofed_page_category,3xx,285
+spoofed_page_category,4xx,1724
+spoofed_anthropic,Google Cloud,793
+spoofed_anthropic,Google Cloud: address also probed,793
+spoofed_anthropic,Google Cloud: address also claimed another operator,793
+spoofed_anthropic,AWS,44
+spoofed_anthropic,AWS: address also probed,44
+spoofed_anthropic,AWS: address also claimed another operator,0
+google_verified,Google-special: google-special,104
+google_verified,Googlebot: google-common,1720
+spoofed_googlebot,Google Cloud,503
+spoofed_googlebot,Google Cloud: distinct addresses,18
+spoofed_googlebot,Google Cloud: address also probed,503
+spoofed_googlebot,Google Cloud: address also claimed another operator,161
+origin_log_requests,site-a: exactly /.env,0
+origin_log_requests,site-a: nested .env,10189
+origin_log_requests,site-b: exactly /.env,0
+origin_log_requests,site-b: nested .env,354
+origin_log_requests,site-c: exactly /.env,0
+origin_log_requests,site-c: nested .env,480
+edge_minus_origin_site-a_30d,"spoofed, status 2xx",1282
+edge_minus_origin_site-a_30d,"spoofed, status 3xx",1488
+edge_minus_origin_site-a_30d,"spoofed, status 4xx",1762
+edge_minus_origin_site-a_30d,"spoofed, status 5xx",2516
+edge_minus_origin_site-a_30d,"verified, status 2xx",3563
+edge_minus_origin_site-a_30d,"verified, status 3xx",-254
+edge_minus_origin_site-a_30d,"verified, status 4xx",184
+edge_minus_origin_site-a_30d,"verified, status 5xx",2
+edge_minus_origin_site-a_30d,"spoofed, category asset",138
+edge_minus_origin_site-a_30d,"spoofed, category home",27
+edge_minus_origin_site-a_30d,"spoofed, category page",2220
+edge_minus_origin_site-a_30d,"spoofed, category robots.txt",1
+edge_minus_origin_site-a_30d,"spoofed, category sitemap",0
+edge_minus_origin_site-a_30d,"spoofed, category vuln-probe",4662
+edge_minus_origin_site-a_30d,"verified, category asset",1208
+edge_minus_origin_site-a_30d,"verified, category home",147
+edge_minus_origin_site-a_30d,"verified, category llms.txt",1
+edge_minus_origin_site-a_30d,"verified, category page",332
+edge_minus_origin_site-a_30d,"verified, category robots.txt",1559
+edge_minus_origin_site-a_30d,"verified, category sitemap",247
+edge_minus_origin_site-a_30d,"verified, category vuln-probe",1

@@ -2,8 +2,8 @@
 
 *EasyxLab · study S21 · status: working draft, not peer-reviewed*
 
-This file holds the analysis plan, frozen before any of its measures were computed (§1), the
-sources (§2), access (§3) and every later deviation (§9). The plan was written after the scout's
+This file holds the analysis plan (§1), frozen, by our own record (§9.8), before any of its
+measures were computed; the sources (§2), access (§3) and every later deviation (§9). The plan was written after the scout's
 pilot (report K1) was known: the four-quarter sums for Madrid, Barcelona, Valencia, Málaga,
 Alicante, Baleares and Spain, and the Madrid and Barcelona quarterly counts for 2023–2026. We
 recomputed those and they match. Nothing else in §1.3–§1.9 had been computed. The in-sample
@@ -123,7 +123,9 @@ quarter of 2026 (§1.9, `PREDICTIONS.md`).
 
 ## 2. Sources
 
-All downloads were made on 2026-10-04 with `scripts/fetch.py` and `scripts/fetch_portugal.py`.
+The sources the scripts read were downloaded on 2026-10-04 with `scripts/fetch.py` and
+`scripts/fetch_portugal.py`; legal texts read later are dated where they are cited, in the table
+(5 October 2026), in §9.13 and in §10 (22 December 2026).
 `data/sources.json` gives each URL and the SHA-256 of every file kept in `data/raw/`.
 
 | source | host | what we used | licence or terms as stated |
@@ -184,7 +186,8 @@ purchases differ by at most 4.
   TRLPI art. 67). In practice we followed it everywhere.
 - **Notariado and Registradores.** The Notariado's statistics portal forbids reproduction, and
   Registradores' site blocks us with a firewall. We used neither.
-- **WebSearch.** Open web search was not available to us, so none was made.
+- **WebSearch.** Open web search was not available to us: the one attempt (html.duckduckgo.com,
+  4 October 2026) met a challenge page and returned no results.
   Discovery went through OpenAlex, Crossref, sitemaps and one outlet's topic page.
 
 ## 4. Definitions
@@ -211,8 +214,8 @@ purchases differ by at most 4.
 
 ## 9. Deviations from the frozen plan, and additions
 
-§9.1–§9.8 were made on 2026-10-04 and §9.9–§9.10 on 2026-10-05, all after the frozen plan's
-measures had been computed.
+§9.1–§9.8 were made on 2026-10-04, §9.9–§9.10 on 2026-10-05, §9.11 on 2026-10-15, §9.12 on
+2026-10-19 and §9.13 on 2026-12-22, all after the frozen plan's measures had been computed.
 
 ### 9.1 History of the two cities' share (added)
 
@@ -319,8 +322,9 @@ was rebuilt from public sources:
 
 ### 9.8 Pre-registration, after the review
 
-`PREDICTIONS.md` was committed (204bcf6) before the review. A dated «Deviations» section was
-appended to it, before the release of 16 December 2026:
+`PREDICTIONS.md` was first committed on 4 October 2026 (22:20 CEST) in EasyxLab's private research
+repository (commit 204bcf6, not in the public repository), before the review. A dated «Deviations»
+section was appended to it, before the release of 16 December 2026:
 - **Test 2** is respecified. A rebound now means a realised share above the upper end of the 90%
   interval. The old benchmark lay inside Madrid's interval.
 - **Test 2b** is replaced by a further-fall test (below the lower end). The old 2b could fail only
@@ -331,9 +335,18 @@ The scored values are frozen in `data/predictions_2026Q3_frozen.csv`. `scripts/p
 it only if it is missing, and `evaluate` refuses to score it if its SHA-256 differs from
 `data/freeze.json`. That file also holds the SHA-256 of the plan block above.
 
-The «Deviations» section is the only change to `PREDICTIONS.md` since its first commit: lines 1–58
-are byte-identical to 204bcf6 (`git diff 204bcf6 -- PREDICTIONS.md`). Its status line, «not to be
-edited after its first commit», is part of the registered text and is left as it was.
+The «Deviations» section is the only change since that first commit: lines 1–58 are
+byte-identical to 204bcf6, checked in the private repository. In public, the earliest snapshot we
+know of that holds the file is commit 4940e56c59bf9a61e3448b335e98b279822bbf4a of
+github.com/easybytehub/easyxlab (5 October 2026, 11:50 UTC), reachable by its SHA; there
+`PREDICTIONS.md`, the plan block and `data/predictions_2026Q3_frozen.csv` are byte-identical to
+this version. Its status line, «not to be edited after its first commit», is part of the
+registered text and is left as it was.
+
+The freeze time of the plan, 19:09:48 UTC on 4 October 2026, is our own record. The plan block
+and `data/freeze.json` were committed to the private repository in the same second as the
+results (22:52:41 CEST that day), so the hash shows that the block has not changed since it was
+published, not when it was written.
 
 ### 9.9 Changes after the second review (2026-10-05)
 
@@ -359,6 +372,102 @@ No number changed, and the plan block and `PREDICTIONS.md` are untouched:
   the paper's abstract and the README;
 - two more process notes the reader cannot check were removed or reworded in this file.
 
+### 9.11 Changes after the reread of 15 October 2026
+
+The plan block and `PREDICTIONS.md` are untouched. Two sentences were wrong: the general market
+(below) and, in the paper, «Its B share (1.78%) was the highest it had ever had» (under «Text»):
+- «The general market fell little» (README): from B to P, all purchases in the two cities rose
+  14.1% (rest +15.6%) and Spanish residents' 15.6% (rest +20.1%). The relative figures, −1.3% and
+  −3.7%, were right; the README now says the market rose, a little less than elsewhere, as the
+  paper did.
+
+Code (no published number changed; `data/` rebuilds byte for byte):
+- `fetch.py` downloads the MIVAU workbooks every time, since MIVAU replaces them at each release.
+  Before, a copy that already held them kept the release of 1 October 2026, and `evaluate`
+  would have reported 2026Q3 as missing after 16 December 2026.
+- `predict.py evaluate` exits 1 after the release date if `data/` still lacks 2026Q3, and asks for
+  a new fetch. `tests/test_predict.py` covers this and scores a simulated 2026Q3.
+- `build.py` records in `data/sources.json` the day (UTC) table 1.6 was downloaded, instead of a fixed
+  date, and the Last-Modified header only for the release of 1 October 2026.
+- `check_headlines.py` also checks the high-value row, the unweighted planned tests, the general
+  market and the Madrid-only buyer groups.
+
+Text:
+- the abstracts give the unweighted six-province check (−0.15, p = 0.025) beside the primary
+  weighted one, and say that the «no other buyer group fell by more than 3.7%» bound is for the
+  two provinces pooled (in Madrid alone, foreign residents fell 9.0% and Spanish residents 9.1%
+  against the rest);
+- the tax announcement is dated 15 October 2026 and the decree-laws of 6 October are named;
+- Madrid's B share (1.78%) is higher than in any year before 2023, not the highest ever (2023:
+  1.82%);
+- the pre-registration record says which commits are private and which public copy can be
+  checked (§9.8); `data/freeze.json` gains two keys that say the same, and its hashes are
+  unchanged;
+- the one web-search attempt is reported (§3).
+
+### 9.12 Changes after the closing review of 19 October 2026
+
+The plan block and `PREDICTIONS.md` are untouched, and `data/` is unchanged.
+
+One number was wrong:
+- over the 15 spaced placebo dates, the smallest attainable p, which is also the p of the fall from
+  the rush, is 1/16 = 0.0625. The house rounding (decimal half-up) writes it 0.063, not 0.062
+  (README placebo row, paper §5.3). `check_headlines.py` printed it with binary rounding, which
+  gives 0.062, and so passed it.
+
+Wording (no number changed):
+- paper §5.1 and §6: the weighted planned geographic tests do not support a repeal effect, but the
+  planned unweighted six-province check (−0.15, p = 0.025 from B to P; −0.22, p = 0.010 from A to P)
+  points to it. «None of the planned geographic tests supports a repeal effect» was wrong, and so
+  was «did not fall more than the rest» without saying in which test;
+- the «no other buyer group fell by more than 3.7%» bound is from B to P; from A to P, Spanish
+  residents fell 5.9% against the rest (README and paper abstracts, paper §5.2 and §6);
+- the unweighted check weighs each of the 19 units equally, not each province: the 34 provinces
+  with fewer than 100 foreign non-resident purchases in B are one unit;
+- the real fall is more extreme than all five non-overlapping placebo dates, not one of them;
+- MIVAU's value bands are «(450.001-600.000)» and «(600.001-750.000)», so the high-value count is
+  of purchases over €600,000 and the low-value count of €450,000 or less. The frozen plan (§1.5,
+  §1.6) says «€600,000 or more» and «under €450,000» and is left as written; the computation has
+  always used the bands;
+- in 2025Q1 the two cities together did not fall (837 against 824 in 2024Q4); Madrid alone went
+  from 342 to 335;
+- smaller: «Three qualifications» (paper §5.2); the dates of the later legal checks in the heading
+  of paper §2; in Catalonia it is the general stamp-duty rate (1.5%) that did not change
+  (Decreto-ley 5/2025 changed letter a of art. 642-1 and added the bonus of art. 642-6); the
+  notarial and registry statistics, not the press, record the buyer's nationality; what
+  `check_headlines.py` recomputes and what it reads (paper, «Automation and review»); this file's
+  opening sentence, the dates of §9, the two wrong sentences of §9.11 and the download date of §2.
+
+Code (no published number changed):
+- `check_headlines.py` rounds with decimal ROUND_HALF_UP (`s21lib.half_up`, tested), as
+  `tools/render.py` does. It also checks the other three rows of the placebo table of paper §5.3,
+  and computes the five non-overlapping placebo values from the counts: rounding again the two
+  decimals of `data/placebo_dates.csv` would give −9.5% for 2016Q2, where the value is −9.446%.
+- `predict.py evaluate` prints with the same rounding.
+
+The frozen table of `PREDICTIONS.md` rounds to two decimals shares that the frozen CSV holds at
+three, so four of its cells differ by 0.01 from the share rounded once: Cádiz's predicted share is
+1.23% (the table says 1.24), Granada's lower bound 0.85% (0.84), Asturias's predicted share 0.39%
+(0.40) and Tarragona's 2023Q3 share 1.41% (1.42). The table is left as frozen. None of the four is
+Madrid or Barcelona, and `evaluate` scores the CSV, which is unchanged. `check_headlines.py`
+compares the table with the formatting that wrote it.
+
+### 9.13 Changes after the legal re-read of 22 December 2026
+
+The plan block and `PREDICTIONS.md` are untouched. No figure of the analysis changes; in
+`data/summary.json` only the legal dates of the `text` block do.
+- **The decree-laws of 6 October.** On 12 November 2026 the Diputación Permanente of the Congress
+  validated Real Decreto-ley 29/2026 (BOE-A-2026-23755) and repealed Real Decreto-ley 28/2026
+  (BOE-A-2026-23754), which was to take effect on 15 November.
+- **The tax announcement** is now dated 22 December 2026. We read the consolidated ITP-AJD law and
+  searched the text of Real Decreto-ley 30/2026 to 49/2026 for non-residents and non-EU buyers, and
+  the titles of the BOE's daily summaries from 14 October to 22 December 2026 for new tax laws.
+- **The out-of-sample test has not been run.** The release was due on 16 December 2026. On 22
+  December `apps.fomento.gob.es` answered HTTP 503 to the workbook of table 1.6 and to the
+  bulletin's pages, so we do not know whether 2026Q3 is out. A second attempt later that day got 503
+  for every workbook. `bash scripts/run.sh fetch && bash scripts/run.sh evaluate` stays as
+  registered.
+
 ## 10. What was not possible
 
 - **EU and non-EU buyers in Spain.** MIVAU table 1.6 does not separate them, and neither does
@@ -378,7 +487,8 @@ No number changed, and the plan block and `PREDICTIONS.md` are untouched:
   per file. The Internet Archive holds 2021Q1, 2022Q1 and 2025Q1 (and the live file 2026Q1), but
   not 2023Q1 or 2024Q1.
 - **The tax announcement.** It cannot be separated from the repeal with quarterly data. Its legal
-  status was checked: no rule in the BOE.
+  status was last checked on 22 December 2026: no rule in the BOE, including Real Decreto-ley
+  28/2026 to 49/2026 (§9.13).
 - **Press data journalism.** Open web search was not available to us, and El País and
   elEconomista block us. The press items in paper §3 come from search snippets found by the
   reviewer:

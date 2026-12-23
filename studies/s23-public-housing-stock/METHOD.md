@@ -5,16 +5,16 @@
 ## 1. Sources
 
 Everything was downloaded on 4 October 2026, except the sources added after review (the
-electronic office, the two court rulings, CASA 47, and seven prior-work pages), downloaded on 5
+electronic office, the two court rulings, CASA 47, and ten prior-work pages), downloaded on 5
 October 2026. Third-party files stay in `data/raw/` (not
 published). `data/` holds the literal passages, the numbers we extracted and our
 calculations.
 
 | source | host and access | what we took | licence or terms |
 |---|---|---|---|
-| Ley 12/2023 (consolidated text, metadata, amendment record); RD 326/2026, RD 42/2022, RD 106/2018 and RD 233/2013 (state housing plans); RDL 26/2026 | `www.boe.es`, legislation open-data API (`/datosabiertos/api/legislacion-consolidada/id/{id}/texto`) | preambles, art. 3, arts. 27–33, final provisions | legal texts are not protected by copyright (art. 13 LPI); BOE reuse conditions |
+| Ley 12/2023 (consolidated text, metadata, amendment record); RD 326/2026, RD 42/2022, RD 106/2018 and RD 233/2013 (state housing plans); RDL 26/2026 (repealed by Congress, BOE-A-2026-20526) | `www.boe.es`, legislation open-data API (`/datosabiertos/api/legislacion-consolidada/id/{id}/texto`) | preambles, art. 3, arts. 27–33, final provisions | legal texts are not protected by copyright (art. 13 LPI); BOE reuse conditions |
 | Constitutional Court rulings STC 79/2024 and STC 190/2025 | `www.boe.es/buscar/doc.php?id=…` (allowed by robots.txt; the `/diario_boe/xml.php` path is disallowed and was not used) | the passages on art. 32 | not protected by copyright (art. 13 LPI) |
-| The Ministry's electronic office (sede electrónica), the venue art. 32.2 names | `mivau.sede.gob.es`: home page, site map, procedure search (robots.txt answers 404) | the site's structure; search results for «memoria», «inventario», «parque», «vivienda social» | — |
+| The Ministry's electronic office (sede electrónica), which we take to be the venue art. 32.2 means | `mivau.sede.gob.es`: home page, site map, procedure search (robots.txt answers 404) | the site's structure; search results for «memoria», «inventario», «parque», «vivienda social» | — |
 | CASA 47, Entidad Estatal de Vivienda (the State housing entity, formerly SEPES) | `www.casa47.es`: transparency page, Plan Anual de Actuación 2026, Informe de gestión 2024, evaluation of the annual plan, pages on the Sareb transfer and the rental portal | statements on the State's housing stock | public-sector information; quoted and cited |
 | BOE daily summaries, 26 May 2023 – 3 October 2026 | `www.boe.es`, open-data API (`/datosabiertos/api/boe/sumario/{YYYYMMDD}`), one request per day | the title of every item | as above |
 | Observatorio de Vivienda y Suelo (OVS), *Boletín Especial Vivienda Social* 2020 (NIPO 796-20-148-8) and 2024 (NIPO 179-24-022-6); the ministry's publications catalogue | `publicaciones.transportes.gob.es` (the ministries' publications centre), free download | introductions, Tablas 2.1–2.3 and 2.8; titles of the catalogue | public-sector information (Ley 37/2007); quoted and cited |
@@ -24,8 +24,8 @@ calculations.
 | OECD Affordable Housing Database, PH4.2 (PDF and workbook, updated 24 Nov 2025) | `webfs.oecd.org` | Spain's figure, the EU and OECD averages, the country values | OECD terms; quoted and cited |
 | Housing Europe, *The State of Housing* 2019, 2021 and 2025 (Spain profile) | `www.housingeurope.eu`, `stateofhousing.eu` | Spain's profile | © Housing Europe; quoted and cited |
 | Banco de España, Informe Anual 2023 ch. 4; Documento Ocasional 2432 (2024); Informe Anual 2024 | `www.bde.es` | the stock figure and the averages it uses | quoted and cited |
-| European Commission and Council: Council recommendations to Spain 2019–2026, country reports on Spain 2019–2026, COM(2025) 1025, SWD(2025) 1053 | Cellar (`publications.europa.eu`): SPARQL to list the country reports, then the English XHTML of each work | every sentence on social or public housing with a number | Commission reuse policy (Decision 2011/833/EU) |
-| datos.gob.es | `/apidata/` linked-data API | 20 title searches; all datasets of the housing ministry's publisher code | — |
+| European Commission and Council: Council recommendations to Spain and country reports on Spain, 2019–2026 except 2021, COM(2025) 1025, SWD(2025) 1053 | Cellar (`publications.europa.eu`): SPARQL to list the country reports, then the English XHTML of each work | the sentences that give the size of the social or public housing stock, or an average it is compared with | Commission reuse policy (Decision 2011/833/EU) |
+| datos.gob.es | `/apidata/` linked-data API | 20 title searches (one, «habitatge», was cut at its first 1,000 results); all datasets of the housing ministry's publisher code | — |
 | Transparency Portal | `transparencia.gob.es` sitemap and four housing pages | housing pages | — |
 | Regional open data | Catalonia (`analisi.transparenciacatalunya.cat`, Socrata API), Andalusia (`juntadeandalucia.es` CKAN API) | catalogue searches; the Generalitat's asset inventory, aggregated by query | — |
 | Prior work | Crossref, OpenAlex, Bing News RSS (`/news/search?format=rss`), press pages | see `data/prior_work_search.csv` | — |
@@ -37,22 +37,23 @@ clock shared by all processes, and logs every request to `work/fetch_log.jsonl`.
 120 seconds. Python could not verify the TLS chain of `publicaciones.transportes.gob.es`, which
 does not send its intermediate certificate. For that case the fetcher falls back to
 `curl --max-time 120`, which verifies the chain against the system store. TLS was never
-disabled. By 5 October 2026, 1,792 requests were logged, 1,253 of them to the BOE.
+disabled. 
 
 **Not used, and why.**
 - **`www.mivau.gob.es`** (the Ministry of Housing) answers HTTP 403 with a page titled «Página web
   bloqueada», to robots.txt and to its home page alike. We did not try to get round it. (Its
-  electronic office is a different host, `mivau.sede.gob.es`, which we read; a first attempt used
-  a wrong hostname, `sede.mivau.gob.es`.)
+  electronic office is a different host, `mivau.sede.gob.es`, which we read; the first draft of this study
+  named a wrong hostname, `sede.mivau.gob.es`.)
 - **`datos.comunidad.madrid`**: its robots.txt disallows every agent. The Madrid social-housing
   agency's stock dataset is there, so we did not read it.
 - **`data.europa.eu`**: its robots.txt disallows the search API.
-- **`servicios.ine.es`** (INE's API) reset every connection. We used the CSV files on
+- **`servicios.ine.es`** (INE's API) reset both connections we tried, for its robots.txt. We used the CSV files on
   `www.ine.es` instead.
-- **`www.oecd.org`** answers 403. The OECD's 2025 Economic Survey of Spain, whose figure the
-  press quotes, could not be opened.
+- **`www.oecd.org`** answered 403 to our first requests (robots.txt and a 2020 policy brief); later runs
+  requested the brief three more times (404). We did not request the OECD's 2025 Economic Survey of Spain,
+  whose figure the press quotes.
 - **`provivienda.org`** and **`fundacionalternativas.org`** answered with a CAPTCHA page (HTTP
-  202). `www.elperiodico.com` answered 406.
+  202). `www.elperiodico.com` answered 406 to the three requests for one article.
 - **`app.bde.es`** (the Banco de España's redirector for some files) has an unreachable
   robots.txt, which we treat as a full disallow.
 
@@ -84,7 +85,7 @@ countries that the 2023 housing law (EU-13) and the 2026–2030 Plan (EU-14) set
 figure; shares for named countries in other documents (for example the Banco de España's 14%
 for France) are not collected. EU-04 is the Banco de España's average for «economías
 europeas» and the OECD, not for the EU.
-Statements without a number (2022–2024 country reports, 2023 recommendation) are included as
+Statements without a number (2022 and 2024 country reports, 2023 recommendation) are included as
 concept H, because they show when numbers entered the EU texts.
 
 ## 3. Tables of the Ministry's bulletins
@@ -101,7 +102,7 @@ concept H, because they show when numbers entered the EU texts.
 
 In the 2020 regional table, empty cells are assigned to columns by position. The script then
 compares every printed total with the sum of the printed rows, and every printed change with
-the difference of the printed levels (`data/ovs_checks.csv`). Seven unit tests cover the
+the difference of the printed levels (`data/ovs_checks.csv`). Unit tests cover the
 parsers on literal lines.
 
 ## 4. Reconciliation
@@ -119,8 +120,9 @@ parsers on literal lines.
 - **EU averages of the Ministry's bulletins**: recomputed from Tabla 2.1, with and without the
   United Kingdom.
 - **The municipal component**: the observed municipal rental stock, scaled by population as
-  the bulletin describes, over our sample (181 municipalities, 24.0 million people) and over the
-  bulletin's stated base (24.5 million).
+  the bulletin describes, over our sample (181 municipalities, 24.0 million people) and over the two bases the
+  bulletin states: 168 municipalities with 24.5 million people (introduction) and 183 with 24,252,216
+  (conclusions).
 - **The ECV series** 2012–2025, to test which published shares equal a year of it.
 - **`data/reconciliation.csv`**: 17 differences, each with figures, explanation, category and
   a numerical check. Categories:
@@ -141,7 +143,7 @@ parsers on literal lines.
 
   A figure repeated in several documents (the Commission's and the Council's 9%) is counted
   once. A statement about coverage, such as the absence of the State's own stock from the
-  national counts, is not a difference between figures and is not in the table.
+  Ministry's survey counts, is not a difference between figures and is not in the table.
 
 ## 5. The art. 32 report
 
@@ -151,7 +153,7 @@ parsers on literal lines.
 1. **The amendment record** of Ley 12/2023: any change to art. 32.
 2. **The Constitutional Court.** STC 79/2024 and STC 190/2025, read from `/buscar/doc.php`, for
    what they say about art. 32 and its scope.
-3. **The Ministry's electronic office** (`mivau.sede.gob.es`), the venue art. 32.2 names: home
+3. **The Ministry's electronic office** (`mivau.sede.gob.es`), which we take to be the venue art. 32.2 means: home
    page, site map, and the procedure search for «memoria», «inventario», «parque» and
    «vivienda social».
 4. **The Ministry's main website** (`www.mivau.gob.es`): HTTP 403.
@@ -159,8 +161,10 @@ parsers on literal lines.
 6. **Every BOE issue** from 26 May 2023 to 3 October 2026 (`scripts/boe_sumarios.py`): 1,227
    days, 1,054 issues. Item titles are matched against a pattern for the public or social
    housing stock, inventories, annual reports, the "mapa de la vivienda" and art. 32
-   (`data/boe_title_hits.csv`). False positives such as «Memoria Democrática» are excluded.
-7. **datos.gob.es**: 20 title searches, and every dataset of the housing ministry's publisher
+   (`data/boe_title_hits.csv`). False positives such as «Memoria Democrática» are excluded. The pattern
+   does not catch «parque estatal» or «vivienda pública»; titles with those words were checked separately
+   (2026-12-23) and none announces an inventory, annual report or map.
+7. **datos.gob.es**: 20 title searches (one, «habitatge», was cut at its first 1,000 results), and every dataset of the housing ministry's publisher
    code.
 8. **The publications catalogue**: every title in the housing categories, including all the
    housing ministry's publications since 2023.
@@ -177,7 +181,8 @@ excluded.
 `scripts/prior_work.py` ran:
 - 10 queries each on Crossref (top 20) and OpenAlex (top 25);
 - 24 Bing News RSS queries;
-- greps of three institutional pages (OECD policy brief, Fundación Alternativas, AIReF);
+- one AIReF page, searched for terms; two more institutional pages could not be read (an OECD policy
+  brief, 403 and then 404, and Fundación Alternativas, CAPTCHA);
 - site searches of Funcas, Housing Europe and Newtral, for an existing reconciliation;
 - one Funcas article and two Newtral fact checks;
 - 12 press articles (11 read, one answered HTTP 406).
@@ -187,19 +192,20 @@ We also read the OpenAlex records of seven works found this way.
 
 ## 7. What could not be done
 
-- **The art. 32 report on the ministry's main site.** We checked the electronic office that the
-  law names, but the main site (`https://www.mivau.gob.es/`) answers 403 to our client, and we
+- **The art. 32 report on the ministry's main site.** We checked the Ministry's electronic
+  office, but the main site (`https://www.mivau.gob.es/`) answers 403 to our client, and we
   did not check it any other way. A report published only there cannot be excluded.
 - **The OECD Economic Survey of Spain 2025.** The press quotes it as putting social rent at
-  «tan solo el 3% del parque inmobiliario». We could not open it (`www.oecd.org`, 403).
+  «tan solo el 3% del parque inmobiliario». We did not read it: `www.oecd.org` had answered 403 to our client.
 - **Regional agencies' own figures cannot be summed.**
   - Madrid's agency publishes a stock dataset, but on a portal whose robots.txt disallows us.
   - Catalonia's asset inventory (13,552 items) does not itemise the housing agency's stock.
-  - Andalusia's catalogue has no stock dataset.
-  - The Basque datasets are contract registers.
+  - Our search of Andalusia's catalogue found no stock dataset.
+  - The datasets of Alokabide, the Basque public rental company, are contract registers.
 - **The Ministry's municipal scaling.** The bulletin does not publish it. Our sample (181
-  municipalities, 24.0 million people) gives 120,805; the bulletin's stated base (168
-  municipalities, 24.5 million) gives 118,419; the printed figure is 121,000.
+  municipalities, 24.0 million people) gives 120,805; the bulletin's introduction (168
+  municipalities, 24.5 million) gives 118,419 and its conclusions (183 municipalities, 24,252,216) give
+  119,629; the printed figure is 121,000.
 - **Provivienda's figures** (cited by the Commission) are behind a CAPTCHA.
 - **The Census 2021 tenure tables.** INE's API was unreachable. We rely on the Census project
   document and on Housing Europe's note that the Census does not separate social rent.

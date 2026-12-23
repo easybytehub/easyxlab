@@ -1,6 +1,6 @@
 # VERIFICATION — S16
 
-Everything below runs offline from the published `data/` with Python ≥ 3.10 and the standard
+Sections 1 and 2 run offline from the published `data/` with Python ≥ 3.10 and the standard
 library only.
 
 ## 1. What `run.sh` and `check_headline.py` do
@@ -9,33 +9,32 @@ library only.
 EasyxLab's private copy, `data/records.csv` from the raw scan), runs the unit tests and then
 `scripts/check_headline.py`.
 
-`check_headline.py` builds a fixed list of phrases from `data/`: about 45 for the README abstract
+`check_headline.py` builds a fixed list of phrases from `data/`: for the README abstract
 (counts with denominators and percentages, Wilson intervals, fully-read and all-site denominators,
 "at least"/"at most" figures, the frozen-rule sensitivity, contradictions under each rule, the TDMRep
-channel split, band figures, breach counts D1/D2/D4/D7, the three detector audits, the provider
-panel) and about 45 for [the paper](https://easybyte.es/lab/studies/s16/paper/) when present (the same headline phrases plus the class table
+channel split, band figures, breach counts D1/D2/D4/D7/D9, the three detector audits, the provider
+panel) and for [the paper](https://easybyte.es/lab/studies/s16/paper/) when present (the same headline phrases plus the class table
 rows, all-site figures, frozen-rule figures, France and Poland with CIs, the three bands with CIs,
-"403 sites block all four", llms.txt, `noai`, CrUX buckets, comment counts, D2/D5/D7/D8). Each phrase
-must occur in the text. Inside the studies repository it also checks five phrases of the study's row
-in the root `README.md`, and it fails if any of three phrases that the third review (2026-10-05)
+"403 sites block all four", llms.txt, `noai`, CrUX buckets, comment counts, D2/D5/D7/D8, the sites that refused us). Each phrase
+must occur in the text. Inside the studies repository it also checks phrases of the study's row
+in the root `README.md`, and it fails if any phrase that the third review (2026-10-05)
 found false returns to the README, the paper or that row ("would meet no machine-readable
 reservation" and its variants: 23 of the 480 state a reservation in `noai` or `Content-Usage: ai=n`). Matching respects number boundaries, so "0
 contradictions" cannot match "10 contradictions". The script exits 1 if any phrase is missing.
 
 It does **not** check numbers in the text that are not on its list, nor whether the words around
-a number are right ("at least" against "at most", or which denominator applies). Those were checked
-by the independent review and are listed in section 2 for anyone to recompute.
+a number are right ("at least" against "at most", or which denominator applies). Section 2 recomputes the headline figures.
 
 ```bash
 ./run.sh
 python3 scripts/check_headline.py
-python3 -m unittest discover -s tests       # 25 parser tests (robots extras, TDMRep, meta, detectors v1–v4, verdict)
+python3 -m unittest discover -s tests       # robots extras, TDMRep, meta, detectors v1–v5, verdict, rounding, published counts
 ```
 
 ## 2. The headline figures by hand
 
-`ok` = sites that answered for `robots.txt` (1,510). `full` = `ok` without a `read_reason` (1,356).
-The frozen-rule sensitivity is `full` without the rows where `rescan_d5` = 1 (1,282).
+`ok` = sites that answered for `robots.txt` (1,510). `full` = `ok` without a `read_reason` (1,355).
+The frozen-rule sensitivity is `full` without the rows where `rescan_d5` = 1 (1,281).
 
 ```bash
 python3 - <<'PY'
@@ -64,7 +63,7 @@ fz = [r for r in full if r['rescan_d5'] != '1']
 print('frozen rule: full', len(fz), 'agnostic', sum(r['class'] == 'agnostic_reservation' for r in fz), 'contradictions', sum(r['contradiction'] == '1' for r in fz))
 print('robots-only', collections.Counter(r['deleted_after_collection'] or 'stopped in scan' for r in ok if r['read_reason']))
 PY
-python3 -c "import json; [print(n, json.load(open('data/'+n))) for n in ('deviation_d2.json','deviation_d4.json','deviation_d5.json','deviation_d7.json','independent_audit_v3.json','independent_audit_v2.json','comment_audit_summary.json')]" | cut -c1-400
+python3 -c "import json; [print(n, json.load(open('data/'+n))) for n in ('deviation_d2.json','deviation_d4.json','deviation_d5.json','deviation_d7.json','deviation_d9.json','independent_audit_v3.json','independent_audit_v2.json','comment_audit_summary.json')]" | cut -c1-400
 ```
 
 Wilson 95% intervals are computed by `aggregate.wilson` (z = 1.96).
@@ -81,5 +80,5 @@ channel and the verdict. Sites change their files; each published record has `ch
 - Our audit labels (in `scripts/comment_audit.py`) are an AI agent's reading. The independent
   reviewer's labels are in its report; `data/independent_audit_v2.json` gives its figures.
 - `data/request_audit.json` was computed from the private request log, in which the response
-  status of the D2, D4 and D7 requests has been removed; it counts those requests by URL and time
+  status of the D2, D4, D7 and D9 requests has been removed; it counts those requests by URL and time
   (`breach_requests_by_deviation`).

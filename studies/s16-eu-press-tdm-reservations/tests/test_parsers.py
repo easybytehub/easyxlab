@@ -1,10 +1,15 @@
 """Unit tests for the S16 parsers (stdlib unittest; run: python3 -m unittest discover -s tests)."""
+import csv
+import json
 import os
 import sys
+import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 
+import aggregate as A  # noqa: E402
 import nlcomments as N  # noqa: E402
 import optout_check as O  # noqa: E402
 import robots9309 as R  # noqa: E402
@@ -190,6 +195,92 @@ class Verdict(unittest.TestCase):
 
     def test_unreachable(self):
         self.assertEqual(O.verdict(self.rec(robots={"state": "unreachable"}))["class_"], "robots_unreachable")
+
+
+
+class ClosingReview11(unittest.TestCase):
+    """Deviation D9, the half-up percentage and the published counts."""
+
+    def test_v5_wordings(self):
+        for body in ["# No scraping, crawling, or systematic extraction of content\nUser-agent: *\nAllow: /\n"]:
+            self.assertTrue(N.scan(body)["nl_prohibition"], body)
+        for body in ["# Our articles may not be used to train AI models\nUser-agent: *\nAllow: /\n",
+                     "# Search indexing allowed, no AI training\nUser-agent: *\nAllow: /\n"]:
+            self.assertTrue(N.scan(body)["nl_reservation"], body)
+        body = "# Block AI bots\nUser-agent: GPTBot\nDisallow: /\n"
+        self.assertFalse(N.scan(body)["nl_reservation"] or N.scan(body)["nl_prohibition"])
+
+    def test_percentages_round_half_up(self):
+        self.assertEqual(A.pct1(74, 800), 9.3)  # 9.25: round() gives 9.2
+
+    def test_published_counts(self):
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "summary.json")) as f:
+            s = json.load(f)
+        c = s["channel_answers"]
+        self.assertEqual((s["fully_read"], s["robots_only"], s["full"]["classes"]["agnostic_reservation"]["k"]), (1355, 155, 98))
+        self.assertEqual((s["comments"]["statement_any"]["k"], s["named_only_breakdown"]["total"]), (221, 84))
+        self.assertEqual((c["robots_status_all"]["200"], c["robots_status_all"]["202"]), (1412, 9))
+        self.assertEqual((c["home_not_200"], c["all_three_refused"], c["robots_refused_none_stated"]), (113, 72, 73))
+
+
+class ClosingReview12(unittest.TestCase):
+    """D1 counts only the requests sent before the host's first /robots.txt."""
+
+    def test_d1_requests(self):
+        data = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
+        with open(os.path.join(data, "request_audit.json")) as f:
+            a = json.load(f)
+        self.assertEqual((a["first_request_not_robots"], a["requests_before_robots"]), (1, 4))
+        self.assertEqual(a["breach_requests_by_deviation"]["D1 (before that host's robots.txt)"], 4)
+
+
+class ClosingReview15(unittest.TestCase):
+    """Sites flagged late are not all sites that received requests."""
+
+    def test_sites_behind_the_breach_counts(self):
+        data = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
+        with open(os.path.join(data, "summary.json")) as f:
+            a = json.load(f)["access"]
+        self.assertEqual((a["d2_sites"], a["d2_sites_requested"], a["robots_only_sites_requested"]), (92, 80, 81))
+        with open(os.path.join(data, "deviation_d2.json")) as f:
+            d2 = set(json.load(f)["hosts_data_deleted"])
+        with open(os.path.join(data, "records.csv"), newline="") as f:
+            closed = [r["host"] for r in csv.DictReader(f) if r["host"] in d2 and r["unnamed_blocked_root"] == "1"]
+        self.assertEqual(len(closed), 12)
+
+
+class ClosingReview14(unittest.TestCase):
+    DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
+
+    def rows(self, name):
+        with open(os.path.join(self.DATA, name), newline="") as f:
+            return list(csv.DictReader(f))
+
+    def test_rescan_file_is_cleaned_too(self):
+        import apply_detectors as A
+        rec = dict(host="a.example", robots=dict(state="ok"), read=dict(home=True), home=dict(status=200),
+                   tdmrep_file=dict(state="ok"), llms_txt=dict(state="absent"))
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "rescan.jsonl")
+            with open(path, "w") as f:
+                f.write(json.dumps(rec) + "\n" + json.dumps(dict(rec, host="b.example")) + "\n")
+            with mock.patch.object(A.O, "verdict", return_value={}):
+                self.assertEqual((A.scrub_rescan({"a.example"}, path), A.scrub_rescan({"a.example"}, path)), (1, 0))
+            with open(path) as f:
+                a, b = map(json.loads, f)
+        self.assertEqual((a["home"]["fetched"], a["llms_txt"]["state"], b["home"]["status"]), (False, "deleted_d7", 200))
+
+    def test_robots_only_rows_carry_nothing_read_beyond_robots(self):
+        for r in self.rows("records.csv"):
+            if r["read_reason"]:
+                self.assertEqual((r["home_status"], r["tdmrep_file_status"], r["tdmrep_header"], r["tdmrep_meta"]), ("",) * 4, r["host"])
+
+    def test_quoted_evidence_lengths_and_refusals(self):
+        self.assertEqual(max(len(v) for r in self.rows("providers_panel.csv") for k, v in r.items() if k.endswith("_evidence")), 220)
+        d5 = self.rows("d5_status_changes.csv")
+        self.assertEqual((max(len(r["old_evidence"]) for r in d5), max(len(r["v3_reservation_evidence"]) for r in d5)), (120, 32))
+        refused = [r for r in self.rows("records.csv") if r["robots_status"] in ("202", "403", "406", "429")]
+        self.assertEqual(len(refused), 76)
 
 
 if __name__ == "__main__":

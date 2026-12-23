@@ -52,21 +52,21 @@
   },
   "valencia 2026-03-28": {
    "listings": 2567,
-   "in_range_chance_match_pct": 1.1,
+   "in_range_chance_match_pct": 9.6,
    "full_format_chance_match_pct": 0.1,
    "not_found": 218,
-   "not_found_above_highest_registry_number": 13,
+   "not_found_above_highest_registry_number": 51,
    "not_found_frozen_rule": 218,
-   "not_found_frozen_rule_above_highest_registry_number": 13
+   "not_found_frozen_rule_above_highest_registry_number": 51
   },
   "valencia 2026-06-26": {
    "listings": 3117,
-   "in_range_chance_match_pct": 1.1,
+   "in_range_chance_match_pct": 9.6,
    "full_format_chance_match_pct": 0.1,
    "not_found": 294,
-   "not_found_above_highest_registry_number": 16,
+   "not_found_above_highest_registry_number": 71,
    "not_found_frozen_rule": 294,
-   "not_found_frozen_rule_above_highest_registry_number": 16
+   "not_found_frozen_rule_above_highest_registry_number": 71
   },
   "malaga 2026-03-31": {
    "listings": 5041,
@@ -162,29 +162,77 @@
   "sevilla 2026-06-30 renamed-VFT found=True": 2239
  },
  "deviations_evidence": {
+  "barcelona 2026-03-21 national_tu_only with an Exempt regional statement": [
+   3,
+   668
+  ],
+  "barcelona 2026-06-24 national_tu_only with an Exempt regional statement": [
+   19,
+   125
+  ],
+  "girona 2026-03-31 national_tu_only with an Exempt regional statement": [
+   0,
+   572
+  ],
   "girona 2026-03-31 other municipality without aliases": [
-   1008,
+   1006,
    9832
   ],
+  "girona 2026-06-30 national_tu_only with an Exempt regional statement": [
+   4,
+   164
+  ],
   "girona 2026-06-30 other municipality without aliases": [
-   1231,
+   1229,
    11597
+  ],
+  "valencia 2026-03-28 national_tu_only with an Exempt regional statement": [
+   0,
+   88
+  ],
+  "valencia 2026-06-26 national_tu_only with an Exempt regional statement": [
+   31,
+   73
+  ],
+  "malaga 2026-03-31 national_tu_only with an Exempt regional statement": [
+   0,
+   87
   ],
   "malaga 2026-03-31 apartment/rural numbers found in OpenRTA": [
    27,
    716
   ],
+  "malaga 2026-06-30 national_tu_only with an Exempt regional statement": [
+   1,
+   25
+  ],
   "malaga 2026-06-30 apartment/rural numbers found in OpenRTA": [
    30,
    853
+  ],
+  "sevilla 2026-03-31 national_tu_only with an Exempt regional statement": [
+   1,
+   61
   ],
   "sevilla 2026-03-31 apartment/rural numbers found in OpenRTA": [
    58,
    948
   ],
+  "sevilla 2026-06-30 national_tu_only with an Exempt regional statement": [
+   1,
+   17
+  ],
   "sevilla 2026-06-30 apartment/rural numbers found in OpenRTA": [
    75,
    1082
+  ],
+  "madrid 2026-03-24 national_tu_only with an Exempt regional statement": [
+   0,
+   421
+  ],
+  "madrid 2026-06-20 national_tu_only with an Exempt regional statement": [
+   221,
+   436
   ],
   "openrta establishments by type": {
    "Establecimiento Hotelero": 3757,
@@ -392,13 +440,13 @@
  "national_number_tail": {
   "national-NT digits only": 19142,
   "national-NT letters after prefix": 1070,
-  "national-TU digits only": 2455,
-  "national-TU letters after prefix": 54270
+  "national-TU digits only": 2417,
+  "national-TU letters after prefix": 54308
  },
  "catalan_number_embedded_in_national_TU": {
   "barcelona | 2026-03-21 | found | embeds a different number not registered there": 34,
   "barcelona | 2026-03-21 | found | embeds a different number registered in the municipality": 198,
-  "barcelona | 2026-03-21 | found | embeds the number shown": 3232,
+  "barcelona | 2026-03-21 | found | embeds the number shown": 3239,
   "barcelona | 2026-03-21 | not found | embeds a different number not registered there": 11,
   "barcelona | 2026-03-21 | not found | embeds a different number registered in the municipality": 97,
   "barcelona | 2026-03-21 | not found | embeds the number shown": 40,
@@ -408,8 +456,8 @@
   "barcelona | 2026-03-21 | wrong form | embeds a different number registered in the municipality": 93,
   "barcelona | 2026-03-21 | wrong form | embeds the number shown": 2,
   "barcelona | 2026-06-24 | found | embeds a different number not registered there": 32,
-  "barcelona | 2026-06-24 | found | embeds a different number registered in the municipality": 251,
-  "barcelona | 2026-06-24 | found | embeds the number shown": 3893,
+  "barcelona | 2026-06-24 | found | embeds a different number registered in the municipality": 252,
+  "barcelona | 2026-06-24 | found | embeds the number shown": 3900,
   "barcelona | 2026-06-24 | not found | embeds a different number not registered there": 18,
   "barcelona | 2026-06-24 | not found | embeds a different number registered in the municipality": 123,
   "barcelona | 2026-06-24 | not found | embeds the number shown": 64,
@@ -419,27 +467,27 @@
   "barcelona | 2026-06-24 | wrong form | embeds a different number registered in the municipality": 112,
   "barcelona | 2026-06-24 | wrong form | embeds the number shown": 2,
   "girona | 2026-03-31 | found | embeds a different number not registered there": 49,
-  "girona | 2026-03-31 | found | embeds a different number registered in the municipality": 219,
-  "girona | 2026-03-31 | found | embeds the number shown": 5973,
+  "girona | 2026-03-31 | found | embeds a different number registered in the municipality": 222,
+  "girona | 2026-03-31 | found | embeds the number shown": 6008,
   "girona | 2026-03-31 | not found | embeds a different number not registered there": 10,
-  "girona | 2026-03-31 | not found | embeds a different number registered in the municipality": 97,
+  "girona | 2026-03-31 | not found | embeds a different number registered in the municipality": 98,
   "girona | 2026-03-31 | not found | embeds the number shown": 35,
   "girona | 2026-03-31 | other | embeds a different number not registered there": 1,
   "girona | 2026-03-31 | other | embeds a different number registered in the municipality": 60,
-  "girona | 2026-03-31 | other | embeds the number shown": 46,
-  "girona | 2026-03-31 | wrong form | embeds a different number registered in the municipality": 83,
+  "girona | 2026-03-31 | other | embeds the number shown": 47,
+  "girona | 2026-03-31 | wrong form | embeds a different number registered in the municipality": 85,
   "girona | 2026-03-31 | wrong form | embeds the number shown": 3,
   "girona | 2026-06-30 | found | embeds a different number not registered there": 68,
-  "girona | 2026-06-30 | found | embeds a different number registered in the municipality": 286,
-  "girona | 2026-06-30 | found | embeds the number shown": 7549,
+  "girona | 2026-06-30 | found | embeds a different number registered in the municipality": 289,
+  "girona | 2026-06-30 | found | embeds the number shown": 7595,
   "girona | 2026-06-30 | not found | embeds a different number not registered there": 13,
-  "girona | 2026-06-30 | not found | embeds a different number registered in the municipality": 168,
+  "girona | 2026-06-30 | not found | embeds a different number registered in the municipality": 171,
   "girona | 2026-06-30 | not found | embeds the number shown": 52,
   "girona | 2026-06-30 | other | embeds a different number not registered there": 4,
   "girona | 2026-06-30 | other | embeds a different number registered in the municipality": 84,
-  "girona | 2026-06-30 | other | embeds the number shown": 81,
+  "girona | 2026-06-30 | other | embeds the number shown": 82,
   "girona | 2026-06-30 | wrong form | embeds a different number not registered there": 1,
-  "girona | 2026-06-30 | wrong form | embeds a different number registered in the municipality": 99,
+  "girona | 2026-06-30 | wrong form | embeds a different number registered in the municipality": 102,
   "girona | 2026-06-30 | wrong form | embeds the number shown": 5
  },
  "malaga_extra_digit_in_national_number": {
@@ -447,5 +495,15 @@
   "malaga | 2026-03-31 | other": 18,
   "malaga | 2026-06-30 | national number ends with the same six digits": 183,
   "malaga | 2026-06-30 | other": 22
+ },
+ "wrong_form_R2_prefixes": {
+  "girona | 2026-03-31 | HUTB shown, HUTCC registered": 1,
+  "girona | 2026-03-31 | HUTB shown, HUTG registered": 140,
+  "girona | 2026-03-31 | HUTL shown, HUTG registered": 1,
+  "girona | 2026-03-31 | HUTTE shown, HUTG registered": 1,
+  "girona | 2026-06-30 | HUTB shown, HUTCC registered": 1,
+  "girona | 2026-06-30 | HUTB shown, HUTG registered": 152,
+  "girona | 2026-06-30 | HUTL shown, HUTG registered": 1,
+  "girona | 2026-06-30 | HUTTE shown, HUTG registered": 1
  }
 }

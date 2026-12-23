@@ -33,7 +33,6 @@ site-c,2026-09-29,Applebot,verified,6
 site-c,2026-09-29,ClaudeBot,verified,21
 site-c,2026-09-29,GPTBot,verified,7
 site-c,2026-09-29,Googlebot,verified,25
-site-c,2026-09-29,OAI-SearchBot,spoofed,1
 site-c,2026-09-29,OAI-SearchBot,verified,1
 site-c,2026-09-29,YandexBot,verified,2
 site-c,2026-09-30,Applebot,verified,7
@@ -46,8 +45,6 @@ site-c,2026-10-01,Applebot,verified,2
 site-c,2026-10-01,ClaudeBot,verified,18
 site-c,2026-10-01,DuckDuckBot,verified,2
 site-c,2026-10-01,GPTBot,verified,1
-site-c,2026-10-01,Google-special,spoofed,1
-site-c,2026-10-01,Googlebot,spoofed,1
 site-c,2026-10-01,Googlebot,verified,43
 site-c,2026-10-01,OAI-SearchBot,verified,1
 site-c,2026-10-01,YandexBot,verified,22

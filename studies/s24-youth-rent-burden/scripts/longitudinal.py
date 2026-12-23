@@ -206,17 +206,17 @@ def main():
                     g_rent.append((r1 / r0, w))
             if n:
                 cont.append({"period_file": period, "transition": tr, "households_n": n,
-                             "overburden_t_pct": round(100 * ob0 / w_, 1) if w_ else "",
-                             "overburden_t1_pct": round(100 * ob1 / w_, 1) if w_ else "",
-                             "overburden_t_unweighted_pct": round(100 * nb0 / n, 1),
-                             "overburden_t1_unweighted_pct": round(100 * nb1 / n, 1),
+                             "overburden_t_pct": round(100 * ob0 / w_, 6) if w_ else "",
+                             "overburden_t1_pct": round(100 * ob1 / w_, 6) if w_ else "",
+                             "overburden_t_unweighted_pct": round(100 * nb0 / n, 6),
+                             "overburden_t1_unweighted_pct": round(100 * nb1 / n, 6),
                              "same_members_n": ns,
-                             "same_members_overburden_t_pct": round(100 * os0 / ws_, 1) if ws_ else "",
-                             "same_members_overburden_t1_pct": round(100 * os1 / ws_, 1) if ws_ else "",
-                             "median_income_growth_pct": round(100 * (wmedian(*zip(*g_inc)) - 1), 1) if g_inc else "",
-                             "median_rent_growth_pct": round(100 * (wmedian(*zip(*g_rent)) - 1), 1) if g_rent else "",
-                             "mean_rent_growth_pct": round(100 * (sum(min(x, 3.0) * w for x, w in g_rent) / sum(w for _, w in g_rent) - 1), 1) if g_rent else "",
-                             "share_rent_unchanged_pct": round(100 * sum(w for x, w in g_rent if abs(x - 1) < 1e-9) / sum(w for _, w in g_rent), 1) if g_rent else ""})
+                             "same_members_overburden_t_pct": round(100 * os0 / ws_, 6) if ws_ else "",
+                             "same_members_overburden_t1_pct": round(100 * os1 / ws_, 6) if ws_ else "",
+                             "median_income_growth_pct": round(100 * (wmedian(*zip(*g_inc)) - 1), 6) if g_inc else "",
+                             "median_rent_growth_pct": round(100 * (wmedian(*zip(*g_rent)) - 1), 6) if g_rent else "",
+                             "mean_rent_growth_pct": round(100 * (sum(min(x, 3.0) * w for x, w in g_rent) / sum(w for _, w in g_rent) - 1), 6) if g_rent else "",
+                             "share_rent_unchanged_pct": round(100 * sum(w for x, w in g_rent if abs(x - 1) < 1e-9) / sum(w for _, w in g_rent), 6) if g_rent else ""})
         print(f"{period} done; records of persons who moved out (RB110 = 5): {moved_out[period]}", flush=True)
     for per, gs in pooled.items():
         for g, a in gs.items():

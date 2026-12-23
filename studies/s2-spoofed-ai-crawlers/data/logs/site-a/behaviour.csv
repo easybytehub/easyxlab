@@ -4,10 +4,10 @@ site-a,Amazonbot,indeterminate,22,845,157,200,0,0,25,859
 site-a,Googlebot,verified,0,0,56,988,0,0,0,0
 site-a,ChatGPT-User,spoofed,31,846,10,26,0,0,39,870
 site-a,OAI-SearchBot,verified,0,0,133,835,0,0,0,0
-site-a,Googlebot,spoofed,30,799,7,23,0,0,34,479
+site-a,Googlebot,spoofed,30,799,6,22,0,0,33,478
 site-a,ChatGPT-User,verified,0,0,379,811,0,0,0,0
 site-a,ClaudeBot,verified,0,0,35,785,0,0,0,0
-site-a,OAI-SearchBot,spoofed,29,657,6,14,0,0,33,556
+site-a,OAI-SearchBot,spoofed,29,657,5,13,0,0,32,555
 site-a,ClaudeBot,spoofed,29,656,2,8,0,0,31,664
 site-a,GPTBot,spoofed,29,516,4,13,0,0,33,529
 site-a,PerplexityBot,spoofed,30,502,3,8,0,0,33,510
@@ -34,5 +34,4 @@ site-a,DuckDuckBot,spoofed,0,0,4,17,0,0,4,17
 site-a,Claude-User,verified,0,0,1,6,0,0,0,0
 site-a,Claude-Code(client),unverifiable,0,0,3,5,0,0,1,1
 site-a,DuckAssistBot,verified,0,0,5,5,0,0,0,0
-site-a,Google-special,spoofed,0,0,1,4,0,0,1,4
 site-a,Google-fetcher,spoofed,0,0,1,1,0,0,0,0

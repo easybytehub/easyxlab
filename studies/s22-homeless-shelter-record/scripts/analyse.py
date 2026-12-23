@@ -31,7 +31,7 @@ TEXT = {
     "revision_year": 2025, "revision_date_quoted": "17/10/2025",           # INE results page
     "first_published_date": "26 September 2025", "revision_date": "17 October 2025",
     "strategy_period": "2023–2030", "strategy_goal_year": 2030, "epsh_refugee_share": 0.004,
-    "epsh_refugee_share_quoted": "0,4%",                                    # INE, EPSH 2022 release
+    "epsh_shelter_share": 0.397, "epsh_flat_share": 0.247, "epsh_refugee_share_quoted": "0,4%",                                    # INE, EPSH 2022 release
     "progress_report_quoted": "34.145",                                     # Ministry, progress report 2024
     "mww_year": 2026, "mww_migrant_share": "59–62%", "mww_rise": 0.43,      # Meyer, Wyse and Williams (2026)
     "next_edition": 2026, "protocol_registered": "4 October 2026", "protocol_clarifications_section": 12,

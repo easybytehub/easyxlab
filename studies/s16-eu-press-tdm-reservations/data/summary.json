@@ -3,33 +3,34 @@
  "robots_obtained": 1510,
  "robots_unreachable": 1,
  "robots_states": {
-  "ok": 1267,
-  "nl_prohibition": 154,
+  "ok": 1266,
+  "nl_prohibition": 155,
   "unavailable": 89,
   "unreachable": 1
  },
- "fully_read": 1356,
- "robots_only": 154,
+ "fully_read": 1355,
+ "robots_only": 155,
  "robots_only_deleted": {
   "d7": 24,
   "d2": 66,
-  "d4": 1
+  "d4": 1,
+  "d9": 1
  },
  "rescanned_d5": 98,
  "full": {
   "classes": {
    "agnostic_reservation": {
-    "k": 99,
-    "n": 1356,
-    "pct": 7.3,
+    "k": 98,
+    "n": 1355,
+    "pct": 7.2,
     "ci95": [
      6.0,
-     8.8
+     8.7
     ]
    },
    "named_bots_only": {
     "k": 480,
-    "n": 1356,
+    "n": 1355,
     "pct": 35.4,
     "ci95": [
      32.9,
@@ -38,7 +39,7 @@
    },
    "comment_only": {
     "k": 0,
-    "n": 1356,
+    "n": 1355,
     "pct": 0.0,
     "ci95": [
      0.0,
@@ -47,44 +48,44 @@
    },
    "none_stated": {
     "k": 777,
-    "n": 1356,
+    "n": 1355,
     "pct": 57.3,
     "ci95": [
      54.7,
-     59.9
+     60.0
     ]
    }
   },
   "named_any": {
-   "k": 558,
-   "n": 1356,
-   "pct": 41.2,
+   "k": 557,
+   "n": 1355,
+   "pct": 41.1,
    "ci95": [
-    38.6,
-    43.8
+    38.5,
+    43.7
    ]
   },
   "named_no_agnostic": {
    "k": 480,
-   "n": 558,
-   "pct": 86.0,
+   "n": 557,
+   "pct": 86.2,
    "ci95": [
-    82.9,
-    88.7
+    83.1,
+    88.8
    ]
   },
   "tdmrep": {
-   "k": 71,
-   "n": 1356,
+   "k": 70,
+   "n": 1355,
    "pct": 5.2,
    "ci95": [
-    4.2,
-    6.6
+    4.1,
+    6.5
    ]
   },
   "contradictions": {
    "k": 2,
-   "n": 1356,
+   "n": 1355,
    "pct": 0.1,
    "ci95": [
     0.0,
@@ -99,12 +100,12 @@
  "all": {
   "classes": {
    "agnostic_reservation": {
-    "k": 110,
+    "k": 109,
     "n": 1510,
-    "pct": 7.3,
+    "pct": 7.2,
     "ci95": [
-     6.1,
-     8.7
+     6.0,
+     8.6
     ]
    },
    "named_bots_only": {
@@ -135,12 +136,12 @@
     ]
    },
    "named_bots_robots_only_partial": {
-    "k": 141,
+    "k": 142,
     "n": 1510,
-    "pct": 9.3,
+    "pct": 9.4,
     "ci95": [
      8.0,
-     10.9
+     11.0
     ]
    },
    "comment_only_robots_only_partial": {
@@ -163,12 +164,12 @@
    }
   },
   "agnostic_min": {
-   "k": 110,
+   "k": 109,
    "n": 1510,
-   "pct": 7.3,
+   "pct": 7.2,
    "ci95": [
-    6.1,
-    8.7
+    6.0,
+    8.6
    ]
   },
   "named_any": {
@@ -181,21 +182,21 @@
    ]
   },
   "named_no_agnostic_max": {
-   "k": 621,
+   "k": 622,
    "n": 699,
-   "pct": 88.8,
+   "pct": 89.0,
    "ci95": [
-    86.3,
-    91.0
+    86.4,
+    91.1
    ]
   },
   "named_only_max": {
-   "k": 621,
+   "k": 622,
    "n": 1510,
-   "pct": 41.1,
+   "pct": 41.2,
    "ci95": [
     38.7,
-    43.6
+    43.7
    ]
   },
   "none_max": {
@@ -208,60 +209,60 @@
    ]
   },
   "tdmrep_min": {
-   "k": 71,
+   "k": 70,
    "n": 1510,
-   "pct": 4.7,
+   "pct": 4.6,
    "ci95": [
     3.7,
-    5.9
+    5.8
    ]
   }
  },
  "frozen_rule": {
-  "fully_read": 1282,
+  "fully_read": 1281,
   "agnostic": {
-   "k": 93,
-   "n": 1282,
-   "pct": 7.3,
+   "k": 92,
+   "n": 1281,
+   "pct": 7.2,
    "ci95": [
-    6.0,
-    8.8
+    5.9,
+    8.7
    ]
   },
   "named_any": {
-   "k": 486,
-   "n": 1282,
+   "k": 485,
+   "n": 1281,
    "pct": 37.9,
    "ci95": [
-    35.3,
-    40.6
+    35.2,
+    40.5
    ]
   },
   "named_no_agnostic": {
    "k": 413,
-   "n": 486,
-   "pct": 85.0,
+   "n": 485,
+   "pct": 85.2,
    "ci95": [
-    81.5,
-    87.9
+    81.7,
+    88.0
    ]
   },
   "tdmrep": {
-   "k": 66,
-   "n": 1282,
+   "k": 65,
+   "n": 1281,
    "pct": 5.1,
    "ci95": [
-    4.1,
-    6.5
+    4.0,
+    6.4
    ]
   },
   "france_tdmrep": {
-   "k": 52,
-   "n": 183,
-   "pct": 28.4,
+   "k": 51,
+   "n": 182,
+   "pct": 28.0,
    "ci95": [
-    22.4,
-    35.3
+    22.0,
+    34.9
    ]
   },
   "contradictions": 0
@@ -284,10 +285,60 @@
   "samnytt.se",
   "www.finance.si"
  ],
+ "channel_answers": {
+  "robots_status_all": {
+   "200": 1412,
+   "403": 41,
+   "406": 25,
+   "404": 22,
+   "202": 9,
+   "429": 1
+  },
+  "home_status_full": {
+   "200": 1242,
+   "403": 59,
+   "406": 25,
+   "none": 12,
+   "202": 10,
+   "302": 5,
+   "429": 1,
+   "247": 1
+  },
+  "home_not_200": 113,
+  "robots_refused_full": 76,
+  "robots_refused_none_stated": 73,
+  "all_three_refused": 72,
+  "tdmrep_file_refused": 197,
+  "tdmrep_file_states": {
+   "absent": 1258,
+   "soft404": 61,
+   "robots_disallowed": 17,
+   "ok": 12,
+   "not_fetched:timeout": 7
+  },
+  "agnostic_home_200": {
+   "k": 77,
+   "n": 1242,
+   "pct": 6.2,
+   "ci95": [
+    5.0,
+    7.7
+   ]
+  },
+  "agnostic_robots_not_refused": {
+   "k": 95,
+   "n": 1279,
+   "pct": 7.4,
+   "ci95": [
+    6.1,
+    9.0
+   ]
+  }
+ },
  "agnostic_by_channel_full": {
   "robots_star_disallow_root": {
    "k": 11,
-   "n": 1356,
+   "n": 1355,
    "pct": 0.8,
    "ci95": [
     0.5,
@@ -295,17 +346,17 @@
    ]
   },
   "tdmrep_any_channel": {
-   "k": 71,
-   "n": 1356,
+   "k": 70,
+   "n": 1355,
    "pct": 5.2,
    "ci95": [
-    4.2,
-    6.6
+    4.1,
+    6.5
    ]
   },
   "content_signal_ai_train_no": {
    "k": 18,
-   "n": 1356,
+   "n": 1355,
    "pct": 1.3,
    "ci95": [
     0.8,
@@ -314,7 +365,7 @@
   },
   "content_usage_train_ai_n": {
    "k": 0,
-   "n": 1356,
+   "n": 1355,
    "pct": 0.0,
    "ci95": [
     0.0,
@@ -323,34 +374,34 @@
   }
  },
  "tdmrep": {
-  "any": 71,
-  "file": 13,
+  "any": 70,
+  "file": 12,
   "header": 22,
   "meta": 41,
   "not_in_file": 58,
-  "with_policy": 57,
+  "with_policy": 56,
   "file_states": {
    "absent": 1258,
    "soft404": 61,
    "robots_disallowed": 17,
    "not_fetched:timeout": 7,
-   "ok": 13
+   "ok": 12
   },
   "by_country": {
    "AT": 2,
    "DE": 1,
    "ES": 9,
-   "FR": 53,
+   "FR": 52,
    "IT": 5,
    "PL": 1
   },
   "france_full": {
-   "k": 53,
-   "n": 192,
-   "pct": 27.6,
+   "k": 52,
+   "n": 191,
+   "pct": 27.2,
    "ci95": [
-    21.8,
-    34.3
+    21.4,
+    33.9
    ]
   }
  },
@@ -367,65 +418,65 @@
  },
  "sensitivity": {
   "ai_n_as_training_full": {
-   "k": 116,
-   "n": 1356,
-   "pct": 8.6,
+   "k": 115,
+   "n": 1355,
+   "pct": 8.5,
    "ci95": [
-    7.2,
-    10.2
+    7.1,
+    10.1
    ]
   },
   "ai_n_as_training_all": {
-   "k": 127,
+   "k": 126,
    "n": 1510,
-   "pct": 8.4,
+   "pct": 8.3,
    "ci95": [
     7.1,
-    9.9
+    9.8
    ]
   },
   "noai_full": {
-   "k": 105,
-   "n": 1356,
+   "k": 104,
+   "n": 1355,
    "pct": 7.7,
    "ci95": [
     6.4,
-    9.3
+    9.2
    ]
   },
   "noai_hosts": 10
  },
  "comments": {
   "statement_any": {
-   "k": 218,
+   "k": 221,
    "n": 1510,
-   "pct": 14.4,
+   "pct": 14.6,
    "ci95": [
-    12.8,
-    16.3
+    12.9,
+    16.5
    ]
   },
-  "reservation": 196,
-  "general_prohibition_flag": 154,
+  "reservation": 199,
+  "general_prohibition_flag": 155,
   "full_statement": {
-   "k": 64,
-   "n": 1356,
-   "pct": 4.7,
+   "k": 66,
+   "n": 1355,
+   "pct": 4.9,
    "ci95": [
-    3.7,
-    6.0
+    3.8,
+    6.2
    ]
   },
-  "full_statement_without_agnostic": 60,
-  "full_statement_and_named_only": 60,
+  "full_statement_without_agnostic": 61,
+  "full_statement_and_named_only": 61,
   "comment_only_class_full": 0
  },
  "llms_txt": {
   "k": 120,
-  "n": 1339,
+  "n": 1338,
   "pct": 9.0,
   "ci95": [
-   7.5,
+   7.6,
    10.6
   ]
  },
@@ -557,12 +608,12 @@
    ]
   },
   "FR": {
-   "k": 55,
-   "n": 192,
-   "pct": 28.6,
+   "k": 54,
+   "n": 191,
+   "pct": 28.3,
    "ci95": [
-    22.7,
-    35.4
+    22.4,
+    35.0
    ]
   },
   "GR": {
@@ -715,20 +766,20 @@
    "countries": 6,
    "frame": 908,
    "robots_obtained": 907,
-   "fully_read": 800,
+   "fully_read": 799,
    "named_ai_any": 467,
-   "tdmrep": 68,
-   "agnostic_reservation": 74,
+   "tdmrep": 67,
+   "agnostic_reservation": 73,
    "named_bots_only": 311,
    "comment_only": 0,
    "none_stated": 415,
    "agnostic_full": {
-    "k": 74,
-    "n": 800,
-    "pct": 9.2,
+    "k": 73,
+    "n": 799,
+    "pct": 9.1,
     "ci95": [
-     7.4,
-     11.5
+     7.3,
+     11.3
     ]
    }
   },
@@ -788,12 +839,12 @@
     ]
    },
    "agnostic_full": {
-    "k": 55,
-    "n": 600,
-    "pct": 9.2,
+    "k": 54,
+    "n": 599,
+    "pct": 9.0,
     "ci95": [
-     7.1,
-     11.7
+     7.0,
+     11.6
     ]
    }
   },
@@ -921,7 +972,7 @@
  "deviation_d2": {
   "n_hosts": 92,
   "requests_beyond_robots_to_them": 245,
-  "note": "TDMRep file, home page and llms.txt requests made under detector v1 to hosts that detector v2 finds to prohibit automated access in robots.txt comments; their data were deleted and not used."
+  "note": "TDMRep file, home page and llms.txt requests made under detector v1 to hosts that detector v2 finds to prohibit automated access in robots.txt comments; their data were removed from the study's files and not used."
  },
  "deviation_d4": {
   "hosts": [
@@ -931,7 +982,7 @@
    "actu.fr": "interdit : d'utiliser tout système logiciel automatisé"
   },
   "requests_beyond_robots": 3,
-  "note": "read in the scan although robots.txt comments prohibit automated access (missed by detectors v1 and v2: list-style notice); data deleted, response status removed from the log."
+  "note": "read in the scan although robots.txt comments prohibit automated access (missed by detectors v1 and v2: list-style notice); data removed from the study's files, response status removed from the log."
  },
  "deviation_d5": {
   "n_hosts": 98,
@@ -943,16 +994,16 @@
   "note": "targeted re-scan (frozen fetch rules: robots.txt first, 1 request/s/host) of the hosts that detector v3 no longer flags as a general prohibition",
   "first_request_utc": "2026-10-03T11:55:54+00:00",
   "last_request_utc": "2026-10-03T11:56:18+00:00",
-  "extra_host_robots_only": "login.mediahuis.com (robots.txt only, a redirect target of www.gva.be)",
+  "extra_host_robots_only": "login.mediahuis.com (robots.txt only, a redirect target of one re-read site)",
   "rule_change": "D5 changed, after collection, which comment texts count as a general prohibition (coordinator's decision); the fetch mechanics were unchanged",
-  "later_correction": "D7: 24 of the 98 (23 Mediahuis, fd.nl) carry a general prohibition; their data were deleted"
+  "later_correction": "D7: 24 of the 98 (23 Mediahuis, fd.nl) carry a general prohibition; their data were removed from the study's files"
  },
  "named_only_breakdown": {
   "of": 480,
-  "comments": 60,
+  "comments": 61,
   "ai_n": 17,
   "noai": 6,
-  "total": 83,
+  "total": 84,
   "overlaps": 0
  },
  "crux_rank_max": 100000,
@@ -1019,27 +1070,31 @@
   "requests": 6255,
   "hosts_contacted": 1548,
   "first_request_not_robots": 1,
-  "requests_to_those_hosts": 7,
-  "nl_prohibition_hosts": 154,
-  "requests_beyond_robots_to_nl_hosts": 314,
+  "requests_before_robots": 4,
+  "nl_prohibition_hosts": 155,
+  "requests_beyond_robots_to_nl_hosts": 317,
+  "nl_hosts_with_requests_beyond_robots": 81,
+  "d2_sites_with_requests_beyond_robots": 80,
   "requests_beyond_robots_to_nl_hosts_by_deviation": {
    "D2": 239,
    "D4": 3,
-   "D7": 72
+   "D7": 72,
+   "D9": 3
   },
-  "status_removed_lines": 320,
+  "status_removed_lines": 323,
   "breach_requests_by_deviation": {
-   "D1 (before that host's robots.txt)": 7,
+   "D1 (before that host's robots.txt)": 4,
    "D2": 245,
    "D4": 3,
-   "D7": 72
+   "D7": 72,
+   "D9": 3
   },
   "max_requests_one_host": 10,
   "status_counts": {
-   "2xx": 3108,
-   "4xx": 2588,
+   "2xx": 3106,
+   "4xx": 2587,
    "3xx": 213,
-   "": 320,
+   "": 323,
    "5xx": 15,
    "timeout": 10,
    "URLError:SSLCertVerificationError": 1
@@ -1047,14 +1102,14 @@
   "deviation_d2": {
    "n_hosts": 92,
    "requests_beyond_robots_to_them": 245,
-   "note": "TDMRep file, home page and llms.txt requests made under detector v1 to hosts that detector v2 finds to prohibit automated access in robots.txt comments; their data were deleted and not used."
+   "note": "TDMRep file, home page and llms.txt requests made under detector v1 to hosts that detector v2 finds to prohibit automated access in robots.txt comments; their data were removed from the study's files and not used."
   },
   "deviation_d4": {
    "hosts": [
     "actu.fr"
    ],
    "requests_beyond_robots": 3,
-   "note": "read in the scan although robots.txt comments prohibit automated access (missed by detectors v1 and v2: list-style notice); data deleted, response status removed from the log."
+   "note": "read in the scan although robots.txt comments prohibit automated access (missed by detectors v1 and v2: list-style notice); data removed from the study's files, response status removed from the log."
   },
   "deviation_d5": {
    "n_hosts": 98,
@@ -1063,7 +1118,12 @@
    "robots_states": {
     "ok": 98
    },
-   "note": "targeted re-scan (frozen fetch rules: robots.txt first, 1 request/s/host) of the hosts that detector v3 no longer flags as a general prohibition"
+   "note": "targeted re-scan (frozen fetch rules: robots.txt first, 1 request/s/host) of the hosts that detector v3 no longer flags as a general prohibition",
+   "first_request_utc": "2026-10-03T11:55:54+00:00",
+   "last_request_utc": "2026-10-03T11:56:18+00:00",
+   "extra_host_robots_only": "login.mediahuis.com (robots.txt only, a redirect target of one re-read site)",
+   "rule_change": "D5 changed, after collection, which comment texts count as a general prohibition (coordinator's decision); the fetch mechanics were unchanged",
+   "later_correction": "D7: 24 of the 98 (23 Mediahuis, fd.nl) carry a general prohibition; their data were removed from the study's files"
   },
   "deviation_d7": {
    "hosts": [
@@ -1095,15 +1155,31 @@
    "n_hosts": 24,
    "requests_in_rescan": 96,
    "requests_beyond_robots": 72,
-   "note": "read in the D5 re-scan although their robots.txt comments prohibit automated collection (general prohibition with an open clause); the study's instructions classed the notice as purpose-specific; data deleted, response status removed from the log, URL and time kept."
+   "note": "read in the D5 re-scan although their robots.txt comments prohibit automated collection (general prohibition with an open clause); the study's instructions classed the notice as purpose-specific; data removed from the study's files, response status removed from the log, URL and time kept."
   },
-  "note": "'requests_beyond_robots_to_nl_hosts' counts, by URL and time, every request beyond robots.txt to a host that is robots-only in the final records (detector v4), including those whose response status was removed; each is a breach of the study's access rule, declared as D2, D4 or D7."
+  "deviation_d9": {
+   "hosts": [
+    "www.ici.fr"
+   ],
+   "requests_beyond_robots": 3,
+   "note": "read in the scan although robots.txt comments prohibit scraping and crawling (missed by detectors v1 to v4: \"No scraping, crawling ...\"); found on 2026-12-22; data removed from the study's files, response status removed from the log."
+  },
+  "note": "'requests_beyond_robots_to_nl_hosts' counts, by URL and time, every request beyond robots.txt to a host that is robots-only in the final records (detector v5), including those whose response status was removed; each is a breach of the study's access rule, declared as D2, D4, D7 or D9."
  },
  "deviation_d7": {
   "n_hosts": 24,
   "requests_in_rescan": 96,
   "requests_beyond_robots": 72,
-  "note": "read in the D5 re-scan although their robots.txt comments prohibit automated collection (general prohibition with an open clause); the study's instructions classed the notice as purpose-specific; data deleted, response status removed from the log, URL and time kept."
+  "note": "read in the D5 re-scan although their robots.txt comments prohibit automated collection (general prohibition with an open clause); the study's instructions classed the notice as purpose-specific; data removed from the study's files, response status removed from the log, URL and time kept."
+ },
+ "deviation_d9": {
+  "requests_beyond_robots": 3,
+  "request_times_utc": [
+   "2026-10-03T11:21:18+00:00",
+   "2026-10-03T11:21:19+00:00",
+   "2026-10-03T11:21:20+00:00"
+  ],
+  "note": "read in the scan although robots.txt comments prohibit scraping and crawling (missed by detectors v1 to v4: \"No scraping, crawling ...\"); found on 2026-12-22; data removed from the study's files, response status removed from the log."
  },
  "audit_figures": {
   "v2_sample_sites": 44,
@@ -1111,17 +1187,21 @@
   "v3_prohibition_recall_overall": 0.8441558441558441
  },
  "access": {
-  "d1_requests": 7,
+  "d1_requests": 4,
   "d2_requests": 245,
   "d2_sites": 92,
+  "d2_sites_requested": 80,
+  "robots_only_sites_requested": 81,
   "d4_requests": 3,
   "d4_sites": 1,
+  "d9_requests": 3,
+  "d9_sites": 1,
   "d7_requests": 72,
   "d7_sites": 24,
   "d7_sites_mediahuis_notice": 23,
-  "breaches_declared": 5,
-  "logged_beyond_robots": 314,
-  "logged_beyond_robots_attributed": 314,
-  "logged_before_robots": 7
+  "breaches_declared": 6,
+  "logged_beyond_robots": 317,
+  "logged_beyond_robots_attributed": 317,
+  "logged_before_robots": 4
  }
 }

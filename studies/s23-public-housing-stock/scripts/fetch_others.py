@@ -63,7 +63,7 @@ S += [
     # robots.txt of datos.comunidad.madrid disallows every agent: this request is logged as skipped, not made
     ("regions/madrid_viviendas_avs.csv", "https://datos.comunidad.madrid/dataset/93394a3c-0777-4216-8978-cc316017526c/resource/4c7087ed-23ec-4e3f-8d96-934e820de369/download/viviendas_avs.csv", None),
 ]
-# added after review: the electronic office named by art. 32.2, the Constitutional Court rulings
+# added after review: the Ministry's electronic office (we take it to be the one art. 32.2 means), the Constitutional Court rulings
 # (from /buscar/doc.php, which robots.txt allows) and CASA 47, the State housing entity
 S += [
     ("sede/home.html", "https://mivau.sede.gob.es/", None),

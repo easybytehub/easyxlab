@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # S24: rebuild data/ from INE's ECV microdata (downloaded into data/raw/, git-ignored).
 #
-#   bash scripts/run.sh fetch    download the 53 locked inputs (≈ 0.7 GB, mostly INE microdata) and check SHA-256
+#   bash scripts/run.sh fetch    download the 54 locked inputs (≈ 0.8 GB, mostly INE microdata) and check SHA-256
 #   bash scripts/run.sh          extract, analyse, tests, headline check (offline; a few minutes)
 #   bash scripts/run.sh check    only check the headline numbers of README.md and paper.md against data/
 #

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # S16 — rebuild every figure from data/ and check the headline numbers.
 #
-#   ./run.sh                    offline. With EasyxLab's raw scan in data/raw/ it re-applies the current comment detector (v4)
+#   ./run.sh                    offline. With EasyxLab's raw scan in data/raw/ it re-applies the current comment detector (v5)
 #                               and rebuilds data/records.csv; otherwise it starts from the published
 #                               data/records.csv. Then aggregates, runs the tests and check_headline.py.
 #   ./run.sh --new-measurement  a NEW measurement (network): population, sources, scan. Its figures will

@@ -4,6 +4,7 @@
 Standard library only. Every function here is pure (no I/O) so that tests/test_s21lib.py can
 exercise it on synthetic numbers.
 """
+import decimal
 import math
 import random
 import statistics
@@ -120,6 +121,14 @@ def window_sum(series, quarters):
 def pct(a, b):
     """Percentage change from b to a."""
     return 100.0 * (a / b - 1.0)
+
+
+def half_up(x, nd, plus=False):
+    """x to nd decimals as the documents write it: decimal ROUND_HALF_UP on repr(x), the house rule
+    of tools/render.py (0.0625 -> 0.063), not the binary half-to-even of f"{x:.3f}" (0.062)."""
+    q = decimal.Decimal(repr(x)).quantize(decimal.Decimal(1).scaleb(-nd), rounding=decimal.ROUND_HALF_UP)
+    q = abs(q) if q == 0 else q  # never -0.0
+    return f"{q:+.{nd}f}" if plus else f"{q:.{nd}f}"
 
 
 def log_ratio(a, b):

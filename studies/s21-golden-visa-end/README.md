@@ -28,12 +28,13 @@ and Barcelona. The tests fixed in advance do not support attributing it to the r
 - **Spain.** Foreign non-resident purchases fell 9.8% from B to P.
 - **The Government's six provinces.** The Council of Ministers placed 90% of the permits in
   Barcelona, Madrid, Málaga, Alicante, Baleares and Valencia. Together they fell 9.3%, against
-  11.0% in the other 46 provinces. Across 19 units, the six-province contrast is null: +0.02 log
-  points, permutation p = 0.84.
+  11.0% in the other 46 provinces. Across 19 units, the six-province contrast is null in the
+  primary, weighted test: +0.02 log points, permutation p = 0.84. The planned unweighted check,
+  which counts each of the 19 units equally, gives −0.15 (p = 0.025).
 - **Exposure.** The planned exposure was a province's share of foreign non-resident buyers in
   2019–2023. It has the wrong sign: provinces with a larger share fell less, +0.05 log points per
-  10 percentage points of share, permutation p = 0.13. Their share of homes sold for €600,000 or
-  more does not predict the fall either.
+  10 percentage points of share, permutation p = 0.13. Their share of homes sold for more than
+  €600,000 does not predict the fall either.
 
 **What the data show for Madrid and Barcelona (the provinces, called "the two cities" below for
 short; exploratory: chosen after a pilot showed they fell most).**
@@ -41,12 +42,13 @@ short; exploratory: chosen after a pilot showed they fell most).**
   −8.5% in the rest of Spain: −30.0% relative to the rest. Madrid fell 36.3% and Barcelona 35.7%.
   Valencia, also one of the six, fell 26.9%. Málaga fell 5.5% and Alicante 5.2%.
 - **Only these buyers.** In the same two provinces, against the rest of Spain, no other buyer
-  group fell by more than 3.7%: foreign residents +4.6%, Spanish non-residents +13.0%, Spanish
-  residents −3.7%, all purchases −1.3%.
+  group fell by more than 3.7% from B to P: foreign residents +4.6%, Spanish non-residents +13.0%,
+  Spanish residents −3.7%, all purchases −1.3%. These are the two provinces pooled; in Madrid alone,
+  foreign residents fell 9.0% and Spanish residents 9.1% against the rest.
 - **Against history.** Over the 58 planned placebo dates the relative fall has p = 0.051, and over
   a spaced subset of 15 dates p = 0.125. Placebo windows overlap. With fully non-overlapping
-  windows there are only five dates, so no p below about 0.17 is attainable; the real fall is the
-  most extreme of those five. Excluding pandemic windows, a choice made after seeing the data,
+  windows there are only five dates, so no p below about 0.17 is attainable; the real fall is
+  more extreme than all five. Excluding pandemic windows, a choice made after seeing the data,
   gives p = 0.024.
 - **The baseline year was high.** Madrid's 614 purchases in P are about its 2019 count (609).
   - Against 2018–2019, the two cities' share of Spain's foreign non-resident purchases is 22%
@@ -66,14 +68,16 @@ short; exploratory: chosen after a pilot showed they fell most).**
 
 **Other changes at the same time.**
 - **The tax announcement.** On 13 January 2025 the Government announced a tax of «hasta el 100%»
-  on non-EU non-resident buyers. It had not become law by 4 October 2026 (no rule in the
-  BOE, and none in the housing decree-law of 29 September 2026). It reached the same buyers one quarter
-  before the repeal and **cannot be separated** from it.
+  on non-EU non-resident buyers. It had not become law by 22 December 2026: no rule in the BOE,
+  and none in the housing decree-law of 29 September 2026 (repealed by the Congress on 2 October)
+  or in Real Decreto-ley 29/2026, which re-enacted it on 6 October and was validated on 12 November.
+  It reached the same buyers one quarter before the repeal and **cannot be separated** from it.
 - **Currency.** A regression in levels gives a −10% relative change from the euro's rise, but it is
   close to spurious (Durbin–Watson 0.49). Regressions in differences give about zero. **The
   currency effect cannot be bounded with these data.**
-- **The general market** fell little: against the rest of Spain, Spanish residents in the two
-  cities fell 3.7% and all buyers 1.3%.
+- **The general market** rose, a little less than in the rest of Spain: from B to P all purchases
+  in the two cities rose 14.1% (rest +15.6%) and Spanish residents' 15.6% (rest +20.1%), that is
+  −1.3% and −3.7% relative to the rest.
 - **Regional tax.** Madrid's transfer tax has been 6% since 2014. Catalonia raised it on
   second-hand homes over €600,000, for all buyers, from 27 June 2025 (decree-law published 26
   March 2025). A Catalan law of 9 July 2026 (Ley 11/2026), in force after window P, changed who
@@ -88,8 +92,9 @@ data, in April and May 2026, including EU/non-EU splits. Academic work measured 
 of the schemes, not their end. What this study adds is narrow:
 - an open, reproducible, province-level analysis from open data, with placebo buyer groups and
   placebo dates;
-- an out-of-sample test pre-registered before MIVAU publishes 2026Q3 on 16 December 2026
-  (`PREDICTIONS.md`).
+- an out-of-sample test pre-registered on 4 October 2026 for MIVAU's 2026Q3 release, scheduled for
+  16 December 2026 (`PREDICTIONS.md`). It had not been run by 22 December 2026: MIVAU's server
+  answered HTTP 503, so we do not know whether the release is out.
 
 ## Headline tables (foreign non-resident purchases; B = 2023Q2–2024Q1, A = 2024Q2–2025Q1, P = 2025Q2–2026Q1)
 
@@ -118,7 +123,7 @@ of the schemes, not their end. What this study adds is narrow:
 | foreign residents | +10.6% | +4.6% | −5.4% |
 | Spanish non-residents | +3.3% | +13.0% | +9.3% |
 | Spanish residents | +2.2% | −3.7% | −5.9% |
-| placebo p, 58 planned dates (15 spaced) | 0.34 (0.31) | 0.051 (0.125) | 0.017 (0.062) |
+| placebo p, 58 planned dates (15 spaced) | 0.34 (0.31) | 0.051 (0.125) | 0.017 (0.063) |
 
 | share of Spain's foreign non-resident purchases | 2014–2017 | 2018–2019 | 2020Q2–2022Q1 | B | A | P |
 |---|---|---|---|---|---|---|
@@ -131,9 +136,9 @@ of the schemes, not their end. What this study adds is narrow:
 |---|---|
 | `METHOD.md` | frozen analysis plan (§1), sources (§2), access (§3), deviations and additions (§9), what was not possible (§10) |
 | `PREDICTIONS.md` | pre-registered predictions for 2026Q3 (MIVAU release of 16 December 2026), with the dated deviations of 4 October 2026 |
-| `scripts/s21lib.py` | provinces, quarters, window sums, relative changes, rank p-values, WLS with absorbed fixed effects and clustered errors, permutations |
-| `tests/test_s21lib.py` | unit tests on synthetic numbers (`python3 -m unittest discover -s tests`) |
-| `scripts/fetch.py`, `scripts/fetch_portugal.py` | every public source (MIVAU, Internet Archive, ECB, BOE, La Moncloa, INE, portugal.gov.pt, Statistics Portugal) |
+| `scripts/s21lib.py` | provinces, quarters, window sums, relative changes, rank p-values, WLS with absorbed fixed effects and clustered errors, permutations, half-up rounding as the documents print numbers |
+| `tests/test_s21lib.py`, `tests/test_predict.py` | unit tests on synthetic numbers; `evaluate` before and after the release, on a simulated 2026Q3 (`python3 -m unittest discover -s tests`) |
+| `scripts/fetch.py`, `scripts/fetch_portugal.py` | the public sources the scripts read, and the main legal pages (MIVAU, Internet Archive, ECB, BOE, La Moncloa, INE, portugal.gov.pt, Statistics Portugal); the prior-work searches and some pages cited only in the text are not downloaded again |
 | `scripts/polite.py`, `scripts/robots9309.py`, `scripts/htmltext.py` | fetcher shared with other EasyxLab studies: fixed User-Agent, ≤ 1 request/s per host, robots.txt (RFC 9309), every request logged |
 | `scripts/build.py` | MIVAU workbooks and ECB files → `data/province_quarter.csv`, `vintages.csv`, `value_bands.csv`, `value_quarter.csv`, `fx_quarter.csv` |
 | `scripts/analyse.py` | every published table (§1 of METHOD and the additions of §9) |
@@ -158,9 +163,9 @@ workbooks); everything else is the standard library.
 
 ```bash
 bash scripts/run.sh            # in a fresh clone: fetches the public sources, then builds and checks
-bash scripts/run.sh fetch      # MIVAU workbooks, Internet Archive copies, ECB, legal pages, Statistics Portugal
+bash scripts/run.sh fetch      # MIVAU workbooks (always again), and if missing: Internet Archive copies, ECB, legal pages, Statistics Portugal
 bash scripts/run.sh check      # only the headline check
-bash scripts/run.sh evaluate   # after 16 December 2026: score PREDICTIONS.md
+bash scripts/run.sh evaluate   # after 16 December 2026 and a fetch: score PREDICTIONS.md
 ```
 
 MIVAU replaces its workbooks at each release. The published numbers come from the release of 1

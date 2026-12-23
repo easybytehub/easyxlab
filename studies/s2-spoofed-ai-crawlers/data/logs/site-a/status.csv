@@ -46,9 +46,8 @@ site-a,GPTBot,verified,2xx,394
 site-a,Google-Extended,spoofed,2xx,6
 site-a,Google-Extended,spoofed,4xx,365
 site-a,Google-fetcher,spoofed,2xx,1
-site-a,Google-special,spoofed,2xx,4
 site-a,Google-special,verified,2xx,104
-site-a,Googlebot,spoofed,2xx,88
+site-a,Googlebot,spoofed,2xx,87
 site-a,Googlebot,spoofed,3xx,63
 site-a,Googlebot,spoofed,4xx,671
 site-a,Googlebot,verified,2xx,814
@@ -57,7 +56,7 @@ site-a,Googlebot,verified,4xx,15
 site-a,Meta-ExternalAgent,unverifiable,2xx,98
 site-a,Meta-ExternalAgent,unverifiable,4xx,300
 site-a,MistralAI-User,spoofed,4xx,146
-site-a,OAI-SearchBot,spoofed,2xx,53
+site-a,OAI-SearchBot,spoofed,2xx,52
 site-a,OAI-SearchBot,spoofed,3xx,35
 site-a,OAI-SearchBot,spoofed,4xx,583
 site-a,OAI-SearchBot,verified,2xx,671

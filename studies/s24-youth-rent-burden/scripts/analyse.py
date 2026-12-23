@@ -286,9 +286,9 @@ def main():
             tw = sum(w for _, w in mon)
             mean_m = sum(m * w for m, w in mon) / tw
             fwk.append({"year": y, "households": len(hh), "first_month": min(m for m, _ in mon),
-                        "last_month": max(m for m, _ in mon), "mean_interview_month": round(mean_m, 1),
-                        "months_from_mid_income_year": round(12 + mean_m - 7, 1),
-                        "share_sep_dec_pct": round(100 * sum(w for m, w in mon if m >= 9) / tw, 1)})
+                        "last_month": max(m for m, _ in mon), "mean_interview_month": round(mean_m, 4),
+                        "months_from_mid_income_year": round(12 + mean_m - 7, 4),
+                        "share_sep_dec_pct": round(100 * sum(w for m, w in mon if m >= 9) / tw, 4)})
         if not has_income:
             continue
         cuts = eq_quintiles(ps)
@@ -359,11 +359,11 @@ def main():
                 tw_ = sum(p["w"] for p in tnt)
                 selc.append({"year": y, "age_band": band, "personal_income_group": gname,
                              "cut_low": "" if gname in ("G0_none", "G1") else round(pcuts[int(gname[1]) - 2]),
-                             "n": len(g), "share_of_young_pct": round(100 * gw / totw, 1),
-                             "emancipated_pct": round(100 * emw / gw, 1) if gw else "",
-                             "market_tenant_pct": round(100 * tw_ / gw, 1) if gw else "",
-                             "share_of_young_tenants_pct": round(100 * tw_ / sum(p["w"] for p in ten), 1),
-                             "tenants_n": len(tnt), "tenants_overburden_pct": round(ob_share(tnt), 1) if tnt else "",
+                             "n": len(g), "share_of_young_pct": round(100 * gw / totw, 4),
+                             "emancipated_pct": round(100 * emw / gw, 4) if gw else "",
+                             "market_tenant_pct": round(100 * tw_ / gw, 4) if gw else "",
+                             "share_of_young_tenants_pct": round(100 * tw_ / sum(p["w"] for p in ten), 4),
+                             "tenants_n": len(tnt), "tenants_overburden_pct": round(ob_share(tnt), 4) if tnt else "",
                              "median_personal_income": round(wmedian([p["pinc"] or 0 for p in g], [p["w"] for p in g]))})
             c1, c2 = defaultdict(lambda: [0.0, 0.0]), defaultdict(lambda: [0.0, 0.0])
             for p in ten:
@@ -394,7 +394,7 @@ def main():
         totmk = sum(p["w"] for p in mk)
         def wmed_of(g, key):
             v = [(key(p), p["w"]) for p in g if key(p) is not None]
-            return round(wmedian(*zip(*v)), 1) if v else ""
+            return round(wmedian(*zip(*v)), 4) if v else ""
         extra = {"35-64 (comparison, not in the split)": lambda p: 35 <= p["age"] <= 64}
         for gname, fn in list(groups.items()) + list(extra.items()):
             g = [p for p in mk if fn(p)]
@@ -402,23 +402,23 @@ def main():
             gw = sum(p["w"] for p in g if burden(p) is not None)
             if gname in groups:
                 tenants_age[y][gname] = (gw, obw)
-            tba.append({"year": y, "age_group": gname, "n": len(g), "share_of_market_tenants_pct": round(100 * sum(p["w"] for p in g) / totmk, 1),
-                        "overburden_pct": round(100 * obw / gw, 1) if gw else "",
+            tba.append({"year": y, "age_group": gname, "n": len(g), "share_of_market_tenants_pct": round(100 * sum(p["w"] for p in g) / totmk, 4),
+                        "overburden_pct": round(100 * obw / gw, 4) if gw else "",
                         "median_burden_pct": round(100 * wmedian([burden(p) for p in g if burden(p) is not None],
-                                                                 [p["w"] for p in g if burden(p) is not None]), 1),
+                                                                 [p["w"] for p in g if burden(p) is not None]), 4),
                         "median_housing_cost": wmed_of(g, lambda p: p["hc"]), "median_rent": wmed_of(g, lambda p: p["rent"]),
                         "median_household_income": wmed_of(g, lambda p: p["inc"])})
         # --- drivers for market-tenant households ----------------------------------------------
         mh = [p for p in households(allp) if p["tg"] == "market_rent"]
         ah = households(allp)
         drv.append({"year": y, "group": "market_rent_households", "n": len(mh),
-                    "median_rent": round(wmedian([p["rent"] for p in mh if p["rent"] is not None], [p["wh"] for p in mh if p["rent"] is not None]), 1),
-                    "median_housing_cost": round(wmedian([p["hc"] for p in mh if p["hc"] is not None], [p["wh"] for p in mh if p["hc"] is not None]), 1),
+                    "median_rent": round(wmedian([p["rent"] for p in mh if p["rent"] is not None], [p["wh"] for p in mh if p["rent"] is not None]), 4),
+                    "median_housing_cost": round(wmedian([p["hc"] for p in mh if p["hc"] is not None], [p["wh"] for p in mh if p["hc"] is not None]), 4),
                     "median_income": round(wmedian([p["inc"] for p in mh], [p["wh"] for p in mh])),
                     "median_income_all_households": round(wmedian([p["inc"] for p in ah], [p["wh"] for p in ah])),
-                    "share_households_market_rent_pct": round(100 * sum(p["wh"] for p in mh) / sum(p["wh"] for p in ah), 1),
-                    "overburden_persons_pct": round(ob_share([p for p in allp if p["tg"] == "market_rent"]), 1),
-                    "overburden_households_pct": round(ob_share(mh, "wh"), 1)})
+                    "share_households_market_rent_pct": round(100 * sum(p["wh"] for p in mh) / sum(p["wh"] for p in ah), 4),
+                    "overburden_persons_pct": round(ob_share([p for p in allp if p["tg"] == "market_rent"]), 4),
+                    "overburden_households_pct": round(ob_share(mh, "wh"), 4)})
         # --- 2025 module ------------------------------------------------------------------------
         if y == 2025:
             reasons = {"1": "not_considered", "2": "cannot_afford_rent", "3": "cannot_afford_deposit_to_buy",
@@ -462,9 +462,9 @@ def main():
                 se = (sum((x - sum(vs) / len(vs)) ** 2 for x in vs) / (len(vs) - 1)) ** 0.5
                 # normal interval from the bootstrap SE (200 replicates are thin for 2.5/97.5 percentiles);
                 # the percentile interval is kept for comparison
-                boot_rows.append({"year": y, "estimate": k, "point": round(v, 2), "se": round(se, 2),
-                                  "ci95_low": round(v - 1.96 * se, 2), "ci95_high": round(v + 1.96 * se, 2),
-                                  "pctl_2_5": round(vs[5], 2), "pctl_97_5": round(vs[194], 2), "replicates": len(vs)})
+                boot_rows.append({"year": y, "estimate": k, "point": round(v, 4), "se": round(se, 4),
+                                  "ci95_low": round(v - 1.96 * se, 4), "ci95_high": round(v + 1.96 * se, 4),
+                                  "pctl_2_5": round(vs[5], 4), "pctl_97_5": round(vs[194], 4), "replicates": len(vs)})
         print(f"{y} done", flush=True)
 
     # --- decomposition of the change in young tenants' overburden ----------------------------------
@@ -553,11 +553,11 @@ def main():
             ym = [p for p in mk if p["age"] is not None and 18 <= p["age"] <= 34 and not p["par"]]
             for p in mk:
                 p["inc"] = p["inc"] * g_cost / g_inc if p["inc"] is not None else None
-            cf.append({"from": b0, "to": b1, "median_income_growth_pct": round(100 * (g_inc - 1), 1),
-                       "median_housing_cost_growth_pct": round(100 * (g_cost - 1), 1),
+            cf.append({"from": b0, "to": b1, "median_income_growth_pct": round(100 * (g_inc - 1), 4),
+                       "median_housing_cost_growth_pct": round(100 * (g_cost - 1), 4),
                        "overburden_from": r0["overburden_persons_pct"], "overburden_to": r1["overburden_persons_pct"],
-                       "overburden_to_if_incomes_had_grown_like_housing_costs": round(ob_share(mk), 1),
-                       "young_tenants_18_34_if_so": round(ob_share(ym), 1)})
+                       "overburden_to_if_incomes_had_grown_like_housing_costs": round(ob_share(mk), 4),
+                       "young_tenants_18_34_if_so": round(ob_share(ym), 4)})
 
     # within-household income growth: chain the median income growth of continuing market-tenant
     # households (data/continuing_tenants.csv, longitudinal.py) over the same transitions
@@ -578,11 +578,11 @@ def main():
             ym = [p for p in mk if p["age"] is not None and 18 <= p["age"] <= 34 and not p["par"]]
             for p in mk:   # take out only the income growth the same households saw beyond cost growth
                 p["inc"] = p["inc"] * g_cost / g_panel if p["inc"] is not None else None
-            cf.append({"from": f"{b0} panel", "to": b1, "median_income_growth_pct": round(100 * (g_panel - 1), 1),
-                       "median_housing_cost_growth_pct": round(100 * (g_cost - 1), 1),
+            cf.append({"from": f"{b0} panel", "to": b1, "median_income_growth_pct": round(100 * (g_panel - 1), 4),
+                       "median_housing_cost_growth_pct": round(100 * (g_cost - 1), 4),
                        "overburden_from": r0["overburden_persons_pct"], "overburden_to": r1["overburden_persons_pct"],
-                       "overburden_to_if_incomes_had_grown_like_housing_costs": round(ob_share(mk), 1),
-                       "young_tenants_18_34_if_so": round(ob_share(ym), 1),
+                       "overburden_to_if_incomes_had_grown_like_housing_costs": round(ob_share(mk), 4),
+                       "young_tenants_18_34_if_so": round(ob_share(ym), 4),
                        "note": "income growth = chained median growth within continuing tenant households, instead of the cross-section's"})
 
     # --- fieldwork-lag sensitivity: measure 2025 housing costs as if interviews had come as late after
@@ -598,10 +598,10 @@ def main():
         for p in mk:
             p["hc0"] = p.get("hc0", p["hc"])
             p["hc"] = p["hc0"] * f_ if p["hc0"] is not None else None
-        cf.append({"from": "lag", "to": 2025, "median_income_growth_pct": "", "median_housing_cost_growth_pct": round(100 * (f_ - 1), 1),
-                   "overburden_from": round(base_all, 1), "overburden_to": round(base_all, 1),
-                   "overburden_to_if_incomes_had_grown_like_housing_costs": round(ob_share(mk), 1),
-                   "young_tenants_18_34_if_so": round(ob_share(ym), 1),
+        cf.append({"from": "lag", "to": 2025, "median_income_growth_pct": "", "median_housing_cost_growth_pct": round(100 * (f_ - 1), 4),
+                   "overburden_from": round(base_all, 4), "overburden_to": round(base_all, 4),
+                   "overburden_to_if_incomes_had_grown_like_housing_costs": round(ob_share(mk), 4),
+                   "young_tenants_18_34_if_so": round(ob_share(ym), 4),
                    "note": f"costs x{f_:.4f}: {extra_months:.1f} more months at {100 * g:.1f}% a year (2021 lag vs 2025 lag)"})
 
     # --- write ---------------------------------------------------------------------------------------

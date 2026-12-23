@@ -179,6 +179,8 @@ def main():
     es24 = [r for r in eut if r["bulletin"] == "2024" and r["country"] == "España"][0]
     OUT["ovs2020_spain_eu_table_pct"] = float(es20["social_share_of_principal_pct"])
     OUT["ovs2024_spain_eu_table_pct"] = float(es24["social_share_of_principal_pct"])
+    OUT["ovs2020_spain_social_dwellings"] = int(es20["social_dwellings"])
+    OUT["ovs2024_spain_social_dwellings"] = int(es24["social_dwellings"])
     n17 = sum(1 for r in eut if r["bulletin"] == "2024" and not r["country"].startswith("UE"))
     OUT["ovs2024_eu_table_countries"] = n17
 
@@ -225,7 +227,12 @@ def main():
     OUT["mun_scaled_by_population"] = round(OUT["mun_rental_observed"] * pop_es / OUT["mun_population_observed"])
     OUT["mun_observed_share_of_121k_pct"] = round(OUT["mun_rental_observed"] / 121000 * 100)
     OUT["mun_with_data_2019_carryover"] = OUT["mun_with_data"] - OUT["mun_with_data_2023_survey"]
-    OUT["mun_scaled_bulletin_base"] = round(OUT["mun_rental_observed"] * pop_es / 24500000)   # the bulletin's «24,5 millones»
+    OUT["mun_scaled_bulletin_base"] = round(OUT["mun_rental_observed"] * pop_es / 24500000)   # its introduction's «24,5 millones»
+    OUT["mun_scaled_conclusions_base"] = round(OUT["mun_rental_observed"] * pop_es / 24252216)   # its conclusions' «24.252.216», 183 municipalities
+    nodata = [m for m in mun if not m["has_data"]]   # over 20,000 inhabitants, no figures in Tabla 2.8
+    OUT["mun_over20k_no_data"] = len(nodata)
+    OUT["mun_over20k_no_data_population"] = sum(int(m["population_2023"]) for m in nodata)
+    OUT["mun_under20k_population"] = pop_es - sum(int(m["population_2023"]) for m in mun)
     cm = [m for m in mun if m["municipality"] in ("Ceuta", "Melilla")]
     OUT["ceuta_melilla_in_municipal_table"] = sum(int(m["rental"] or 0) for m in cm)
     OUT["ceuta_melilla_in_regional_table"] = by.get("Ceuta", 0) + by.get("Melilla", 0)
@@ -276,10 +283,10 @@ def main():
         "Denominator. 1.6% is a share of 18.6 million households; Housing Europe 2021 divides the same 290,000 by 25,793,323 dwellings.",
         "denominator", "explained", f"290,000/18.6M = {OUT['share_290k_households_186']}%; 290,000/25,793,323 = {pct(290000, 25793323)}%")
     rec("ES-16, ES-17, ES-18", "OECD 290,000 = 1.13% of dwellings (2019); Banco de España ~300,000 = 1.5% of principal dwellings, 1% of all dwellings",
-        f"Denominator and rounding. The OECD's 1.13% implies {OUT['oecd_implied_total_dwellings']:,} dwellings, a stock figure we did not find in any source (Housing Europe 2021: 25,793,323; the Ministry's current series for 2019: {S['MIVAU stock estimate, all dwellings, 2019']:,}). The Banco de España's rounded figures are close to 300,000 over 2023 principal dwellings ({pct(300000, S['MIVAU stock estimate, principal dwellings, 2023'])}%) and all dwellings ({pct(300000, S['MIVAU stock estimate, all dwellings, 2023'])}%).",
+        f"Denominator and rounding. The OECD's 1.13% implies {OUT['oecd_implied_total_dwellings']:,} dwellings; we did not find that exact figure, but Housing Europe 2019 prints 25.6 million for 2017 ({pct(290000, 25600000)}%), and the OECD does not state its denominator (Housing Europe 2021: 25,793,323; the Ministry's current series for 2019: {S['MIVAU stock estimate, all dwellings, 2019']:,}). The Banco de España's rounded figures are close to 300,000 over 2023 principal dwellings ({pct(300000, S['MIVAU stock estimate, principal dwellings, 2023'])}%) and all dwellings ({pct(300000, S['MIVAU stock estimate, all dwellings, 2023'])}%).",
         "denominator", "partly explained", "")
     rec("ES-07, ES-22, ES-24", "318,000 = 1.72% of households; '1.5-1.7% of households'; '<2%' of the housing supply",
-        f"Denominator. 318,000 / 18.5 million Census households = {OUT['share_318k_census_households']}%; / 27.0 million dwellings (2024) = {OUT['share_318k_total_2024']}%. The Commission's lower bound of 1.5% is not reproduced: over the Ministry's principal dwellings for 2019-2025, 318,000 gives {OUT['share_318k_min_households']}-{OUT['share_318k_max_households']}%. It equals the Banco de España's share for ~300,000.",
+        f"Denominator. 318,000 / 18.5 million Census households = {OUT['share_318k_census_households']}%; / 27.0 million dwellings (2024) = {OUT['share_318k_total_2024']}%. The Commission's lower bound of 1.5% is not reproduced: over the Ministry's principal dwellings for 2019-2025, 318,000 gives {OUT['share_318k_min_households']}-{OUT['share_318k_max_households']}%. It equals the Banco de España's share for ~300,000. The same report's main text gives 1.5-1.7% «of the total housing stock», which 318,000 does not reproduce ({OUT['share_318k_total_2024']}%).",
         "denominator", "partly explained", "")
     rec("ES-03/04 vs ES-06/07; ES-01/02 vs ES-09", "290,000 (2019 survey) vs 318,000 (2023 survey)",
         f"Reference year and survey round. Part of the change is scope: the 2023 regional count adds a column of {OUT['regional_rental_ppp_2023']:,} dwellings under public-private schemes that the 2019 table does not show, and most municipal figures in 2023 are carried over from 2019. The bulletin does not decompose the change.",
@@ -288,7 +295,7 @@ def main():
         "Definition. 1.7% counts dwellings owned by regions and municipalities. 3.3% (2023) and 3.5% (2025) are INE's ECV shares of households paying a rent below the market price, any landlord; free accommodation excluded.",
         "definition", "explained", f"ECV below-market rent 2023 = {ecvb[2023]}, 2025 = {ecvb[2025]}")
     rec("ES-05, ES-13", "Spain 2.5% (OVS 2020 EU table; Housing Europe 2019)",
-        f"Definition and year. Neither document names its source; 2.5 equals INE's ECV below-market-rent share in {OUT['ecv_25_years'][0]}-{OUT['ecv_25_years'][-1]} (every year), and the 2024 edition of the OVS table states that Spain's cell is the ECV share.",
+        f"Definition and year. The OVS 2020 table cites «Censo 2011, Eurostat, Housing Europe y elaboración propia» for all countries and does not say where Spain's 2.5 comes from; Housing Europe 2019, which prints the same 2.5, names no source. 2.5 equals INE's ECV below-market-rent share in {OUT['ecv_25_years'][0]}-{OUT['ecv_25_years'][-1]} (every year), and the 2024 edition of the OVS table states that Spain's cell is the ECV share.",
         "definition", "explained", f"ECV below-market rent = 2.5 in {OUT['ecv_25_years']}")
     rec("ES-23, ES-15", "2.5-3.4% (Commission 2026); 3.4% (Housing Europe 2025)",
         f"Definition and year. Both bounds equal ECV below-market-rent shares (2.5 in 2012-2016; 3.4 in {OUT['ecv_34_years']}). The Commission describes the range as 'protected or regulated housing (rental and sale)' and Housing Europe as protected housing; the ECV measures households paying a below-market rent.",
@@ -321,8 +328,8 @@ def main():
         f"Possible double count. The two autonomous cities appear with the same figures in the regional table (part of 197,000) and the municipal table (the sample scaled to 121,000). If both entered the total, the second count adds about {OUT['ceuta_melilla_scaled']:,} after scaling ({OUT['ceuta_melilla_scaled_share_pct']}% of 318,000). The bulletin does not publish the scaling.",
         "unexplained", "not explained", "")
     rec("OVS 2024 municipal component", f"121,000 vs {OUT['mun_rental_observed']:,} observed",
-        f"Method: {OUT['mun_with_data']} municipalities of over 20,000 inhabitants have figures in Tabla 2.8 ({OUT['mun_with_data_2023_survey']} from the 2023 survey, {OUT['mun_with_data_2019_carryover']} carried over from 2019), {OUT['mun_population_observed']/1e6:.1f} million people. Scaling their {OUT['mun_rental_observed']:,} rental dwellings to Spain's population gives {OUT['mun_scaled_by_population']:,}; with the bulletin's own base (168 municipalities, 24.5 million) it gives {OUT['mun_scaled_bulletin_base']:,}. Our sample is not the one the bulletin describes.",
-        "method", "partly explained", f"scaled {OUT['mun_scaled_by_population']:,} / {OUT['mun_scaled_bulletin_base']:,} vs printed 121,000")
+        f"Method: {OUT['mun_with_data']} municipalities of over 20,000 inhabitants have figures in Tabla 2.8 ({OUT['mun_with_data_2023_survey']} from the 2023 survey, {OUT['mun_with_data_2019_carryover']} carried over from 2019), {OUT['mun_population_observed']/1e6:.1f} million people. Scaling their {OUT['mun_rental_observed']:,} rental dwellings to Spain's population gives {OUT['mun_scaled_by_population']:,}; the bulletin states two bases, 168 municipalities with 24.5 million people in its introduction ({OUT['mun_scaled_bulletin_base']:,}) and 183 with 24,252,216 in its conclusions ({OUT['mun_scaled_conclusions_base']:,}). Our sample matches neither.",
+        "method", "partly explained", f"scaled {OUT['mun_scaled_by_population']:,} / {OUT['mun_scaled_bulletin_base']:,} / {OUT['mun_scaled_conclusions_base']:,} vs printed 121,000")
     write("reconciliation.csv", R)
     OUT["n_reconciliation_rows"] = len(R)
     cats, stat = {}, {}
@@ -334,7 +341,7 @@ def main():
     # ---- figures the abstracts quote, so that every number the text shows has a key ----
     figs = {r["id"]: r for r in csv.DictReader(open(os.path.join(DATA, "figures.csv"), encoding="utf-8"))}
     eus = list(csv.DictReader(open(os.path.join(DATA, "eu_averages.csv"), encoding="utf-8")))
-    first = lambda fid: int(re.match(r"[\d,]+", figs[fid]["value"]).group(0).replace(",", ""))
+    first = lambda fid: int(re.search(r"[\d,]+", figs[fid]["value"]).group(0).replace(",", ""))
     OUT["counts"] = {"ovs2019": first("ES-03"), "ovs2023": first("ES-06"), "housing_europe_2019": first("ES-13"),
                      "partial_bde_2023": first("ES-29"), "partial_sareb": first("ES-30"), "partial_casa47": first("ES-31")}
     # the national counts (unit «dwellings», partial figures of concept I left out), against the two surveys:

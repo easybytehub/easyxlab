@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Write data/summary.json: every number that claims.csv checks, computed from the published data/.
 
-Offline, standard library only. Shares are fractions at full precision (0.3926..., not 39.3);
+Offline, standard library only. Shares are fractions at full precision (0.3922..., not 39.2);
 claims.csv rounds them with its `fmt` column (tools/render.py).
 
     python3 scripts/summarize.py          # from the study folder or anywhere
 
 Inputs: data/verification_by_bot.csv, behaviour_by_verdict.csv, paths_by_verdict.csv, spoofing_by_asn.csv,
 spoofing_by_net_type.csv, edge_vs_origin_30d.csv, cloudflare/{summary.json,by_security_action.csv},
-logs/site-*/{summary.json,status.csv}. data/raw/ is not read.
+logs/site-*/{summary.json,status.csv}, cross_checks.csv. data/raw/ is not read.
 """
 from __future__ import annotations
 
@@ -18,6 +18,8 @@ import json
 import re
 from datetime import date
 from pathlib import Path
+
+from ai_bot_verify import BOTS
 
 S = Path(__file__).resolve().parent.parent
 D = S / "data"
@@ -35,7 +37,7 @@ def rows(rel: str) -> list[dict]:
 
 
 def published_ip_addresses() -> int:
-    """IP addresses written anywhere in the published data/ (data/raw/ excluded). Must be 0.
+    """IP addresses written anywhere in the published data/ (data/raw/ and the summary.json files excluded). Must be 0.
     A dotted quad after '/' is a software version in a User-Agent (Chrome/131.0.0.0), not an address."""
     v4 = re.compile(r"(?<![\w./])(?:\d{1,3}\.){3}\d{1,3}(?![\w.])")
     v6 = re.compile(r"(?<![\w:])[0-9A-Fa-f]{0,4}(?::[0-9A-Fa-f]{0,4}){2,7}(?![\w:])")
@@ -114,9 +116,19 @@ def main() -> None:
     edge_a_sec = sum(int(r["requests"]) for r in sec if r["zone"] == "site-a" and r["verdict"] == "spoofed")
     assert edge_a_sec == edge_a
 
+    checks = {(r["check"], r["item"]): int(r["count"]) for r in rows("cross_checks.csv")}
+    on, off = (checks["amazon_requests", f"amazonbot: {k} the list"] for k in ("on", "not on"))
+    assert on + off + checks["amazon_requests", "amzn-searchbot: not checked"] == v["indeterminate"]
+    page = {k: checks["spoofed_page_category", k] for k in ("2xx", "3xx", "4xx")}
+    assert sum(page.values()) == sp_paths["page"]
+
     out = {
         "sites": len(sites),
-        "bots": len(bots),
+        "spoofed_site_a_share": site_summ["site-a"]["verdict_totals"]["spoofed"] / v["spoofed"],
+        "spoofed_share_by_site": {s.replace("-", "_"): js["verdict_totals"].get("spoofed", 0) / js["declared_bot_requests"]
+                                  for s, js in site_summ.items()},
+        "bots": len(bots),  # names seen in the logs
+        "bots_in_registry": len(BOTS),
         "operators": len({r["operator"] for r in bots}),
         "requests": requests,
         "sites_declared_bot_requests": sum(js["declared_bot_requests"] for js in site_summ.values()),
@@ -153,6 +165,14 @@ def main() -> None:
         "edge": {"days": cf["days"], "site_a_spoofed_edge": edge_a, "site_a_spoofed_origin": origin_a,
                  "site_a_ratio": edge_a / origin_a, "site_a_blocked": blocked_a,
                  "site_a_blocked_share": blocked_a / edge_a},
+        "verified_ips_distinct": checks["distinct_ips", "verified"],
+        "spoofed_page": {"requests": sp_paths["page"], "share_4xx": page["4xx"] / sp_paths["page"],
+                         "answered_share_of_spoofed": (page["2xx"] + page["3xx"]) / v["spoofed"]},
+        # what the verdicts would be with the Amazonbot list of 2026-10-02 applied (METHOD §3)
+        "with_amazon_list": {"verified": v["verified"] + on, "spoofed": v["spoofed"] + off,
+                             "indeterminate": v["indeterminate"] - on - off,
+                             "spoofed_share": (v["spoofed"] + off) / requests,
+                             "spoofed_of_testable": (v["spoofed"] + off) / (testable + on + off)},
         "published_ip_addresses": published_ip_addresses(),
     }
     (D / "summary.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

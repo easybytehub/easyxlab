@@ -743,6 +743,8 @@
   "strategy_period": "2023–2030",
   "strategy_goal_year": 2030,
   "epsh_refugee_share": 0.004,
+  "epsh_shelter_share": 0.397,
+  "epsh_flat_share": 0.247,
   "epsh_refugee_share_quoted": "0,4%",
   "progress_report_quoted": "34.145",
   "mww_year": 2026,

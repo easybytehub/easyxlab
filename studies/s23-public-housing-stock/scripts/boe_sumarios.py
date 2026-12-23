@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """S23: read every BOE daily summary from the day Ley 12/2023 entered into force (26 May 2023)
 to 3 October 2026 through the BOE open-data API, keep only the item titles (with id, section,
-department, epigraph) in data/raw/boe/sumarios.jsonl.gz, and list every title that mentions the
-public housing stock or an art. 32-style inventory/report. Writes data/boe_title_hits.csv.
+department, epigraph) in data/raw/boe/sumarios.jsonl.gz, and list every title that matches PAT (some wordings
+of the public or social stock, an inventory, a report or art. 32). Writes data/boe_title_hits.csv.
 
 Polite: one request per second (polite.py), resumable (days already read are skipped).
 Run it in the background: nohup python3 scripts/boe_sumarios.py > work/boe_sumarios.log 2>&1 &

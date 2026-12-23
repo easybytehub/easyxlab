@@ -1,8 +1,8 @@
 # S3 fixtures
 
-`scripts/run.sh` generates these files (via `scripts/gen_corpus.py`). They are meant to be reused by other tools, in particular **ai-mark-lint** and its `--antes/--despues` mode. Total size is under 3 MB.
+`scripts/run.sh` generates `img/` and `av/` with `scripts/gen_corpus.py` and `derived/` with the transform scripts (`transform_pillow.py`, `transform_node.mjs`, `transform_cli.sh`), and downloads `public/pub-CA.jpg` from c2pa-rs at a pinned commit. They are meant to be reused by other tools, in particular **ai-mark-lint** and its `--before/--after` mode. Total size is under 3 MB.
 
-**All C2PA manifests are signed with the c2patool *test* certificate** (`es256_certs.pem` shipped with c2patool 0.27.22). Expected validation is therefore `Valid` with exactly one failure, `signingCredential.untrusted`. None of these files is real AI output: they are synthetic test pictures with test labels (`ContentProducer: EasyByteLabS3-TEST`). Signatures and instance IDs change on every regeneration, but the marks do not.
+**Every C2PA manifest in `img/`, `av/` and `derived/` is signed with the c2patool *test* certificate** (`es256_certs.pem` shipped with c2patool 0.27.22); the third-party `public/pub-CA.jpg` keeps its own c2pa-rs test certificate (PS256, signed in 2024). Expected validation of an intact file is therefore `Valid` with exactly one failure, `signingCredential.untrusted`. None of these files is real AI output: ours are synthetic test media with test labels (`ContentProducer: EasyByteLabS3-TEST`), and `pub-CA.jpg` declares no AI. The signatures and instance IDs of our files change on every regeneration, but the marks do not.
 
 ## Mark values
 

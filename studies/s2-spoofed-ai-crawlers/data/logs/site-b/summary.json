@@ -7,21 +7,19 @@
   ],
   "log_lines": 13383,
   "parsed_lines": 13383,
-  "declared_bot_requests": 1481,
+  "declared_bot_requests": 1478,
   "verdict_totals": {
     "verified": 1439,
-    "spoofed": 3,
     "unverifiable": 39
   },
   "unique_ips_by_verdict": {
     "verified": 416,
-    "spoofed": 1,
+    "spoofed": 0,
     "unverifiable": 28,
     "indeterminate": 0
   },
   "via_cdn": {
     "verified|cdn": 1439,
-    "spoofed|cdn": 3,
     "unverifiable|cdn": 39
   },
   "range_files": {
@@ -39,26 +37,6 @@
       "url": "https://search.developer.apple.com/applebot.json",
       "creationTime": "2026-09-15T10:00:00.000000",
       "prefixes": 24
-    },
-    "google-special": {
-      "url": "https://developers.google.com/static/crawling/ipranges/special-crawlers.json",
-      "creationTime": "2026-10-02T14:46:13.000000",
-      "prefixes": 272
-    },
-    "google-user-fetchers": {
-      "url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers.json",
-      "creationTime": "2026-10-02T14:46:16.000000",
-      "prefixes": 1062
-    },
-    "google-user-fetchers-google": {
-      "url": "https://developers.google.com/static/crawling/ipranges/user-triggered-fetchers-google.json",
-      "creationTime": "2026-10-02T14:46:09.000000",
-      "prefixes": 502
-    },
-    "google-user-agents": {
-      "url": "https://developers.google.com/static/crawling/ipranges/user-triggered-agents.json",
-      "creationTime": "2026-10-02T14:46:16.000000",
-      "prefixes": 20
     },
     "openai-searchbot": {
       "url": "https://openai.com/searchbot.json",

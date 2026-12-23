@@ -14,6 +14,7 @@ from PIL import Image
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = os.path.join(R, "work", "snczi", "tiles")
+LAYERS = ("NZ.Flood.FluvialT10", "NZ.Flood.FluvialT100", "NZ.Flood.FluvialT500")
 
 
 def m(layer, name):
@@ -21,6 +22,11 @@ def m(layer, name):
 
 
 def main():
+    missing = [layer for layer in LAYERS if not os.path.isdir(os.path.join(T, layer))]
+    if missing:  # the public package has no work/
+        print(f"work/snczi/tiles/ is absent ({', '.join(missing)}): nesting not checked, "
+              "data/snczi_nesting.json left as it is (run scripts/run.sh fetch)")
+        return
     out = {}
     for small, big in (("NZ.Flood.FluvialT10", "NZ.Flood.FluvialT100"), ("NZ.Flood.FluvialT100", "NZ.Flood.FluvialT500"),
                        ("NZ.Flood.FluvialT10", "NZ.Flood.FluvialT500")):

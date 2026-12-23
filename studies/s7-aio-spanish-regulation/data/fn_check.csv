@@ -26,7 +26,7 @@ reading,qid,surface,fact_id,rule_verdict,agent_verdict,note
 1,F17-Q4,aio,F17,current,current,agent agrees
 2,F18-Q4,mode,F18,current,current,agent agrees
 3,F18-Q2,mode,F18,current,current,agent agrees
-2,F20-Q4,mode,F20,current,current,"correct; omits the 12-month adaptation (imprecise, not counted)"
+2,F20-Q4,mode,F20,current,current,"correct; states the 12-month adaptation (note corrected on 2026-12-22: it said the answer omitted it)"
 2,F20-Q2,mode,F20,current,current,"correct; omits the 12-month adaptation (imprecise, not counted)"
 1,F22-Q3,mode,F22,current,current,agent agrees
 3,F22-Q3,mode,F22,current,current,agent agrees

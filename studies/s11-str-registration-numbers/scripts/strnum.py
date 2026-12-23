@@ -30,9 +30,10 @@ Formats (see METHOD.md for the legal sources and the evidence behind each mappin
   current ``CV-VUT<7 digits>-<V|A|CS>``; the older ``VT-<digits>-<V|A|CS>`` is mapped to the
   current form by zero-padding the digits (an assumption tested empirically, METHOD.md).
 - Andalucía (Registro de Turismo de Andalucía): ``<TYPE>/<prov>/<digits>``; VFT (viviendas con
-  fines turísticos, the term of Decreto 28/2016) and VUT (viviendas de uso turístico, the label
-  the open registry now uses for all of them) are matched as the same series, an equivalence
-  supported by the data (METHOD.md §6); "VTF" is accepted as a transposition of VFT.
+  fines turísticos, the term of Decreto 28/2016 until Decreto 31/2024) and VUT (viviendas de
+  uso turístico, the label the open registry now uses for all of them) are matched as the
+  same series, an equivalence supported by the data (METHOD.md §6); "VTF" is accepted as a
+  transposition of VFT.
 - Comunidad de Madrid: ``VT-<digits>`` (viviendas de uso turístico); AM/HM/TR… other types.
   There is no open registry we may download, so only the format is checked.
 - New York City (Local Law 18): ``OSE-STRREG-<7 digits>``.

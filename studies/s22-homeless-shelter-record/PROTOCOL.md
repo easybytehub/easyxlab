@@ -302,3 +302,90 @@ those, 100 went to the centres term and 287 to the per-centre term. This is a fu
 
 **D5. §2.4.** INE's 2027 calendar («Última actualización: 25 Septiembre 2026») lists a single
 release (FRONTUR-EGATUR). The expected ECAPSH date remains an inference from past release dates.
+
+- 2026-10-15, after a reread of the published study, before any 2026 data exist. **D6–D9 below
+  correct or clarify; none changes a registered interval, rule or frozen value.**
+
+**D6. Where the registration is public.** `844d5a3` and `64b785d` are commits of the research
+repository, which is not public; the entry of 2026-10-04 above expected `844d5a3` to be pushed, and
+it never reached the public repository. The public repository
+(https://github.com/easybytehub/easyxlab) received this file, with D1–D5, and the D2 files in
+snapshot `6df4691` on 2026-10-04 at 23:15 +0200, each file identical to its version in `64b785d`.
+On 2026-10-14 its history was consolidated into one commit (`98b18d3`); GitHub still served
+`6df4691` by its hash on 2026-10-15.
+
+**D7. Additions to two D2 files.** On 2026-10-05 (`971641f`, `c9dd69d`) `scripts/analyse.py`
+gained code that writes the keys `ine_chart`, `per_centre_change_pct`, `revision`, `centres_all`
+and `text` to `data/summary.json`, so that every number the text shows has a key. Insertions only
+(76 lines in `analyse.py`, 55 in `summary.json`); no frozen value, interval or rule changed. The new
+code also reads the two copies of the 2024 release in `data/raw/`. The docstring of `analyse.py`,
+which says it reads only `data/*.csv` and does not list `data/predictions_2026_spec.json` among its
+outputs, is left as frozen.
+
+**D8. Re-downloading the 2024 files at scoring.** `scripts/fetch.py` downloads only the locked
+files that are missing from `data/raw/` or do not match their SHA-256. At scoring (§3), the 2024
+files are therefore re-downloaded into an empty `data/raw/`. A download into an empty `data/raw/`
+on 2026-10-15 matched 53 of the 54 locked files. The live 2024 release page
+(`ine_press/ECAPSH2024.htm`) did not: INE changed its markup, not its text. `fetch.py` keeps it as
+`ECAPSH2024.htm.new`, and `build.py` reads it only under the locked name.
+
+**D9. Corrections and clarifications to the text above §12.**
+- §3 says 48 files. The lock committed in `64b785d` (`scripts/locked_inputs.json`) lists 50 INEbase
+  tables, and 54 files in all with the live release page, its Internet Archive capture, the
+  Ministry report and the Eurostat series.
+- The entry of 2026-10-04 above cites the review as `private/REVIEW.md`. That file is in the
+  study's git-ignored working folder and is not published.
+- D3 says that the 2020 and 2022 methodologies added immigrant centres for continuity. Their
+  definition already included, as its fourth situation, «alojamientos colectivos de larga estancia
+  proporcionados por el sector público u organizaciones no gubernamentales (centros de
+  no-emergencia, centros de inmigrantes irregulares)». The list added «para asegurar la continuidad
+  de la serie histórica y la comparabilidad internacional» named, among others, «Centros de
+  inmigrantes: Centros de estancia temporal de inmigrantes (C.E.T.I.) y Centros de Acogida a
+  Refugiados (C.A.R.)» and «Centros destinados al alojamiento de trabajadores temporeros …». The
+  2024 move to ETHOS stands.
+- §5 gives 63,970 arrivals in 2024, from AIDA's 2024 update; AIDA's 2025 update gives 64,019.
+  Arrivals are context, not a prediction input.
+- SAPI and PAH places are labelled year-end in `data/reception_link.csv` and
+  `data/explanatory_sources.csv`, written by frozen code. The Ministry's report gives one value a
+  year and dates only SAPI's 2024 value (29,444), to 31 December; PAH's 2024 value (27,519) carries
+  only the year. P4 takes each annual value as the 31 December value, for 2024 (56,963, as
+  registered) and for 2026. For PAH's 2024 value, and so for the 56,963, that date is an assumption
+  of this protocol, not something the report states. P4 is unchanged.
+- D5 says that INE's 2027 calendar lists FRONTUR-EGATUR. On 2026-10-15 the same page («Última
+  actualización: 25 Septiembre 2026») listed a single release, the Censo Anual de Población in
+  November 2027, and no ECAPSH. The conclusion of D5 stands.
+- **Reference dates** (D1, "Classification break"). INE's dates move by a day or two between
+  editions: 15 June and 15 December in 2022, 14 June and 16 December in 2024. Such a shift is not a
+  change of the reference dates. A change is a number of dates other than two, a first date
+  outside June or a second date outside December (in 2020 the first date was 30 April). The dry run
+  frozen on 4 October 2026 (`data/score_dryrun.json`) already scored 2022 → 2024 across this shift.
+  On 2026-10-15 INE had published no 2026 questionnaire, methodology or result
+  (`ecapsh_cues_26.pdf` and `ecapsh_meto_26.pdf`: HTTP 404).
+
+- 2026-10-19, after a closing review of the published study, before any 2026 data exist. **D10 below
+  records a dated event; it changes no registered interval, rule or frozen value.**
+
+**D10. The 2027 calendar is no longer offered.** The 2027 calendar cited in §2.4, D5 and D9
+(`calenHTML.htm?q=2027`) returned HTTP 404 on 2026-10-19, and the year selector of INE's current
+calendar (2026, «Última actualización: 25 Septiembre 2026») ends at 2026. The expected ECAPSH date
+remains an inference from past release dates; nothing in §5–§7 or D1 changes.
+
+- 2026-12-22, after a further closing review, before any 2026 data exist. **D11 and D12 below
+  clarify two statements and record an addition to two D2 files; they change no registered interval,
+  rule or frozen value.**
+
+**D11. Two clarifications.**
+- **Classification (§10).** §10 says that in 2024 «the centre ticks its own specialisation». The box
+  sits in the block of the 2024 questionnaire headed «Modificaciones en la identificación.
+  (Cumplimentar solo los apartados sujetos a variación)», so a centre is asked to fill it in only if
+  the detail has changed. The INE documents we read do not say how the category is assigned.
+- **The Strategy's definition (§2.3, §11).** "The Strategy's own definition" means the ETHOS table
+  the Strategy reproduces for its diagnosis. Section 3.3 of the Strategy does not list category 5,
+  reception, among those its measures address.
+
+**D12. A further addition to two D2 files.** On 2026-12-22 (20:12 +0100), before this entry was
+written, `scripts/analyse.py` and `data/summary.json` gained two keys under `text`,
+`epsh_shelter_share` (0.397) and `epsh_flat_share` (0.247): the two EPSH 2022 shares that the README
+and the paper quote next to the 0.4%. With D7, the additions to the version in `64b785d` are 76 lines
+in `analyse.py` and 57 in `summary.json`, with no line removed; every other D2 file is identical to
+it. No frozen value, interval or rule changed.

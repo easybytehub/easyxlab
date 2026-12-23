@@ -39,7 +39,6 @@ site-b,2026-09-29,ChatGPT-User,verified,1
 site-b,2026-09-29,ClaudeBot,verified,20
 site-b,2026-09-29,GPTBot,verified,1
 site-b,2026-09-29,Googlebot,verified,84
-site-b,2026-09-29,OAI-SearchBot,spoofed,1
 site-b,2026-09-29,OAI-SearchBot,verified,13
 site-b,2026-09-29,YandexBot,verified,6
 site-b,2026-09-30,Applebot,verified,13
@@ -55,8 +54,6 @@ site-b,2026-10-01,ChatGPT-User,verified,10
 site-b,2026-10-01,ClaudeBot,verified,19
 site-b,2026-10-01,DuckDuckBot,verified,2
 site-b,2026-10-01,GPTBot,verified,1
-site-b,2026-10-01,Google-special,spoofed,1
-site-b,2026-10-01,Googlebot,spoofed,1
 site-b,2026-10-01,Googlebot,verified,30
 site-b,2026-10-01,Meta-ExternalAgent,unverifiable,25
 site-b,2026-10-01,OAI-SearchBot,verified,3

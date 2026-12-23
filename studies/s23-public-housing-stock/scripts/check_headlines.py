@@ -123,14 +123,23 @@ need("printed regional total", n(S["t23_printed_rental_2023"]))
 need("public-ownership change", f"{abs(S['regional_rental_public_growth_pct'])}%")
 need("municipal carry-over", f"{S['mun_with_data_2019_carryover']}")
 need("municipal scaled on the bulletin's base", n(S["mun_scaled_bulletin_base"]), ("paper.md",))
+need("municipal scaled on the conclusions' base", n(S["mun_scaled_conclusions_base"]), ("paper.md",))
+need("large municipalities with no figures", f"the {S['mun_over20k_no_data']} larger ones with no figures in it ({S['mun_over20k_no_data_population'] / 1e6:.1f} million people)", ("paper.md",))
+need("small municipalities", f"which Tabla 2.8 does not include ({S['mun_under20k_population'] / 1e6:.1f} million people)", ("paper.md",))
+need("Spain in the Ministry's EU tables, 2020", n(S["ovs2020_spain_social_dwellings"]))
+need("Spain in the Ministry's EU tables, 2024", n(S["ovs2024_spain_social_dwellings"]))
+# the two documents that name the ECV as their source for Spain
+assert [i for i, r in fid.items() if "Encuesta de Condiciones de Vida" in r["cited_source"]] == ["ES-08", "ES-10"]
+need("documents naming the ECV", f"The Ministry's 2024 bulletin ({fid['ES-08']['value']}%) and the 2026–2030 Plan ({fid['ES-10']['value']}%) say they use this survey", ("README.md",))
+need("OECD implied stock", n(S["oecd_implied_total_dwellings"]), ("paper.md",))
 need("Ceuta and Melilla scaled", n(S["ceuta_melilla_scaled"]), ("paper.md",))
 need("regional growth recomputed", f"{S['regional_rental_growth_pct']}%")
 need("municipal observed", n(S["mun_rental_observed"]))
 need("municipalities with data", f"{S['mun_with_data']} municipalities")
 need("municipal scaled", n(S["mun_scaled_by_population"]), ("paper.md",))
 # the extrapolated part: scaled minus observed, about half of the municipal component and about a
-# fifth of the national count (on either base)
-for scaled in (S["mun_scaled_by_population"], S["mun_scaled_bulletin_base"]):
+# fifth of the national count (on every base)
+for scaled in (S["mun_scaled_by_population"], S["mun_scaled_bulletin_base"], S["mun_scaled_conclusions_base"]):
     ext = scaled - S["mun_rental_observed"]
     if not (0.45 <= ext / scaled <= 0.55 and 0.17 <= ext / 318_000 <= 0.23):
         bad.append(f"extrapolated: {ext / scaled:.1%} of the municipal component, {ext / 318_000:.1%} of 318,000")
@@ -153,7 +162,7 @@ need("Constitutional Court ruling", "STC 190/2025")
 need("electronic office", "mivau.sede.gob.es")
 for i in ("ES-29", "ES-30", "ES-31"):
     v = fid[i]["value"].split(" ")[0]
-    need(f"State-side partial figure {i}", v)
+    need(f"State-side partial figure {i}", v.lstrip(">"))
 
 # 6. reconciliation table size
 rec = rows("reconciliation.csv")

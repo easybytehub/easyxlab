@@ -7,22 +7,22 @@
   ],
   "log_lines": 120514,
   "parsed_lines": 120514,
-  "declared_bot_requests": 14637,
+  "declared_bot_requests": 14631,
   "verdict_totals": {
     "verified": 6360,
-    "spoofed": 6453,
+    "spoofed": 6447,
     "indeterminate": 1045,
     "unverifiable": 779
   },
   "unique_ips_by_verdict": {
     "verified": 1068,
-    "spoofed": 51,
+    "spoofed": 50,
     "unverifiable": 197,
     "indeterminate": 179
   },
   "via_cdn": {
     "verified|cdn": 6360,
-    "spoofed|cdn": 6453,
+    "spoofed|cdn": 6447,
     "indeterminate|cdn": 1045,
     "unverifiable|cdn": 779
   },

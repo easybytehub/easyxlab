@@ -95,12 +95,11 @@ site-a,Google-Extended,spoofed,home,9
 site-a,Google-Extended,spoofed,page,114
 site-a,Google-Extended,spoofed,vuln-probe,241
 site-a,Google-fetcher,spoofed,home,1
-site-a,Google-special,spoofed,page,4
 site-a,Google-special,verified,home,4
 site-a,Google-special,verified,page,100
 site-a,Googlebot,spoofed,asset,26
 site-a,Googlebot,spoofed,home,7
-site-a,Googlebot,spoofed,page,336
+site-a,Googlebot,spoofed,page,335
 site-a,Googlebot,spoofed,robots.txt,2
 site-a,Googlebot,spoofed,sitemap,1
 site-a,Googlebot,spoofed,vuln-probe,450
@@ -118,7 +117,7 @@ site-a,MistralAI-User,spoofed,asset,10
 site-a,MistralAI-User,spoofed,page,37
 site-a,MistralAI-User,spoofed,vuln-probe,99
 site-a,OAI-SearchBot,spoofed,asset,17
-site-a,OAI-SearchBot,spoofed,home,8
+site-a,OAI-SearchBot,spoofed,home,7
 site-a,OAI-SearchBot,spoofed,page,265
 site-a,OAI-SearchBot,spoofed,robots.txt,2
 site-a,OAI-SearchBot,spoofed,vuln-probe,379

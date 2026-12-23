@@ -35,7 +35,7 @@ def ci(x):
 
 F, A, T, B = S["full"], S["all"], S["tdmrep"], S["bands"]
 FZ = S["frozen_rule"]
-D7 = J("deviation_d7.json")
+D7, D9 = J("deviation_d7.json"), J("deviation_d9.json")
 IND3 = J("independent_audit_v3.json")
 AUD = J("comment_audit_summary.json")
 RA = J("request_audit.json")
@@ -54,7 +54,7 @@ sig = {"comments": [r for r in nbo if r["nl_reservation"] == "1"],
 sig_any = {r["host"] for v in sig.values() for r in v}
 sig_ok = len(sig_any) == sum(len(v) for v in sig.values()) and len(nbo) == F["named_no_agnostic"]["k"]
 # Agnostic sites whose only agnostic channel is a `*` group disallowing `/` (a total block, not a TDM-specific reservation).
-# Fully read sites only (the 154 read on robots.txt alone include 11 more agnostic hosts).
+# Fully read sites only (the 155 read on robots.txt alone include 11 more agnostic hosts).
 star_only = sum(r["partial"] == "0" and r["class"] == "agnostic_reservation"
                 and r["agnostic_channels"] == "robots_star_disallow_root" for r in rec)
 NOT_COUNTED = "state no reservation in a form we count as addressed to any crawler"
@@ -69,7 +69,7 @@ claims = {
     "named_no_agn_full": kn(F["named_no_agnostic"]),
     "named_no_agn_full_ci": ci(F["named_no_agnostic"]),
     "none_full": kn(F["classes"]["none_stated"]),
-    "named_no_agn_signal": f"{len(sig_any)} of the {len(nbo)} state one only" if sig_ok else "MISMATCH",
+    "named_no_agn_signal": f"least {len(sig_any)} of the {len(nbo)} state one only" if sig_ok else "MISMATCH",
     "named_no_agn_wording": f"{kn(F['named_no_agnostic'])}, CI {ci(F['named_no_agnostic'])}, {NOT_COUNTED}",
     "agnostic_star_only": f"{star_only} of them through a `robots.txt` that disallows the whole site",
     "named_no_agn_signal_split": f"`robots.txt` comments ({len(sig['comments'])}), which an RFC 9309 parser discards, as `Content-Usage: ai=n`, a label the current IETF draft dropped ({len(sig['ai_n'])}), or as the non-standard `noai` ({len(sig['noai'])})"
@@ -91,12 +91,14 @@ claims = {
     "cu_ai": f"{S['content_usage']['ai_n_vocab01']} sites send `Content-Usage: ai=n`",
     "sens_ai_n": kn(S["sensitivity"]["ai_n_as_training_full"]),
     "contradictions": f"{F['contradictions']['k']} contradictions among the {F['contradictions']['n']:,} under the current rule, {S['contradictions_by_rule']['frozen_rule']} under the frozen rule",
-    "comments": kn(S["comments"]["statement_any"]),
-    "robots_only": f"For {S['robots_only']} sites we read `robots.txt` only",
+    "comments": "At least " + kn(S["comments"]["statement_any"]),
+    "robots_only": f"For {S['robots_only']} sites we use `robots.txt` only",
     "d1": f"D1: {d1} requests",
-    "d2": f"D2: {D2['requests_beyond_robots_to_them']} requests to {D2['n_hosts']} sites",
+    "d2": f"D2: {D2['requests_beyond_robots_to_them']} requests to {S['access']['d2_sites_requested']} sites",
     "d4": f"D4: {D4['requests_beyond_robots']} requests to one site",
     "d7": f"D7: {D7['requests_beyond_robots']} requests to {D7['n_hosts']} sites",
+    "d9": f"D9: {D9['requests_beyond_robots']} requests to one site",
+    "refused_none": f"{S['channel_answers']['robots_refused_none_stated']} of them refused or challenged our request for `robots.txt`",
     "aud_res": f"right on {AUD['v1_reservation']['tp']} of {AUD['v1_reservation']['flagged']} flags",
     "aud_v2": f"right on {AUD['v2_prohibition']['tp']} of {AUD['v2_prohibition']['flagged']}",
     "ind_pro": f"right on {IND['prohibition']['precision_k']} of {IND['prohibition']['precision_n']} flags and found {IND['prohibition']['recall_k']} of {IND['prohibition']['recall_n']}",
@@ -106,12 +108,13 @@ claims = {
     "ind3_res": f"reservation {IND3['reservation']['precision_k']} of {IND3['reservation']['precision_n']}",
     "providers": f"{len(read)} of {len(panel)} providers",
     "providers_robots": f"all {sum(p['robots_txt'] == '1' for p in read)} name robots.txt",
-    "providers_other": f"None of the {len(read)} names TDMRep, Content-Signal, Content-Usage or `noai`"
+    "providers_other": f"On that date none of the {len(read)} named TDMRep, Content-Signal, Content-Usage or `noai`"
     if all(p[k] == "0" for p in read for k in ("tdmrep", "content_signal", "content_usage_aipref", "noai_meta")) else "MISMATCH",
 }
 PAPER = ["frame", "agnostic_full", "agnostic_full_ci", "named_full", "named_no_agn_full", "named_no_agn_signal", "none_full", "tdmrep_full",
          "tdmrep_full_ci", "tdmrep_split", "tdmrep_not_file", "sens_ai_n", "comments", "providers"]
 named_all = A["named_any"]
+CA = S["channel_answers"]
 PAPER_EXTRA = {
     "p_table": f"| agnostic reservation | {agf['k']} | {agf['pct']}% | {agf['ci95'][0]}–{agf['ci95'][1]} |",
     "p_table_named": "| named bots only | {k} | {pct}% |".format(**F["classes"]["named_bots_only"]),
@@ -136,12 +139,16 @@ PAPER_EXTRA = {
     "p_comm_full": f"Among fully read sites, {S['comments']['full_statement']['k']} do. {S['comments']['full_statement_without_agnostic']} of those",
     "p_d5": f"It freed {D5['n_hosts']} sites",
     "p_d7": f"{D7['requests_in_rescan']} requests ({D7['requests_beyond_robots']} beyond `robots.txt`) went to {D7['n_hosts']} sites",
-    "p_d2": f"{D2['requests_beyond_robots_to_them']} requests went to {D2['n_hosts']} sites",
-    "p_robots_only": f"{S['robots_only']} sites were read on `robots.txt` alone, and {S['fully_read']:,} in full",
+    "p_d2": f"{D2['requests_beyond_robots_to_them']} requests went to {S['access']['d2_sites_requested']} of them",
+    "p_robots_only": f"{S['robots_only']} sites are classified on `robots.txt` alone, and {S['fully_read']:,} were read in full",
     "p_abs_named_no_agn": f"{kn(F['named_no_agnostic'])} of those {NOT_COUNTED}",
     "p_abs_star_only": f"({star_only} of them through a `robots.txt` that disallows the whole site",
-    "p_61_split": f"{len(sig['comments'])} of them state a reservation only in comments, and {len(sig['ai_n']) + len(sig['noai'])} only in a label the headline does not count (`Content-Usage: ai=n`, {len(sig['ai_n'])}; `noai`, {len(sig['noai'])})"
+    "p_61_split": f"{len(sig['comments'])} of them stating a reservation only in comments, and {len(sig['ai_n']) + len(sig['noai'])} state one only in a label the headline does not count (`Content-Usage: ai=n`, {len(sig['ai_n'])}; `noai`, {len(sig['noai'])})"
     if sig_ok else "MISMATCH",
+    "p_answers": f"{CA['robots_status_all']['200']:,} with status 200 (one of them an HTML page and five empty), {CA['robots_status_all']['202']} with a captcha page",
+    "p_home": f"On {CA['home_not_200']} of the {S['fully_read']:,} the home page did not answer 200",
+    "p_three": f"and {CA['all_three_refused']} refused or challenged `robots.txt`, the TDMRep file and the home page alike",
+    "p_home200": f"On the {CA['agnostic_home_200']['n']:,} sites whose home page answered 200, {CA['agnostic_home_200']['k']} ({CA['agnostic_home_200']['pct']}%)",
     "p_d8": f"at least {kn(A['agnostic_min'])}",
 }
 # Wording the third review (2026-10-05) found false for 23 of the 480 (6 `noai`, 17 `Content-Usage: ai=n`): it must not return.
@@ -189,10 +196,10 @@ if os.path.exists(rp):
     rows_ = [ln for ln in open(rp, encoding="utf-8").read().splitlines() if ln.startswith("| [S16](")]
     nm, nn = F["named_any"], F["named_no_agnostic"]
     ROW = {
-        "row_frame": f"Of {S['fully_read']:,} EU news sites read in full",
+        "row_frame": f"Of {S['fully_read']:,} EU news sites where we tried every channel open to us",
         "row_named": f"{nm['k']} block at least one AI crawler by name",
         "row_named_no_agn": f"but {nn['k']} of those ({nn['pct']}%) {NOT_COUNTED}",
-        "row_named_no_agn_signal": f"{len(sig_any)} of the {nn['k']} state one only in `robots.txt` comments, in a label the current IETF draft dropped or in the non-standard `noai`" if sig_ok else "MISMATCH",
+        "row_named_no_agn_signal": f"at least {len(sig_any)} of the {nn['k']} state one only in `robots.txt` comments, in a label the current IETF draft dropped or in the non-standard `noai`" if sig_ok else "MISMATCH",
         "row_agnostic": f"Only {agf['k']} ({agf['pct']}%) state a reservation addressed to any crawler, whatever its name, {star_only} of them by closing the whole site to unnamed crawlers",
     }
     if len(rows_) != 1 or nm["n"] != S["fully_read"] or nn["n"] != nm["k"]:

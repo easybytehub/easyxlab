@@ -95,5 +95,5 @@
  ],
  "n_hosts": 92,
  "requests_beyond_robots_to_them": 245,
- "note": "TDMRep file, home page and llms.txt requests made under detector v1 to hosts that detector v2 finds to prohibit automated access in robots.txt comments; their data were deleted and not used."
+ "note": "TDMRep file, home page and llms.txt requests made under detector v1 to hosts that detector v2 finds to prohibit automated access in robots.txt comments; their data were removed from the study's files and not used."
 }

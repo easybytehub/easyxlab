@@ -25,8 +25,8 @@ const SHARP = {
   sharp_to_webp_keepMetadata: (s) => [s.webp().keepMetadata(), 'webp'],
   sharp_to_avif: (s) => [s.avif(), 'avif'],
   sharp_to_avif_keepMetadata: (s) => [s.avif().keepMetadata(), 'avif'],
-  // Exact replica of next/image's optimizeImage() (next@16.3.8,
-  // dist/server/image-optimizer.js): rotate(), resize(w,{withoutEnlargement}),
+  // Replica of the sharp call chain of next/image's optimizeImage() (next@16.3.8,
+  // dist/server/image-optimizer.js): rotate(), resize(w, undefined, {withoutEnlargement}),
   // webp({quality}) / avif({quality: q*50/80, effort: 3}); default quality 75.
   nextimage_webp: (s) => [s.rotate().resize(640, undefined, { withoutEnlargement: true }).webp({ quality: 75 }), 'webp'],
   nextimage_avif: (s) => [s.rotate().resize(640, undefined, { withoutEnlargement: true }).avif({ quality: Math.max(Math.round(75 * (50 / 80)), 1), effort: 3 }), 'avif'],

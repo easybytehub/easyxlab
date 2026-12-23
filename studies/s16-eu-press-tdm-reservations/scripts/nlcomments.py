@@ -20,6 +20,7 @@ Version 2 (2026-10-03, after the scan; deviation D2 in METHOD.md): dots inside d
 abbreviations no longer end the sentence window ("access taz.de or ... is strictly prohibited"
 was missed); the forbid-then-agent window is 160 characters instead of 80; "is not to be used",
 "(does) not permit" added. Version 1 is kept as VERSION=1 for the audit comparison.
+Versions 3, 4 and 5: deviations D5, D7 and D9, described where they are defined.
 """
 import re
 
@@ -93,7 +94,7 @@ _rx_prohib_v = {
     2: [re.compile(_AGENT + r"[^.;!?]{0,160}?" + _FORBID_V2, re.I),
         re.compile(_FORBID_V2 + r"[^.;!?]{0,160}?" + _AGENT, re.I)],
 }
-VERSION = 4
+VERSION = 5
 
 
 def _protect_dots(text):
@@ -176,6 +177,15 @@ _rx_general = re.compile(_GENERAL, re.I)
 _OPEN_V4 = (r"(?:\bor\s+otherwise\s*[)\]]*\s*$|\bfor\s+any\s+purposes?\b|\bnot\s+limited\s+to\b|"
             r"\bany\s+commercial\s+purposes?\b)")
 _rx_general_v4 = re.compile(_GENERAL[:-1] + "|" + _OPEN_V4[3:], re.I)
+# Version 5 (deviation D9, 2026-12-22): two ways of forbidding that no earlier version had: "No" + noun
+# ("No scraping, crawling, or systematic extraction of content"; "no AI training") and "may not be used".
+_NO_NOUN_V5 = (r"\bno\s+(?:(?:AI|LLM|web|data|content|automated)\s+)?"
+               r"(?:scrap\w*|crawl(?:ing|ers?)\b|harvest\w*|(?:text\s+(?:and|&)\s+)?data\s+min\w*|training\b)")
+_FORBID_V5 = _FORBID_V2[:-1] + r"|(?:may|must|can|shall)\s?not\s+be\s+used|" + _NO_NOUN_V5 + ")"
+_rx_prohib_v[5] = [re.compile(_NO_NOUN_V5 + r"[^.;!?]{0,80}", re.I),
+                   re.compile(_AGENT + r"[^.;!?]{0,160}?" + _FORBID_V5, re.I),
+                   re.compile(_FORBID_V5 + r"[^.;!?]{0,160}?" + _AGENT, re.I)]
+_rx_reserve_verb_v[5] = re.compile(_RESERVE + "|" + _FORBID_V5, re.I)
 _rx_single = re.compile(_SINGLE, re.I)
 _rx_copula = re.compile(_COPULA, re.I)
 _rx_tdm_v3 = re.compile(_TDM.replace(r"\bA\.?I\.?\b", r"(?<![\w\u00b7./@-])A[.\u00b7]?I\.?(?![\w\u00b7/-])"), re.I)
@@ -207,8 +217,9 @@ def prohibition_v3(text, version=3):
     nor about a single named robot, nor a short section label."""
     if _is_label(text):
         return ""
+    rxs, forbid = (_rx_prohib_v[5], _FORBID_V5) if version >= 5 else (_rx_prohib_v[2], _FORBID_V2)
     for s in _sentences(text):
-        for rx in _rx_prohib_v[2]:
+        for rx in rxs:
             m = rx.search(s)
             if not m:
                 continue
@@ -219,8 +230,8 @@ def prohibition_v3(text, version=3):
             # clause ("... (s. 44 b UrhG) The use of robots ... is strictly prohibited" stays general)
             start = m.start()
             span = s[m.start():m.end()]
-            fms = list(re.finditer(_FORBID_V2, span, re.I))
-            if fms and rx is _rx_prohib_v[2][0]:       # agent ... forbid: take the agent word nearest the forbid word
+            fms = list(re.finditer(forbid, span, re.I))
+            if fms and rx is rxs[-2]:       # agent ... forbid: take the agent word nearest the forbid word
                 ags = [a for a in re.finditer(_AGENT, span, re.I) if a.end() <= fms[-1].start()]
                 if ags:
                     start = m.start() + ags[-1].start()
@@ -249,7 +260,7 @@ def reservation_v3(text, version=3):
         return ""
     if _rx_reserve_verb_v[2] is None:
         _rx_reserve_verb_v[2] = re.compile(_RESERVE + "|" + _FORBID_V2, re.I)
-    v = _rx_reserve_verb_v[2].search(pt)
+    v = _rx_reserve_verb_v[5 if version >= 5 else 2].search(pt)
     if not v:
         return ""
     return (m.group(0) + " | " + v.group(0))[:240]

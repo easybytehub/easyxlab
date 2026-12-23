@@ -35,7 +35,6 @@ site-c,DuckDuckGo,verified,9,2
 site-c,DuckDuckGo,verified,15,2
 site-c,DuckDuckGo,verified,17,2
 site-c,Google,spoofed,7,4
-site-c,Google,spoofed,12,2
 site-c,Google,verified,0,2
 site-c,Google,verified,1,2
 site-c,Google,verified,2,1
@@ -63,7 +62,6 @@ site-c,Google,verified,23,5
 site-c,Microsoft,spoofed,7,3
 site-c,Microsoft,verified,16,3
 site-c,OpenAI,spoofed,7,13
-site-c,OpenAI,spoofed,19,1
 site-c,OpenAI,verified,9,13
 site-c,OpenAI,verified,10,11
 site-c,OpenAI,verified,13,6

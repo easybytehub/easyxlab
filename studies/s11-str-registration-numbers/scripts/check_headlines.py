@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Assert every headline number of README.md (and paper.md, when present) against data/.
+"""Assert the numbers of README.md, and the main numbers of the abstract of paper.md when it is
+present, against data/. Dates and the other figures of the paper are not checked here; the
+abstracts' claims are also registered in claims.csv (tools/claims.py).
 
 The numbers are recomputed from the published CSVs (categories.csv, h1_tourist_numbers.csv,
 national_numbers.csv, signals.csv, nyc.csv) and diagnostics.json, not copied from
 summary.json; summary.json is cross-checked. Each expected string must appear in the
-documents (whitespace, including line breaks, is collapsed before comparing).
+documents named for it (whitespace, including line breaks, is collapsed before comparing).
 Exit 1 on any mismatch."""
 import csv, json, math, re, sys
 from pathlib import Path
@@ -77,7 +79,7 @@ diag = json.load(open(D / "diagnostics.json", encoding="utf-8"))
 
 # 1. listings parsed
 tot = sum(c(a, s, "all", "empty")[1] for a in snaps for s in snaps[a])
-need("listings parsed", f(tot), ("README.md",))
+need("listings parsed", f"{f(tot)} Airbnb listings")
 if tot != S["listings_total"]:
     bad.append("summary.json listings_total disagrees")
 
@@ -108,10 +110,28 @@ for period, snapmap in (("after", after), ("before", before)):
         need("pooled wrong form, June", f"{f(wf)} ({100 * wf / sh:.1f}%, CI {wilson(wf, sh)}%)")
         need("pooled other municipality, June", f"{f(oth)} ({100 * oth / sh:.1f}%)", ("README.md",))
         need("pooled not found under the frozen rules, June", f"{f(nf + wf)} of {f(sh)} ({pc(nf + wf, sh)})")
-        need("wrong form expected by chance", f"About {rnd(p['wrong_form_expected_by_chance'])}", ("README.md",))
+        # summed from the three-decimal column and rounded once (one decimal per area gave 44.5)
+        e = sum(float(r["wrong_form_expected_by_chance"]) for r in h1 if r["snapshot"] == snapmap[r["area"]])
+        need("wrong form expected by chance", f"Chance alone would give about {rnd(e)} such matches")
+        if rnd(e) != rnd(p["wrong_form_expected_by_chance_full"]):
+            bad.append("summary.json wrong_form_expected_by_chance_full disagrees with h1_tourist_numbers.csv")
     else:
         need("pooled not found, March", f"{f(nf)} of {f(sh)}, {100 * nf / sh:.1f}%", ("README.md",))
         need("pooled not found under the frozen rules, March", f"{f(nf + wf)}, {100 * (nf + wf) / sh:.1f}%", ("README.md",))
+
+# when the listings behind the headline were read (METHOD.md §2.1)
+method = flat((R / "METHOD.md").read_text(encoding="utf-8"))
+for period, name, days in (("after", "June", "1–3 July"), ("before", "March", "1–2 April")):
+    rd = [x for x in rows("reading_dates.csv") if x["period"] == period and x["h1_listings"]]
+    shown = sum(int(x["h1_listings"]) for x in rd)
+    late = [x for x in rd if x["last_scraped"][:7] > x["snapshot"][:7]]
+    got = f"{min(int(x['last_scraped'][8:]) for x in late)}–{max(int(x['last_scraped'][8:]) for x in late)}"
+    text = f"{f(sum(int(x['h1_listings']) for x in late))} of the {f(shown)} {name}"
+    print(f"read after the month of the snapshot, {name}: {text} ({got})")
+    if text not in method or f"on {days}" not in method or got != days.split()[0]:
+        bad.append(f"METHOD.md §2.1 disagrees with reading_dates.csv ({text}, {got})")
+    if shown != S[f"h1_pooled_{period}"]["shown"]:
+        bad.append(f"reading_dates.csv: h1_listings ({period}) do not add up to 'shown'")
 
 # 3. Barcelona
 r = [x for x in h1 if x["area"] == "barcelona" and x["snapshot"] == after["barcelona"]][0]
@@ -122,6 +142,11 @@ need("Barcelona under the frozen rules", f"{f(k + w)} of {f(n)} ({pc(k + w, n)})
 rt = diag["room_type_by_h1_category"][f"barcelona {after['barcelona']}"]
 rooms = rt.get("not_found | Private room", 0)
 need("Barcelona private rooms among residual not found", f"{f(rooms)} of the {f(k)}")
+dup = [x for x in rows("duplicates.csv") if x["area"] == "barcelona" and x["snapshot"] == after["barcelona"]][0]
+t = lambda k: f(int(dup["tourist_" + k]))
+need("Barcelona shared tourist-dwelling numbers", f"{t('numbers_on_2plus_listings')} of the {t('distinct_numbers')} distinct tourist-dwelling numbers", ("paper.md",))
+need("listings sharing one", f"on two or more listings ({t('listings_sharing_a_number')} listings); {t('numbers_on_2plus_hosts')} of them", ("paper.md",))
+need("listings sharing one across hosts", f"different hosts ({t('listings_sharing_across_hosts')} listings)", ("paper.md",))
 # rule-by-rule table (June)
 for rule, label in (("R1", "Catalan control digit"), ("R2", "province code"), ("R3", "Málaga extra digit")):
     m = sum(int(x[f"wrong_form_{rule}"]) for x in h1 if x["snapshot"] == after[x["area"]])
@@ -133,7 +158,16 @@ cm = diag["chance_match"]
 g = lambda a, k="in_range_chance_match_pct": cm[f"{a} {after[a]}"][k]
 need("Sevilla in-range chance match", f"{rnd(g('sevilla'))}%")
 need("Barcelona/Málaga in-range chance match", f"{math.floor(min(g('barcelona'), g('malaga')))}–{math.floor(max(g('barcelona'), g('malaga')))}%", ("README.md",))
-need("València/Girona in-range chance match", f"{math.floor(min(g('valencia'), g('girona')))}–{math.ceil(max(g('valencia'), g('girona')))}%", ("README.md",))
+need("València and Girona in-range chance match", f"in València {rnd(g('valencia'))}% and in the Girona area {rnd(g('girona'))}%", ("README.md",))
+need("Girona area in-range chance match (abstract)", f"{rnd(g('girona'))}% of the time in the Girona area", ("paper.md",))
+rest = [g(a) for a in ("barcelona", "girona", "valencia", "malaga")]
+need("in-range chance outside Sevilla", f"in-range chance {rnd(min(rest))}–{rnd(max(rest))}%", ("paper.md",))
+v = cm[f"valencia {after['valencia']}"]
+tl = diag["national_number_tail"]
+need("TU numbers with letters after the prefix", f"{f(tl['national-TU letters after prefix'])} of {f(tl['national-TU letters after prefix'] + tl['national-TU digits only'])} active `TU`", ("paper.md",))
+emb = {k.split(" | ")[3]: n for k, n in diag["catalan_number_embedded_in_national_TU"].items() if k.startswith(f"barcelona | {after['barcelona']} | found |")}
+need("found Barcelona listings embedding another registered number", f"{f(emb['embeds a different number registered in the municipality'])} of {f(sum(emb.values()))}", ("paper.md",))
+need("València not found inside the range", f"({f(v['not_found'] - v['not_found_above_highest_registry_number'])} of {f(v['not_found'])})", ("paper.md",))
 need("full-format chance match", f"Sevilla {g('sevilla', 'full_format_chance_match_pct')}%, Barcelona {g('barcelona', 'full_format_chance_match_pct')}%", ("README.md",))
 
 # 5. annulled national number only, and Exempt statements, six Spanish areas
@@ -156,13 +190,20 @@ if int(sig["n"]) != k:
     bad.append("signals.csv non_tourist differs from categories.csv")
 s4 = int(sig["min_nights_le4"])
 need("Madrid non-tourist accepting 1-4 nights", f"{f(s4)} of them ({pc(s4, k)})", ("README.md",))
-need("Madrid non-tourist accepting 1-4 nights (paper)", f"{f(s4)} ({pc(s4, k)}", ("paper.md",))
+need("Madrid non-tourist accepting 1-4 nights (paper)", f"{f(s4)} ({pc(s4, k)}, 95% CI {wilson(s4, k)}%)", ("paper.md",))
+s12 = int(sig["reviews_ltm_ge12"])
+need("Madrid non-tourist with 12+ reviews in a year (paper)", f"{f(s12)} ({pc(s12, k)}) collected 12 or more", ("paper.md",))
 # secondary, post-freeze row: every listing showing an NT number
 nat = [x for x in nat_rows if x["area"] == "madrid" and x["snapshot"] == after["madrid"]][0]
 sec = [x for x in rows("signals.csv") if x["area"] == "madrid" and x["snapshot"] == after["madrid"] and x["category"] == "shows_NT_number"][0]
 if int(sec["n"]) != int(nat["national_NT"]):
     bad.append("signals.csv shows_NT_number differs from national_numbers.csv")
 need("Madrid secondary (any NT number)", f"{f(int(sec['n']))} of {f(int(nat['active']))}", ("paper.md",))
+
+# paired listings: the same number, still not found, in both snapshots (paper abstract)
+pr = [v for v in diag["paired"].values() if "h1_not_found_before" in v]
+need("paired not found", f"{f(sum(v['same_number_still_not_found_after'] for v in pr))} of the "
+     f"{f(sum(v['h1_not_found_before'] for v in pr))} whose number was not found in March", ("paper.md",))
 
 # 7. New York
 ex, n = c("nyc", after["nyc"], "active_short_stay", "exempt")

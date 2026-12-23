@@ -10,7 +10,7 @@
   "young": {
    "median_household_income": 47.1,
    "median_housing_cost": 27.1,
-   "median_rent": 27.9,
+   "median_rent": 28.0,
    "overburden_2021": 42.7,
    "overburden_2025": 31.5
   }
@@ -413,7 +413,7 @@
   "16-29|ecv_salary|median net employee cash income (PY010N > 0), all young people, per month": {
    "denominator_eur_month": 748.6,
    "n_households": null,
-   "n_persons": 9702.0,
+   "n_persons": 5550.0,
    "numerator_eur_month": null,
    "value_pct": null
   },
@@ -550,6 +550,13 @@
    "numerator_eur_month": null,
    "value_pct": 19.3
   },
+  "16-29|shared|the same: share with no net personal income": {
+   "denominator_eur_month": null,
+   "n_households": null,
+   "n_persons": 26.0,
+   "numerator_eur_month": null,
+   "value_pct": 46.9
+  },
   "16-29|shared|young tenants sharing with flatmates or relatives: median rent per adult": {
    "denominator_eur_month": null,
    "n_households": 76.0,
@@ -672,7 +679,7 @@
   "18-34|ecv_salary|median net employee cash income (PY010N > 0), all young people, per month": {
    "denominator_eur_month": 1048.2,
    "n_households": null,
-   "n_persons": 11097.0,
+   "n_persons": 7900.0,
    "numerator_eur_month": null,
    "value_pct": null
   },
@@ -808,6 +815,13 @@
    "n_persons": 126.0,
    "numerator_eur_month": null,
    "value_pct": 18.0
+  },
+  "18-34|shared|the same: share with no net personal income": {
+   "denominator_eur_month": null,
+   "n_households": null,
+   "n_persons": 29.0,
+   "numerator_eur_month": null,
+   "value_pct": 32.1
   },
   "18-34|shared|young tenants sharing with flatmates or relatives: median rent per adult": {
    "denominator_eur_month": null,
@@ -986,7 +1000,7 @@
    "variant": ""
   }
  ],
- "continuing_chain_2021_2025_pp": -16.9,
+ "continuing_chain_2021_2025_pp": -16.8,
  "continuing_tenants": {
   "2013->2014": {
    "households_n": 261.0,
@@ -1567,10 +1581,10 @@
   },
   "2019_panel": {
    "median_housing_cost_growth_pct": 25.4,
-   "median_income_growth_pct": 46.8,
+   "median_income_growth_pct": 46.9,
    "overburden_from": 37.4,
    "overburden_to": 26.8,
-   "overburden_to_if_incomes_had_grown_like_housing_costs": 35.6,
+   "overburden_to_if_incomes_had_grown_like_housing_costs": 35.7,
    "young_tenants_18_34_if_so": 42.2
   },
   "2021": {
@@ -1583,7 +1597,7 @@
   },
   "2021_panel": {
    "median_housing_cost_growth_pct": 17.5,
-   "median_income_growth_pct": 35.3,
+   "median_income_growth_pct": 35.4,
    "overburden_from": 40.9,
    "overburden_to": 26.8,
    "overburden_to_if_incomes_had_grown_like_housing_costs": 34.8,
@@ -1602,6 +1616,11 @@
    "overburden_to": 26.8,
    "overburden_to_if_incomes_had_grown_like_housing_costs": 28.1,
    "young_tenants_18_34_if_so": 33.4
+  },
+  "points_of_the_fall_2021_2025": {
+   "fall": 14.1,
+   "incomes_above_costs": 8.0,
+   "who_rents": 2.9
   }
  },
  "ipva": {
@@ -2600,6 +2619,10 @@
   "panel_years": "2022–2025",
   "survey_year": 2025
  },
+ "upper_quarters_share_of_young_tenants_pct": {
+  "2021": 53.3,
+  "2025": 59.5
+ },
  "young_18_29_change_2021_2025": {
   "ci95_high": 3.2,
   "ci95_low": -22.1,
@@ -2608,19 +2631,19 @@
  },
  "young_18_34_change_2021_2025": {
   "ci95_high": -1.5,
-  "ci95_low": -20.9,
+  "ci95_low": -21.0,
   "pp": -11.2,
-  "se": 4.9
+  "se": 5.0
  },
  "young_alone_2025": {
   "n": 227,
   "overburden_pct": 63.0
  },
  "young_minus_35_49_change": {
-  "ci95_high": 13.0,
-  "ci95_low": -8.8,
-  "pp": 2.1,
-  "se": 5.5
+  "ci95_high": 12.9,
+  "ci95_low": -8.9,
+  "pp": 2.0,
+  "se": 5.6
  },
  "young_ref_households_18-29_2025": {
   "median_burden_pct": 36.7,

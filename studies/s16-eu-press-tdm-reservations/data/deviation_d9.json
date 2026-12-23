@@ -1,0 +1,15 @@
+{
+ "hosts": [
+  "www.ici.fr"
+ ],
+ "evidence": {
+  "www.ici.fr": "No scraping, crawling, or systematic extraction of content"
+ },
+ "requests_beyond_robots": 3,
+ "request_times_utc": [
+  "2026-10-03T11:21:18+00:00",
+  "2026-10-03T11:21:19+00:00",
+  "2026-10-03T11:21:20+00:00"
+ ],
+ "note": "read in the scan although robots.txt comments prohibit scraping and crawling (missed by detectors v1 to v4: \"No scraping, crawling ...\"); found on 2026-12-22; data removed from the study's files, response status removed from the log."
+}

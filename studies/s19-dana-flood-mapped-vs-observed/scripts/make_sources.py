@@ -31,11 +31,11 @@ SOURCES = {
             "attribution": "© Instituto Geográfico Nacional"},
     "gva": {"name": "Generalitat Valenciana, DANA 2024 layers (ICV terramapas 00_DANA2024)",
             "url": "https://terramapas.icv.gva.es/00_DANA2024",
-            "licence": "HuellaInundacion: CC BY-NC-ND 4.0 (sensitivity count only, not redistributed); municipal layers: CC BY 4.0",
+            "licence": "HuellaInundacion: CC BY-NC-ND 4.0 (counts only; one of the two extents of the headline range; not redistributed); municipal layers: CC BY 4.0",
             "attribution": "Generalitat Valenciana, Institut Cartogràfic Valencià"},
     "snczi": {"name": "SNCZI fluvial hazard maps T10/T100/T500 (MITECO), INSPIRE view service",
               "url": "https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones",
-              "licence": "CC BY 4.0 (MITECO open-data catalogue)",
+              "licence": "CC BY 4.0 (MITECO open-data catalogue, packages Peligrosidad por inundación fluvial T=10 and T=500)",
               "attribution": "© Ministerio para la Transición Ecológica y el Reto Demográfico"},
 }
 

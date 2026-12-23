@@ -22,7 +22,7 @@ def rows(p):
 def write(name, rs):
     if rs:
         with open(D / name, "w", newline="") as fh:
-            w = csv.DictWriter(fh, fieldnames=list(rs[0].keys()))
+            w = csv.DictWriter(fh, fieldnames=list(rs[0].keys()), lineterminator="\n")
             w.writeheader()
             w.writerows(rs)
 

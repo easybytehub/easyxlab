@@ -23,6 +23,7 @@ age_band,step,measure,numerator_eur_month,denominator_eur_month,value_pct,source
 16-29,household_type,share living as: single_parent,,,0.6,,8,
 16-29,household_type,share living as: shared_or_other,,,27.7,,102,
 16-29,household_type,share living as: other,,,6.8,,24,
+16-29,shared,the same: share with no net personal income,,,46.9,,26,
 16-29,alone,living alone: median rent paid,500.0,,,,100,
 16-29,alone,living alone: median own net income per month,,1419.5,,,100,
 16-29,alone,living alone: median rent / income,,,35.4,,100,
@@ -35,7 +36,7 @@ age_band,step,measure,numerator_eur_month,denominator_eur_month,value_pct,source
 16-29,able,all young people whose own net income keeps the asking rent at or below 40%,,,0.6,,9958,
 16-29,able,young wage earners (PY010N > 0) whose own net income keeps the asking rent at or below 40%,,,0.81,,5550,
 16-29,able,young wage earners whose net wage alone keeps the asking rent at or below 40%,,,0.68,,5550,
-16-29,ecv_salary,"median net employee cash income (PY010N > 0), all young people, per month",,748.6,,,9702,
+16-29,ecv_salary,"median net employee cash income (PY010N > 0), all young people, per month",,748.6,,,5550,
 18-34,0,CJE: asking rent / median young net salary,1176.0,1191.02,98.7,CJE 2025 report,1039,775
 18-34,1,rent paid by young market tenants / median young net salary,630.0,1191.02,52.9,ECV 2025 HH060; CJE salary,1039,775
 18-34,2,rent paid / median net employee income of young earners in the ECV (PY010N > 0),630.0,1048.16,60.1,"ECV 2025 HH060, PY010N",1039,775
@@ -60,6 +61,7 @@ age_band,step,measure,numerator_eur_month,denominator_eur_month,value_pct,source
 18-34,household_type,share living as: single_parent,,,1.4,,22,
 18-34,household_type,share living as: shared_or_other,,,16.3,,155,
 18-34,household_type,share living as: other,,,5.0,,40,
+18-34,shared,the same: share with no net personal income,,,32.1,,29,
 18-34,alone,living alone: median rent paid,500.0,,,,225,
 18-34,alone,living alone: median own net income per month,,1386.0,,,225,
 18-34,alone,living alone: median rent / income,,,36.9,,225,
@@ -72,4 +74,4 @@ age_band,step,measure,numerator_eur_month,denominator_eur_month,value_pct,source
 18-34,able,all young people whose own net income keeps the asking rent at or below 40%,,,2.4,,11097,
 18-34,able,young wage earners (PY010N > 0) whose own net income keeps the asking rent at or below 40%,,,3.01,,7900,
 18-34,able,young wage earners whose net wage alone keeps the asking rent at or below 40%,,,2.54,,7900,
-18-34,ecv_salary,"median net employee cash income (PY010N > 0), all young people, per month",,1048.2,,,11097,
+18-34,ecv_salary,"median net employee cash income (PY010N > 0), all young people, per month",,1048.2,,,7900,

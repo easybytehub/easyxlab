@@ -7,7 +7,8 @@
     python3 scripts/predict.py evaluate   once MIVAU has published 2026Q3 and build.py has run:
                                           score data/predictions_2026Q3_frozen.csv (SHA-256 checked
                                           against data/freeze.json) with the tests as revised on
-                                          2026-10-04 (PREDICTIONS.md, «Deviations»)
+                                          2026-10-04 (PREDICTIONS.md, «Deviations»); after the
+                                          release date, exit 1 if data/ still lacks 2026Q3
 
 Model, per unit u (the 18 provinces with >= 100 foreign non-resident purchases in B, and the
 other 34 pooled): r(u, t) = log y(u, t) - log(Y(t) - y(u, t)), y = foreign non-resident purchases,
@@ -22,7 +23,7 @@ import sys
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(R, "scripts"))
-from s21lib import CODE_LABEL, qrange, window_sum, wls_fe, quantile  # noqa: E402
+from s21lib import CODE_LABEL, qrange, window_sum, wls_fe, quantile, half_up as hu  # noqa: E402
 from analyse import load, series, B, A, P, MIN_B, POOLED  # noqa: E402
 
 D = os.path.join(R, "data")
@@ -98,7 +99,7 @@ def write_md(rows, spain):
     t.append("## Predictions\n")
     t.append("| unit | fitted pre-announcement Q3 share, 2019–2023 (%) | share in 2023Q3 (%) | predicted share (%) | 90% interval (%) | 2025Q3 count | count if N equals 2025Q3's " + f"{n25:,}" + " |")
     t.append("|---|---|---|---|---|---|---|")
-    for r in rows:
+    for r in rows:  # formatting as frozen on 2026-10-04: binary .2f of the already rounded values (METHOD.md §9.12)
         pre_share = 100 * math.exp(r["pre_q3_level_r"]) / (1 + math.exp(r["pre_q3_level_r"]))
         t.append(f"| {r['label']} | {pre_share:.2f} | {r['b_q3_share_pct']:.2f} | {r['pred_share_pct']:.2f} | "
                  f"{r['lo90_share_pct']:.2f}–{r['hi90_share_pct']:.2f} | {r['obs_2025Q3']:,} | "
@@ -128,13 +129,18 @@ def write_md(rows, spain):
     open(PRED_MD, "w", encoding="utf-8").write("\n".join(t))
 
 
-def evaluate():
+def evaluate(d=None, today=None):
+    import datetime
     import hashlib
     import json
-    d = load()
+    d = load() if d is None else d
     spain = series(d, ["00"], "nres_fx")
     if TARGET not in spain:
-        print(f"{TARGET} is not in data/province_quarter.csv yet (release scheduled for {RELEASE})")
+        msg = f"{TARGET} is not in data/province_quarter.csv yet (release scheduled for {RELEASE})"
+        if (today or datetime.date.today()) > datetime.date.fromisoformat(RELEASE):
+            # the workbooks on disk predate the release
+            sys.exit(msg + ": re-fetch with `bash scripts/run.sh fetch`, then evaluate again")
+        print(msg)
         return
     fz = json.load(open(FREEZE, encoding="utf-8"))
     sha = hashlib.sha256(open(OUT, "rb").read()).hexdigest()
@@ -149,8 +155,8 @@ def evaluate():
         sh = 100 * y / spain[TARGET]
         ok = float(r["lo90_r"]) <= rr <= float(r["hi90_r"])
         inside += ok
-        print(f"{r['label']}: realised share {sh:.2f}% (r {rr:.3f}); predicted {float(r['pred_share_pct']):.2f}% "
-              f"[{float(r['lo90_share_pct']):.2f}, {float(r['hi90_share_pct']):.2f}] inside={ok}")
+        print(f"{r['label']}: realised share {hu(sh, 2)}% (r {hu(rr, 3)}); predicted {hu(float(r['pred_share_pct']), 2)}% "
+              f"[{hu(float(r['lo90_share_pct']), 2)}, {hu(float(r['hi90_share_pct']), 2)}] inside={ok}")
         if r["unit"] in ("28", "08"):
             print(f"   test 2 (revised): rebound = above the upper 90% bound: {rr > float(r['hi90_r'])}")
             print(f"   test 2b (revised): further fall = below the lower 90% bound: {rr < float(r['lo90_r'])}")

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """ai-bot-verify — is the "GPTBot" in your access.log really OpenAI?
 
-Reads web-server access logs (nginx/Apache "combined" format, or any format whose first
-field is the client IP and that ends with "referer" "user-agent"), finds every request whose
+Reads web-server access logs (nginx/Apache "combined" format, or one that starts with the same
+fields in the same order and may add others after the User-Agent), finds every request whose
 User-Agent claims to be a known AI or search crawler, and checks the source IP against the
 operator's OWN published verification method:
 
@@ -17,13 +17,16 @@ Every request gets exactly one verdict:
   spoofed       the operator publishes a method and the IP fails it; also any request whose
                 UA is a robots.txt-only token the operator says is never sent as a UA
                 (Google-Extended, Applebot-Extended)
-  unverifiable  the operator publishes no verification method (e.g. Bytespider)
+  unverifiable  we found no usable verification method published by the operator (e.g. Bytespider), or the
+                name belongs to a client-side tool that runs on the user's own machine
   indeterminate a method exists but could not be applied (range file unreachable, DNS
                 timeout)
 
 Output is AGGREGATED ONLY (CSV + JSON): per bot, per verdict, per ASN / network type, per
-normalised path category, per hour. No individual IP address is ever written: the tool
-checks its own output for IP-shaped strings and refuses to write if it finds one.
+path category, per status class, per hour and day, plus repeated User-Agent strings and probe
+paths with their counts. Before writing the reports, the tool looks in them for the client IP of
+every log line it could read, as the log writes it, and refuses to write if it finds one. The
+optional --lookups file is not a report: it does hold IP addresses.
 
 Standard library only (Python >= 3.10). Network access is needed to download the range
 files (cached for 24 h), for reverse DNS, and — only with --asn — for Team Cymru's public
@@ -161,10 +164,10 @@ BOTS: list[Bot] = [
     # Yandex: reverse DNS only.
     Bot("YandexBot", r"yandex(?:bot|images|mobilebot|accessibilitybot|renderresourcesbot|"
         r"additional)", "Yandex", "search-engine", (), (".yandex.ru", ".yandex.net", ".yandex.com")),
-    # Published lists that are not machine-readable over plain HTTP (JavaScript page):
+    # Published lists embedded as JSON in web pages, which this tool does not parse:
     # kept as their own category, never as "spoofed".
     Bot("Amazonbot", r"amazonbot|amzn-searchbot|amzn-user", "Amazon", "search-index"),
-    # No published verification method -> "unverifiable".
+    # We found no usable published verification method -> "unverifiable".
     Bot("Bytespider", r"bytespider", "ByteDance", "training"),
     Bot("Meta-ExternalAgent", r"meta-externalagent|meta-externalfetcher|facebookbot",
         "Meta", "training"),
@@ -176,8 +179,8 @@ OPERATOR_AS_NAME = {"Meta": r"facebook|meta platforms", "ByteDance": r"bytedance
                     "Amazon": r"amazon", "Anthropic": r"anthropic", "OpenAI": r"openai|microsoft",
                     "Google": r"^google - ", "Microsoft": r"microsoft"}
 
-# Operators whose method exists but this tool cannot apply automatically.
-NOT_MACHINE_READABLE = {"Amazon"}
+# Operators whose method exists but this tool does not apply.
+METHOD_NOT_APPLIED = {"Amazon"}
 
 _COMPILED = [(b, re.compile(r"(?<![a-z0-9])(?:%s)" % b.pattern, re.I)) for b in BOTS]
 
@@ -300,7 +303,8 @@ def path_category(path: str) -> str:
 
 class RangeStore:
     """Downloads and caches the published range files. A file that cannot be obtained is
-    recorded as missing, so its bots end up 'indeterminate' instead of 'spoofed'."""
+    recorded as missing: bots that can only be checked against it end up 'indeterminate', not
+    'spoofed'; bots that also document reverse DNS are then judged by reverse DNS."""
 
     def __init__(self, cache_dir: Path, offline_dir: Path | None = None, ttl: int = 86400):
         self.cache_dir = cache_dir
@@ -421,7 +425,7 @@ def verdict_for(bot: Bot, ip: str, ranges: RangeStore, resolver: Resolver | None
     if bot.never_a_ua:
         return "spoofed"
     if not bot.ranges and not bot.rdns:
-        return "indeterminate" if bot.operator in NOT_MACHINE_READABLE else "unverifiable"
+        return "indeterminate" if bot.operator in METHOD_NOT_APPLIED else "unverifiable"
     any_list = False
     for key in bot.ranges:
         nets = ranges.load(key)
@@ -527,6 +531,7 @@ class Agg:
     ip_reqs: Counter = field(default_factory=Counter)         # (bot, verdict, ip)
     ip_bots: dict = field(default_factory=lambda: defaultdict(set))  # ip -> claimed bots (non-verified)
     ip_req_total: Counter = field(default_factory=Counter)    # ip -> requests (non-verified)
+    client_ips: set = field(default_factory=set)              # every client IP read (memory only, for the privacy guard)
     first_ts: datetime | None = None
     last_ts: datetime | None = None
     lines: int = 0
@@ -544,6 +549,7 @@ def analyse(lines, ranges: RangeStore, resolver: Resolver | None, exclude_ips=fr
         if r is None:
             continue
         agg.parsed += 1
+        agg.client_ips.add(r.ip)
         if since and r.ts < since or until and r.ts >= until:
             continue
         if r.ip in exclude_ips:
@@ -610,7 +616,7 @@ def build_report(agg: Agg, site: str, asn_map: dict | None, ranges: RangeStore,
             "site": site, "bot": name, "operator": b.operator, "purpose": b.purpose,
             "method": ("never-a-UA" if b.never_a_ua else
                        "+".join(x for x in (("ranges" if b.ranges else ""), ("fcrdns" if b.rdns else "")) if x)
-                       or ("list-not-machine-readable" if b.operator in NOT_MACHINE_READABLE else "none")),
+                       or ("list-not-applied" if b.operator in METHOD_NOT_APPLIED else "none")),
             "verdict": v, "requests": n, "unique_ips": len(ipset),
             "median_req_per_ip": statistics.median(per_ip) if per_ip else 0,
             "ips_fetching_robots": sum(1 for ip in ipset if "robots.txt" in agg.ip_cats[(name, v, ip)]),
@@ -625,10 +631,10 @@ def build_report(agg: Agg, site: str, asn_map: dict | None, ranges: RangeStore,
                 for (b, v, c), n in sorted(agg.cats.items())]
     # top normalised paths per (verdict, category); content paths are the site's own pages
     # Only scanner/credential-probe paths are published verbatim. A site's own paths would
-    # identify the site, so every other request is grouped as "(site page)".
+    # identify the site, so every other request is grouped as "(other path)".
     top_paths = Counter()
     for (b, v, c, p), n in agg.paths.items():
-        top_paths[(v, c, p if c == "vuln-probe" else "(site page)")] += n
+        top_paths[(v, c, p if c == "vuln-probe" else "(other path)")] += n
     rows_paths = [{"site": site, "verdict": v, "category": c, "path": p, "requests": n}
                   for (v, c, p), n in top_paths.most_common() if n >= 2][:400]
     rows_hours = [{"site": site, "operator": o, "verdict": v, "hour_utc": h, "requests": n}
@@ -657,7 +663,7 @@ def build_report(agg: Agg, site: str, asn_map: dict | None, ranges: RangeStore,
         for ip in agg.ip_bots:
             info = asn_map.get(ip, {"asn": None, "cc": "", "as_name": "lookup-failed"})
             ip_count[(info["asn"], info["as_name"], info["cc"])] += 1
-        for key, d in sorted(by_asn.items(), key=lambda kv: -kv[1]["requests"]):
+        for key, d in sorted(by_asn.items(), key=lambda kv: (-kv[1]["requests"], -(kv[0][0] or 0))):  # ties: fixed order
             asn, name, cc = key
             if asn is not None and str(asn) in withhold_asns:
                 # holder is a natural person: AS number, name and country are not published
@@ -724,21 +730,23 @@ def build_report(agg: Agg, site: str, asn_map: dict | None, ranges: RangeStore,
             "by_asn": rows_asn, "behaviour": rows_beh, "operator_as": rows_opas}
 
 
+def canon_ip(s: str) -> str:
+    try:
+        return str(ipaddress.ip_address(s))
+    except ValueError:
+        return s
+
+
 def assert_no_ips(obj, known_ips) -> None:
-    """Privacy guard: refuse to write if any client IP seen in the logs appears anywhere in
-    the output (a generic IP regex is useless here: UA strings carry "Chrome/131.0.0.0")."""
-    text = json.dumps(obj, ensure_ascii=False)
-    tokens = set(re.findall(r"[0-9a-fA-F:.]{7,}", text))
-    leaked = [ip for ip in known_ips if ip in tokens or (":" in ip and ip in text)]
+    """Privacy guard: refuse to write if the client IP of any log line read appears anywhere in
+    the output, as the log writes it, in upper or lower case; IPv6 is also compared in normalised form (a generic IP regex is
+    useless here: UA strings carry "Chrome/131.0.0.0")."""
+    text = json.dumps(obj, ensure_ascii=False).lower()
+    v4 = set(re.findall(r"(?<!\d)(?<!\d\.)\d{1,3}(?:\.\d{1,3}){3}(?!\.?\d)", text))
+    v6 = " ".join({x for t in re.findall(r"[0-9a-f:.]*:[0-9a-f:.]+", text) for x in (t, canon_ip(t.strip(".")))})
+    leaked = [ip for ip in known_ips if (ip.lower() in v6 or canon_ip(ip) in v6 if ":" in ip else ip in v4)]
     if leaked:
-        raise ValueError(f"privacy guard: {len(leaked)} client IP(s) found in output; nothing written")
-
-
-def seen_ips(agg: "Agg") -> set:
-    s = set(agg.ip_bots)
-    for ipset in agg.ips.values():
-        s |= ipset
-    return s
+        raise ValueError(f"privacy guard: {len(leaked)} client IP(s) found in output; no report written")
 
 
 def write_outputs(report: dict, out: Path, prefix: str = "", known_ips=frozenset()) -> None:
@@ -750,7 +758,7 @@ def write_outputs(report: dict, out: Path, prefix: str = "", known_ips=frozenset
         if not rows:
             continue
         with open(out / f"{prefix}{key}.csv", "w", newline="") as fh:
-            w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
+            w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()), lineterminator="\n")
             w.writeheader()
             w.writerows(rows)
 
@@ -771,13 +779,18 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="ai-bot-verify", description=__doc__.splitlines()[0])
     ap.add_argument("logs", nargs="+", help="access log files (.gz accepted)")
     ap.add_argument("--site", default="site", help="label for this log set")
-    ap.add_argument("--out", type=Path, help="directory for aggregated CSV/JSON (default: print only)")
+    ap.add_argument("--out", type=Path, help="directory for aggregated CSV/JSON (default: print only); "
+                                                "nothing is written there if the client IP of any log line it could read "
+                                                "would appear in it as the log writes it")
     ap.add_argument("--prefix", default="", help="filename prefix for outputs")
     ap.add_argument("--asn", action="store_true",
                     help="look up ASN of NON-verified IPs via whois.cymru.com (sends those IPs to Team Cymru)")
     ap.add_argument("--no-dns", action="store_true", help="skip reverse DNS (rDNS-only bots -> indeterminate)")
     ap.add_argument("--ranges-dir", type=Path, help="use local <key>.json range files instead of downloading")
     ap.add_argument("--cache-dir", type=Path, default=Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "ai-bot-verify")
+    ap.add_argument("--lookups", type=Path,
+                    help="JSON file with recorded DNS and ASN answers: used before the network, and updated. "
+                         "It holds IP addresses: keep it private")
     ap.add_argument("--exclude-ip-file", type=Path, help="file with IPs to ignore (your own monitors)")
     ap.add_argument("--withhold-asn-file", type=Path,
                     help="ASNs (one per line) whose number/name/country must not be published")
@@ -792,10 +805,18 @@ def main(argv=None) -> int:
     until = datetime.fromisoformat(args.until).replace(tzinfo=timezone.utc) if args.until else None
     ranges = RangeStore(args.cache_dir, args.ranges_dir)
     resolver = None if args.no_dns else Resolver()
+    known = json.loads(args.lookups.read_text()) if args.lookups and args.lookups.exists() else {}
+    if resolver:
+        resolver.cache.update({(ip, tuple(sfx.split())): ok for ip, sfx, ok in known.get("fcrdns", [])})
     agg = analyse(read_lines(args.logs), ranges, resolver, excl, since, until)
-    asn_map = None
+    asn_map = known.get("asn", {}) if args.asn else None
     if args.asn:
-        asn_map = cymru_asn(sorted(agg.ip_bots))
+        asn_map.update(cymru_asn(sorted(set(agg.ip_bots) - set(asn_map))))
+    if args.lookups:
+        # a failed lookup (None) is not recorded, so the next run asks again
+        fcrdns = ([[ip, " ".join(sfx), ok] for (ip, sfx), ok in sorted(resolver.cache.items()) if ok is not None]
+                  if resolver else known.get("fcrdns", []))
+        args.lookups.write_text(json.dumps({"fcrdns": fcrdns, "asn": asn_map or known.get("asn", {})}))
     withhold = frozenset()
     if args.withhold_asn_file:
         withhold = frozenset(x.strip() for x in args.withhold_asn_file.read_text().splitlines()
@@ -803,7 +824,7 @@ def main(argv=None) -> int:
     report = build_report(agg, args.site, asn_map, ranges, withhold)
     print_table(report)
     if args.out:
-        write_outputs(report, args.out, args.prefix, seen_ips(agg))
+        write_outputs(report, args.out, args.prefix, agg.client_ips)
     return 0
 
 

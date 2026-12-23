@@ -5,7 +5,7 @@
 ## 1. Pre-registration
 
 The design is in `PROTOCOL.md`, registered by commit `ee3ef6c` on 2026-10-04 at 12:38 UTC, before the
-CGPJ's Q2-2026 release (scheduled for 2026-10-16). The code, the in-sample results and the
+CGPJ's Q2-2026 release (published on 2026-10-16). The analysis code, the in-sample results and the
 predictions for Q2-2026 were frozen by commit `321bce1` at 12:56 UTC the same day. Every later event,
 and every implementation choice the protocol left open, is dated in `PROTOCOL.md` §14. The protocol
 states what had been seen before it was written; the in-sample tests are therefore not blind, and the
@@ -16,8 +16,14 @@ An independent review followed the freeze (`private/REVIEW.md`). Its corrections
 §14, and its additional checks are in `scripts/post_review.py` (§12 below). No frozen file was
 changed on 4 October. On 5 October 2026 `scripts/summarize.py` appended one block, `descriptive`, to
 the end of `data/summary.json`: the series levels and other descriptive figures the text quotes, so
-that the claims register can check them. The keys `analyse.py` wrote are unchanged byte for byte (the
-script checks it), and `git diff 321bce1 -- data/summary.json` shows only the appended block.
+that the claims register can check them. The keys `analyse.py` wrote are unchanged byte for byte
+(the script checks it), and `git diff 321bce1 -- data/summary.json` shows only the appended block.
+On 14 October 2026, after the freeze and before the Q2-2026 release, `scripts/q2.py` was added to
+run the out-of-sample test of `PROTOCOL.md` §7; no registered rule changes (`PROTOCOL.md` §14; §10
+below). On 19 October 2026 the test was run on the release (§8), and `scripts/summarize.py` appended
+a second block, `q2_2026`, after `descriptive`, with the out-of-sample figures the text quotes;
+everything above it was unchanged byte for byte as of that date (the script checks the keys
+`analyse.py` wrote); one key was added to `descriptive` on 22 December 2026 (§10).
 
 ## 2. Sources
 
@@ -25,11 +31,12 @@ All requests used the User-Agent `EasyxLab-research/1.0 (+https://github.com/eas
 one at a time, with at least 1 s between requests to the same host and 5 s to www.poderjudicial.es,
 whose `robots.txt` asks for `Crawl-delay: 5`. Paths that a site's `robots.txt` disallows were not
 fetched; on poderjudicial.es that excludes the press files under `/stfls/…/NOTAS*DE*PRENSA/`. No
-access control was bypassed. Data were downloaded on 2026-10-04.
+access control was bypassed. Data were downloaded on 2026-10-04; the three files of the Q2-2026
+release on 2026-10-19 (source, Last-Modified and SHA-256 in `data/q2_2026_files.json`).
 
 | source | host and access | what we took | licence or terms |
 |---|---|---|---|
-| CGPJ, «Efecto de la crisis en los órganos judiciales»: province and TSJ series (Q1-2026, «revisado») and the quarterly releases Q1-2025 … Q1-2026 and annual 2025 | `www.poderjudicial.es/stfls/ESTADISTICA/FICHEROS/Crisis/`, nine xlsx files linked from the statistics page | practised evictions by type; evictions received and completed by common services; mortgage enforcement, dismissal and payment-order filings; the notes on missing and estimated data | **not verified**: the live legal notice reads only «No hay información disponible»; its last archived text (Internet Archive, 14-Nov-2025) concerns the case-law database («Las resoluciones judiciales que integran la base de datos “Jurisprudencia”…»), not the statistics. Not re-hosted; derived figures published with attribution |
+| CGPJ, «Efecto de la crisis en los órganos judiciales»: province and TSJ series (Q1-2026, «revisado») and the quarterly releases Q1-2025 … Q1-2026 and annual 2025; for the out-of-sample test, the Q2-2026 province and TSJ series and quarterly release | `www.poderjudicial.es/stfls/ESTADISTICA/FICHEROS/Crisis/`, nine xlsx files linked from the statistics page, and three for Q2-2026 | practised evictions by type; evictions received and completed by common services; mortgage enforcement, dismissal and payment-order filings; the notes on missing and estimated data | **not verified**: the live legal notice reads only «No hay información disponible»; its last archived text (Internet Archive, 14-Nov-2025) concerns the case-law database («Las resoluciones judiciales que integran la base de datos “Jurisprudencia”…»), not the statistics. Not re-hosted; derived figures published with attribution |
 | CGPJ, «Boletines trimestrales de recogida de datos»: BOLETIN 04 Juzgado de Primera Instancia e Instrucción (2024; Last-Modified 2024-06-12, SHA-256 `a99a77ab…`), BOLETIN 04 Sección Civil y de Instrucción TI (2026; 2026-04-17, `7de3e53f…`), BOLETIN 56 Servicios comunes TI (2026; 2026-04-17, `beb85dff…`) | `www.poderjudicial.es/stfls/ESTADISTICA/DOCUMENTOSCGPJ/`, linked from the bulletins page (the 2024 court form is no longer linked; its URL follows the CGPJ's naming of earlier years) | the items that define practised evictions before and after the transformation (§13) | same; full hashes in `PROTOCOL.md` §14 |
 | CGPJ, «Lanzamientos por PJs 2013-2025» | same folder, one xlsx | practised evictions by judicial district and year, by type | same |
 | CGPJ, «Población por Partido Judicial - Año 2025» | `www.poderjudicial.es/stfls/ESTADISTICA/FICHEROS/Poblacion/`, one xlsx | the district-to-province table | same |
@@ -78,18 +85,22 @@ districts. `B` is the province's practised evictions in 2024, the regression wei
 ## 6. Tests
 
 For province `p` and quarter `t`, `g = ln Y_t − ln Y_{t−4}` (year on year, which removes the August
-judicial holiday) and `Δg(t) = g_t − g_{t−1}`. Between 2025-Q4 and 2026-Q1 only the phase-3 districts
-change status for the first time, and the base quarters of both year-on-year changes precede every
-transformation. So the slope of `Δg(2026-Q1)` on `W3`, controlling for `W2`, measures how much more
-the phase-3 districts' count fell when they were transformed. National events (the end of the
-suspensions, the pre-filing negotiation, the market) are common to all provinces and go into the
-intercept. H1b uses `Δg(2025-Q3)` on `W1`.
+judicial holiday) and `Δg(t) = g_t − g_{t−1}`. Between 2025-Q4 and 2026-Q1 only the phase-3
+districts change status for the first time, and the base quarters of both year-on-year changes
+precede every transformation. So the slope of `Δg(2026-Q1)` on `W3`, controlling for `W2`, measures
+how much more the phase-3 districts' count fell when they were transformed. National events (the
+lapses of the suspension, the pre-filing negotiation, the market) go into the intercept in so far as
+they affect all provinces alike; a different effect in phase-3 provinces would enter the slope
+(paper §6). H1b uses `Δg(2025-Q3)` on `W1`, with the values of the series of 22 June 2026 (4,839
+nationally), not the first release's estimates (5,053). That series revises Q3-2025 in 39 of the 50
+provinces, does not mark it as estimated and does not say whether any estimate remains.
 
 - Weighted least squares, weights `B`, HC3 standard errors, one-sided p-values in the registered
   direction, from Student's t with n − k degrees of freedom (slightly more conservative than the
   normal).
 - A permutation p-value from 10,000 reassignments of the vectors `(W1, W2, W3)` across provinces
-  (seed 20261004).
+  (seed 20261004). With 10,000 draws the Monte Carlo standard error of a p-value near 0.05 is about
+  0.002; no verdict depends on it, because the HC3 p-values of H1a, H2 and H6 are above 0.05.
 - Holm correction within {H1a, H1b} and within {H2, H3, H4, H5}. "Supported" needs the Holm-adjusted
   HC3 p and the permutation p both ≤ 0.05, and clean time placebos for H1.
 - Provinces with fewer than 10 evictions in any of the four quarters entering `Δg` are left out
@@ -118,20 +129,49 @@ in 2026-Q1 every district is past its transformation, and the model reproduces t
 relative growth of phase-1-heavy provinces only by pushing that parameter to the bound. The
 phase-specific slopes disagree (phase 1, H1b: −0.13; phase 3, H1a: −1.23, with a 95% interval
 from −3.05 to +0.59), so the assumption of a common effect across phases fails. Read as proportional
-effects, these slopes give no usable size: H1a's interval spans −95% to +80%. The registered decomposition and record-low
+effects, these slopes give no usable size: H1a's interval spans −95% to +81%. The registered decomposition and record-low
 verdict rest on this fit. They are reported in `data/decomposition.json` and the paper, flagged as
 unreliable. An exploratory, unregistered counterfactual using H1a alone is reported next to them.
 
-## 8. Out-of-sample test, due after the CGPJ's Q2-2026 release (scheduled for 16 October 2026)
+## 8. Out-of-sample test on the Q2-2026 release
 
 `data/predictions_q2_2026.csv` holds, for each province, the predicted deviation of `Δg(2026-Q2)`
 from the weighted national mean under a transient reading (the effect lasts one quarter) and a
 persistent reading (no deviation). `data/predictions_q2_2026_spec.json` states the test and the
 classification rule. The transient reading uses the first-quarter parameter of the degenerate pooled
 model (§7), and the persistent reading is zero for every province; scoring therefore compares an
-uncertain prediction with a constant. H1a was not supported, so by the registered rule the Q2 slope
-is read as a replication check. The Q2-2026 release is due on 2026-10-16; the test will be run and
-reported after it, without changing any rule.
+uncertain prediction with a constant.
+
+The CGPJ published Q2-2026 on 2026-10-16 (HTTP Last-Modified 07:30:39 UTC, later than the freeze).
+`scripts/q2.py` downloaded and hashed its three files on 2026-10-19 and ran the test with the frozen
+regression on the release's own values for 2025-Q1, 2025-Q2, 2026-Q1 and 2026-Q2. Results, in
+`data/q2_2026.json` and `data/q2_2026_provinces.csv`:
+- b3′ = +0.713 (HC3 SE 0.533, 41 provinces, one-sided p 0.094, permutation p 0.049, 95% interval
+  −0.365 to +1.792). Neither the transient rule nor the persistent one is met; the formal
+  classification is "undetermined". H1a was not supported, so by the registered rule the slope is
+  read as a replication check, not as transient or persistent.
+- Weighted RMSE: transient 0.417, persistent 0.421 (descriptive set from H1a: 0.441), over the 41
+  provinces that pass the count rule.
+- Q1-2026 revised from 4,005 to 4,011 nationally; no province over the reporting rule. H1a on the
+  revised vintage, as robustness: −1.241 (one-sided p 0.088).
+- Madrid's Q1-2026 split by type, estimated in the locked vintage, is revised from 454 rent and 21
+  «otros» evictions to 103 and 372, the split of the Q1-2026 release's own province sheet; its total
+  (582) and mortgage evictions (107) do not change. National rent evictions in Q1-2026 go from 2,600
+  to 2,255 and «otros» from 434 to 785. H4 is not re-run: it stays as registered, on the locked
+  vintage (paper §5.3 and §8).
+- The release's notes were read in full, cells and text boxes (`PROTOCOL.md` §14): one district
+  without data (Estella-Lizarra) and no note on the reform or on counting.
+
+No rule was changed. By the protocol (§10) the study ends here; later quarters enter no registered
+test.
+
+**Q3-2026, read but not used.** On 22 December 2026 the CGPJ's page linked the Q3-2026 release. We
+downloaded only the quarterly file (`Datos sobre el efecto de la crisis en los organos judiciales
+3T-2026- con Microempresas.xlsx`, Last-Modified 2026-12-14 08:10:08 UTC, 648,341 bytes, SHA-256
+`c5ce40843f7355687927fe6f3d11678b35bfcac6d3704f612276284b1069e89e`), not the province and TSJ
+series. Its TSJ sheets give 3,172 practised evictions in Q3-2026 (4,839 in Q3-2025), and for Madrid
+463 rent and 12 «otros» in Q1-2026 and 646 and 10 in Q2-2026. No script reads this file, and it is
+not in `data/`.
 
 ## 9. Data-quality checks
 
@@ -160,6 +200,26 @@ Listed and dated in `PROTOCOL.md` §14:
   suspension dates and scope (§2.4, §5, §12), and S3 run as registered (with Madrid dropped);
 - on 2026-10-05: the `descriptive` block appended to `data/summary.json` by `scripts/summarize.py`
   (§1). No registered result changes.
+- on 2026-10-14, before the Q2-2026 release: the implementation choices of the §7 test in
+  `scripts/q2.py` (among them both readings of the transient rule, no precedence between transient
+  and persistent, the use of the Q2 release's own values for all four quarters, the publication time,
+  provinces without values, optional files and sheets). No registered rule changes.
+- on 2026-10-19, after the release: the run of the §7 test and its results (§8); the reading of the
+  release's notes, cells and text boxes; the `q2_2026` block appended to `data/summary.json` by
+  `scripts/summarize.py` (§1); `scripts/run.sh` running `summarize.py` after `q2.py`. No registered
+  result changes.
+
+On 22 December 2026, three rows were added to `PROTOCOL.md` §14: the correction on when phase-1
+districts changed respondent, the reading of the Q3-2026 release (§8), and one key added to the
+`descriptive` block, `suspension_q1_2025` (days of Q1-2025 with the suspension of evictions in
+force). Listed in this file and not in the protocol: the wording on Madrid's split by type and on H4
+(§8, §12), the headings of the 2025 releases (§13), the upper end of H1a's interval as a
+proportional effect, exp(0.591) − 1 = +81%, printed before as +80% (§7), the reproduction note
+(§14), H1a without Madrid (computed after the first review, not shown in the text until now; §12),
+the vintage H1b uses (§6), what goes into the intercept (§6) and the simulation error of the
+permutation p-values (§6); and, in the paper, the common-service figures the Q3-2026 file revises,
+the CGPJ's annex on suspensions, the split of H3's slope, the rent slope of H4 on its own and the
+exception in RDL 2/2026. No registered result or verdict changes.
 
 ## 11. What was not possible
 
@@ -181,12 +241,12 @@ Listed and dated in `PROTOCOL.md` §14:
 ## 12. Post-review checks (`scripts/post_review.py`, not registered except S3)
 
 - **S3 as registered.** Drops the provinces with CGPJ-flagged districts in Q4-2025 or Q1-2026 and
-  Madrid, whose Q1-2026 split is estimated.
+  Madrid, whose Q1-2026 split is estimated in the locked vintage (the Q2-2026 release revises it, §8).
 - **The slope split.** Each H1a, H2, H3 and SC-receipts slope is split into the slope of
   `g(2026-Q1)` and the slope of `g(2025-Q4)`, on the same provinces and weights as the frozen test.
 - **In-window placebo.** `Δg(2025-Q4)` on (W3, W2), for practised evictions and for the two
   common-service series, with the frozen estimator and permutation test.
-- **Las Palmas.** H1a without it.
+- **Las Palmas and Madrid.** H1a without each of them.
 - **H5 by consistency.** H5 restricted to districts in provinces where the 2025 district file is
   within 5% of the province series, more than 5% below it, or more than 5% above it.
 - Output: `data/review_checks.json`, `data/review_slopes.csv`.
@@ -197,9 +257,49 @@ The CGPJ's quarterly bulletins define what each court or service reports.
 - **Item 1.13 of the 2024 court form** (BOLETIN 04) counted practised evictions «bien directamente
   por el juzgado o bien por un servicio común».
 - **The 2026 section form** has no such item.
-- **The 2026 common-services form** (BOLETIN 56, «II. SERVICIO COMUN DE EJECUCION») has items
-  1.4.1 (evictions ordered by the service's decree), 1.4.2 «LANZAMIENTOS PRACTICADOS EN EL
-  TRIMESTRE», with the instruction to gather missing information «del resto de Servicios comunes del
-  Tribunal de Instancia», and 1.4.3 «Entregas posesorias mediatas producidas en el trimestre».
+- **The 2026 common-services form** (BOLETIN 56, «II. SERVICIO COMUN DE EJECUCION») has items 1.4.1
+  (evictions ordered by the service's decree), 1.4.2 «LANZAMIENTOS PRACTICADOS EN EL TRIMESTRE»,
+  with the instruction to gather missing information «del resto de Servicios comunes del Tribunal de
+  Instancia», and 1.4.3 «Entregas posesorias mediatas producidas en el trimestre». The instructions
+  of 1.13, 1.4.2 and 1.4.3 all include voluntary handovers.
 
 We read these items with `pdftotext` from the downloaded PDFs.
+
+The statistics files do not explain the change. Each practised-evictions sheet of the quarterly
+releases and series has a heading in a text box, not in a cell, naming the reporting body:
+«Juzgados de Primera Instancia» in the Q1, Q2 and Q3-2025 releases and in the annual 2025 release,
+«Juzgados de Primera Instancia y servicio común de ejecución t.i.» in Q4-2025, and «servicios
+comunes de ejecución t.i.» from Q1-2026, over the whole series. No note goes with it. We read these
+headings on 2026-10-19 (`PROTOCOL.md` §14).
+
+## 14. Reproduction check of 22 December 2026
+
+**What fails.** A full `bash scripts/run.sh` on the locked raw files, with the pinned versions of
+`requirements.txt`, stops at `scripts/q2.py`: «REFUSED: data/predictions_q2_2026.csv is not the frozen
+file (SHA-256 differs from §14)», where §14 is that of `PROTOCOL.md`. `scripts/analyse.py` rewrites the prediction file with different last
+digits, and the guard compares the file byte for byte. The steps after `q2.py` in `run.sh` do not run.
+
+**Environment.** macOS 27.0.1 on Apple silicon (arm64), Python 3.14.4, numpy 2.5.3, scipy 1.18.1, in a
+new virtual environment. We did not test another machine or look for the source of the difference.
+
+**Size of the difference.** Of the files of `data/` written before the stop, six differ from the committed ones; the
+rest are identical byte for byte.
+
+| file | largest relative difference |
+|---|---|
+| `pooled_model.json` | 1.0e-05 |
+| `predictions_q2_2026.csv` | 6.9e-06 |
+| `decomposition.json` | 1.1e-07 |
+| `summary.json` | 9.9e-08 |
+| `review_checks.json` | 2.8e-14 |
+| `predictions_q2_2026_spec.json` | 1.5e-15 |
+
+**No published figure or verdict changes.** We regenerated the files in a separate copy. No text or
+logical value differs, so every verdict is the same. No number differs when rounded to three decimals or
+fewer, or to one decimal or fewer as a percentage, the precision the text uses. In that copy
+`scripts/summarize.py` and `scripts/check_headlines.py` pass on the regenerated files. The RMSE of the
+transient prediction (§8), recomputed with the regenerated predictions, is 0.417, as published.
+
+**What does reproduce.** With the frozen files of `data/` in place, the unit tests,
+`bash scripts/run.sh q2` and `bash scripts/run.sh check` pass. The guard and the frozen files are
+unchanged; `git checkout -- data` restores them after a full run.

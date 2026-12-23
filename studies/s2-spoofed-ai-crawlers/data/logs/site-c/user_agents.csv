@@ -15,7 +15,6 @@ site-c,OAI-SearchBot,spoofed,Mozilla/5.0 (compatible; OAI-SearchBot/1.3; +https:
 site-c,Googlebot,verified,Googlebot-Image/1.0,4
 site-c,PerplexityBot,spoofed,Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot),4
 site-c,CCBot,spoofed,CCBot/2.0 (https://commoncrawl.org/faq/),3
-site-c,Googlebot,spoofed,Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html),3
 site-c,Bingbot,spoofed,Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm),3
 site-c,Bingbot,verified,"Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm) Chrome/116.0.1938.76 Safari/537.36",3
 site-c,Claude-User,verified,"Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-User/1.0; +claude-user@anthropic.com)",3

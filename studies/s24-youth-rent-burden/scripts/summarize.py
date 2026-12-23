@@ -26,6 +26,11 @@ def F(x):
     return float(x)
 
 
+def R1(x):
+    """One decimal, as the text shows it. Differences and ratios start from the CSV value, never from R1's."""
+    return round(float(x), 1)
+
+
 def main():
     S = {}
     yb = load("young_burden.csv")
@@ -42,7 +47,7 @@ def main():
         S[f"young_ref_households_{band}_2025"] = {"overburden_pct": F(r["overburden_pct"]), "n": int(r["households"]),
                                                   "median_burden_pct": F(r["median_burden_pct"])}
     B = {(r["year"], r["estimate"]): r for r in boot}
-    S["bootstrap"] = {f"{y}_{e}": {k: F(B[(y, e)][k]) for k in ("point", "se", "ci95_low", "ci95_high")}
+    S["bootstrap"] = {f"{y}_{e}": {k: round(F(B[(y, e)][k]), 2) for k in ("point", "se", "ci95_low", "ci95_high")}
                       for (y, e) in B}
     a, b = B[("2021", "young_tenants_18_34_overburden")], B[("2025", "young_tenants_18_34_overburden")]
     d = F(b["point"]) - F(a["point"]); se = math.hypot(F(a["se"]), F(b["se"]))
@@ -55,10 +60,10 @@ def main():
                                         "ci95_high": round(d + 1.96 * se, 1)}
     S["young_18_34_change_2021_2025"]["se"] = round(math.hypot(F(B[("2021", "young_tenants_18_34_overburden")]["se"]),
                                                                F(B[("2025", "young_tenants_18_34_overburden")]["se"])), 1)
-    dy, d35 = S["young_18_34_change_2021_2025"], S["tenants_35_49_change_2021_2025"]
-    se = math.hypot(dy["se"], d35["se"])
-    S["young_minus_35_49_change"] = {"pp": round(dy["pp"] - d35["pp"], 1), "se": round(se, 1),
-                                     "ci95_low": round(dy["pp"] - d35["pp"] - 1.96 * se, 1), "ci95_high": round(dy["pp"] - d35["pp"] + 1.96 * se, 1)}
+    yo, ma = "young_tenants_18_34_overburden", "tenants_35_49_overburden"
+    d = (F(B[("2025", yo)]["point"]) - F(B[("2021", yo)]["point"])) - (F(B[("2025", ma)]["point"]) - F(B[("2021", ma)]["point"]))
+    se = math.hypot(*(F(B[(y, e)]["se"]) for y in ("2021", "2025") for e in (yo, ma)))
+    S["young_minus_35_49_change"] = {"pp": R1(d), "se": R1(se), "ci95_low": R1(d - 1.96 * se), "ci95_high": R1(d + 1.96 * se)}
 
     rep = load("eurostat_replication.csv")
     c = [r for r in rep if r["table"] == "ilc_lvho07c" and r["diff"] != ""]
@@ -124,20 +129,25 @@ def main():
                                                                      "young_share_of_fall_explained_pct", "all_tenants_counterfactual",
                                                                      "all_share_of_fall_explained_pct")}
     dr = load("drivers.csv")
-    S["drivers"] = {r["year"]: {k: F(v) for k, v in r.items() if k not in ("year", "group") and v != ""} for r in dr}
+    S["drivers"] = {r["year"]: {k: R1(v) for k, v in r.items() if k not in ("year", "group") and v != ""} for r in dr}
     cf = load("income_counterfactual.csv")
     S["income_counterfactual"] = {}
     for r in cf:
-        key = r["from"].replace(" ", "_") if r["from"] != "lag" else "lag_" + r["median_housing_cost_growth_pct"]
-        S["income_counterfactual"][key] = {k: F(v) for k, v in r.items() if k not in ("from", "to", "note") and v != ""}
+        key = r["from"].replace(" ", "_") if r["from"] != "lag" else f"lag_{R1(r['median_housing_cost_growth_pct'])}"
+        S["income_counterfactual"][key] = {k: R1(v) for k, v in r.items() if k not in ("from", "to", "note") and v != ""}
+    # points of the 2021-2025 fall (paper §6): the within-household counterfactual, and who rents
+    ob, (cp,), (cx,) = "overburden_to_if_incomes_had_grown_like_housing_costs", [r for r in cf if r["from"] == "2021 panel"], [r for r in cf if r["from"] == "2021"]
+    S["income_counterfactual"]["points_of_the_fall_2021_2025"] = {
+        "incomes_above_costs": R1(F(cp[ob]) - F(cp["overburden_to"])), "who_rents": R1(F(cx[ob]) - F(cp[ob])),
+        "fall": R1(F(cp["overburden_from"]) - F(cp["overburden_to"]))}
     ct = load("continuing_tenants.csv")
-    S["continuing_tenants"] = {r["transition"]: {k: F(r[k]) for k in ("households_n", "overburden_t_pct", "overburden_t1_pct",
+    S["continuing_tenants"] = {r["transition"]: {k: R1(r[k]) for k in ("households_n", "overburden_t_pct", "overburden_t1_pct",
                                                                     "median_income_growth_pct", "median_rent_growth_pct",
                                                                     "mean_rent_growth_pct", "share_rent_unchanged_pct", "same_members_n",
                                                                     "same_members_overburden_t_pct", "same_members_overburden_t1_pct")
                                                  if r[k] != ""} for r in ct}
-    chain = [S["continuing_tenants"][f"{t}->{t + 1}"] for t in range(2021, 2025)]
-    S["continuing_chain_2021_2025_pp"] = round(sum(c["overburden_t1_pct"] - c["overburden_t_pct"] for c in chain), 1)
+    chain = [one(ct, transition=f"{t}->{t + 1}") for t in range(2021, 2025)]
+    S["continuing_chain_2021_2025_pp"] = R1(sum(F(c["overburden_t1_pct"]) - F(c["overburden_t_pct"]) for c in chain))
     tba = load("tenants_by_age.csv")
     def tb(y, g, k):
         return F(one(tba, year=y, age_group=g)[k])
@@ -145,8 +155,8 @@ def main():
     for g, lab in (("18-34_emancipated", "young"), ("35-64 (comparison, not in the split)", "35-64")):
         S["age_costs"][lab] = {k: round(100 * (tb(2025, g, k) / tb(2021, g, k) - 1), 1)
                                for k in ("median_housing_cost", "median_rent", "median_household_income")}
-        S["age_costs"][lab]["overburden_2021"] = tb(2021, g, "overburden_pct")
-        S["age_costs"][lab]["overburden_2025"] = tb(2025, g, "overburden_pct")
+        S["age_costs"][lab]["overburden_2021"] = R1(tb(2021, g, "overburden_pct"))
+        S["age_costs"][lab]["overburden_2025"] = R1(tb(2025, g, "overburden_pct"))
     lv = load("leavers.csv")
     S["leavers"] = {f"{r['period_file']}|{r['personal_income_group']}": {"at_risk_n": int(r["at_risk_n"]), "left_n": int(r["left_n"]),
                     "rate": F(r["leaving_rate_pct"])} for r in lv if r["transition"] == "pooled"}
@@ -158,7 +168,7 @@ def main():
     ep = load("epa_emancipation.csv")
     S["epa"] = {f"{r['source']}|{r['period']}": F(r["emancipated_pct"]) for r in ep}
     fw = load("fieldwork.csv")
-    S["fieldwork"] = {r["year"]: {k: F(r[k]) for k in ("mean_interview_month", "months_from_mid_income_year", "share_sep_dec_pct")} for r in fw}
+    S["fieldwork"] = {r["year"]: {k: R1(r[k]) for k in ("mean_interview_month", "months_from_mid_income_year", "share_sep_dec_pct")} for r in fw}
     ip = load("ipva.csv")
     def ipv(series, y):
         return F(one(ip, table="59004", series=series, year=y)["value"])
@@ -175,10 +185,13 @@ def main():
     S["module"] = {f"{r['age_band']}|{r['personal_income_group']}": {k: F(v) for k, v in r.items() if k.endswith("_pct") and v != ""}
                    for r in mod}
     sel = load("selection_cells.csv")
-    S["selection_cells"] = {f"{r['year']}|{r['age_band']}|{r['personal_income_group']}": {k: F(r[k]) for k in
+    S["selection_cells"] = {f"{r['year']}|{r['age_band']}|{r['personal_income_group']}": {k: R1(r[k]) for k in
                             ("emancipated_pct", "market_tenant_pct", "share_of_young_tenants_pct", "tenants_overburden_pct")
                             if r[k] != ""} for r in sel
                             if r["year"] in ("2008", "2019", "2021", "2025")}
+    S["upper_quarters_share_of_young_tenants_pct"] = {
+        str(y): R1(sum(F(one(sel, year=y, age_band="18-34", personal_income_group=g)["share_of_young_tenants_pct"]) for g in ("G3", "G4")))
+        for y in (2021, 2025)}
     # ---- keys the abstracts quote, so that every number the text shows has a key ----
     # falls as positive points, from the changes above (the text writes «fell by 13.3 points»)
     S["falls_2021_2025_pp"] = {k: -S[f"{k}_change_2021_2025"]["pp"] for k in ("tenants_35_49", "tenants_50_64", "young_18_34")}

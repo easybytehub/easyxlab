@@ -3,7 +3,7 @@
 Valencià, https://terramapas.icv.gva.es/00_DANA2024) as GeoPackage:
 
 - DANA2024.ZonasInundadas.HuellaInundacion: the Generalitat's flood footprint (CC BY-NC-ND 4.0;
-  used only for one sensitivity count and never redistributed);
+  used only for counts, as one of the two extents of the headline range, and never redistributed);
 - DANA2024.AVSRE.MunicipiosAfectados: municipalities declared affected (Decreto 164/2024), CC BY 4.0;
 - DANA2024.AVSRE.NivelRiesgoMunicipal: municipal flood-risk level, CC BY 4.0.
 

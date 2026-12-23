@@ -5,7 +5,7 @@ Until its 2024 editions the CJE's Observatorio de Emancipación computed the ema
 EPA (Labour Force Survey); its 2025 report uses the ECV. Its chart 2006-2025 shows the EPA rate of the
 second semester of each edition up to 2024 and the ECV rate for 2025 («Se muestra la tasa de
 emancipación del segundo semestre de cada edición del Observatorio de Emancipación hasta 2024. En
-2025, se muestra la tasa de emancipación calculada con la nueva metodología»).
+2025, se muestra a la tasa de emancipación calculada con la nueva metodología»).
 
 This script computes, from INE's public EPA microdata, the share of people aged 16-29 (EDAD1 groups 16,
 20 and 25) with neither father nor mother in the dwelling (NPADRE and NMADRE = 00), weighted by
@@ -55,6 +55,8 @@ def annex(q):
 
 
 def main():
+    if not (RAW / "epa").is_dir():
+        sys.exit("epa_check.py needs the EPA microdata in data/raw/epa/ (bash scripts/run.sh fetch), not in the public package")
     out = []
     for q in QUARTERS:
         ax = annex(q)

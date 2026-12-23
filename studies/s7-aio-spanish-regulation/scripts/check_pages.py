@@ -21,11 +21,14 @@ page_checks and of the attribution, and is listed on stdout. The first run of 3 
 robots.txt; the six URLs it fetched against it were removed from the published files afterwards, and --reattribute
 rebuilt the attribution.
 
-Usage: check_pages.py [--reading 1] [--control 20] [--seed 7]
-       check_pages.py --reattribute --reading N   offline: rebuild data/error_attribution_rN.csv from
-                                                  data/page_checks_rN.csv (answer list from the existing file)
+Usage: check_pages.py [--reading 1] [--control 20] [--seed 7] [--write]
+       check_pages.py --reattribute --reading N [--write]   offline: rebuild the attribution from
+                      data/page_checks_rN.csv and compare it with data/error_attribution_rN.csv (--write
+                      overwrites it; the answer list comes from the existing file)
+The files in data/ are versioned: by default the script only compares its result with them and says which
+would change; --write overwrites them.
 """
-import argparse, csv, html, json, random, re, sys, threading, urllib.error, urllib.request
+import argparse, csv, html, io, json, random, re, sys, threading, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
@@ -123,9 +126,21 @@ def attribute(meta, states):
             "pages_current": sum(s == "page_current" for s in read), "attribution": a_, "attribution_loose": a_loose}
 
 
+WRITE = False   # set by --write
+
+
 def write(name, rows):
-    with open(ROOT / "data" / name, "w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+    """Overwrite data/<name> with --write; otherwise only say whether this run differs from it."""
+    buf = io.StringIO(newline="")
+    w = csv.DictWriter(buf, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+    path = ROOT / "data" / name
+    if WRITE:
+        path.write_text(buf.getvalue(), encoding="utf-8", newline="")
+        print(f"data/{name}: written")
+    elif path.exists() and path.read_text(encoding="utf-8", newline="") == buf.getvalue():
+        print(f"data/{name}: unchanged")
+    else:
+        print(f"WARNING: data/{name} differs from this run; not written (rerun with --write to overwrite it)")
 
 
 def report(att, rows):
@@ -154,10 +169,21 @@ def main():
     ap.add_argument("--reading", type=int, default=1)
     ap.add_argument("--control", type=int, default=20)
     ap.add_argument("--seed", type=int, default=7)
-    ap.add_argument("--reattribute", action="store_true", help="offline: rebuild the attribution from page_checks")
+    ap.add_argument("--reattribute", action="store_true", help="offline: rebuild the attribution from page_checks and compare it "
+                    "with error_attribution (--write overwrites it)")
+    ap.add_argument("--write", action="store_true", help="overwrite the versioned files in data/")
     a = ap.parse_args()
+    global WRITE
+    WRITE = a.write
     if a.reattribute:
         return reattribute(a.reading)
+    need = [ROOT / f"data/raw/responses/reading{a.reading}.jsonl", ROOT / "data/raw/classified_full.jsonl"]
+    missing = [p.relative_to(ROOT).as_posix() for p in need if not p.exists()]
+    if missing:  # the public package has no data/raw/
+        sys.exit(f"check_pages.py needs {' and '.join(missing)}: the full answers and their classification, "
+                 "which are not redistributed (METHOD.md §11). Offline, --reattribute --reading N rebuilds the "
+                 "attribution from data/page_checks_rN.csv and compares it with data/error_attribution_rN.csv "
+                 "(--write overwrites it).")
     facts = {f["id"]: f for f in json.load(open(ROOT / "data/facts.json", encoding="utf-8"))}
     resp = {}
     for line in open(ROOT / f"data/raw/responses/reading{a.reading}.jsonl", encoding="utf-8"):

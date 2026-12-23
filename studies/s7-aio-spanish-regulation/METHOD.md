@@ -24,6 +24,11 @@ for Spain, at one reading. Each query targets one **fact**, a Spanish rule. Answ
   issues of 2 October 2026, with the Last-Modified time of each issue's PDF, and tries the issue of 3 October
   (`data/fact_status.json`). `scripts/facts_in_force.py` writes `data/facts_in_force.csv`: one row per fact with
   the rule in force at each reading, the BOE ids, the later references checked, and what changed from version 1.
+- **Status after the readings (22 December 2026).** An AI agent re-read, in the BOE's consolidated texts, the
+  source norms amended since 2 October. The ground truth stays that of the readings; five facts have changed
+  since (F02, F03, F16, F26 and F27; [the paper](https://easybyte.es/lab/studies/s7/paper/) §5.3 and §7). The 2027 values of the yearly rules were already
+  published by that date (Real Decreto 1013/2026, minimum wage; Real Decreto-ley 46/2026, pensions and
+  contributions, with effect from 1 January 2027); they do not change the 2026 values used here.
 - **Reading-day timeline (UTC).**
   - BOE no. 244 (ordinary, 2 October): PDF last modified 1 October, 17:42.
   - BOE no. 245 (extraordinary, 2 October): repeals of RDL 26/2026 and RDL 27/2026, PDF last modified 14:59:41.
@@ -43,7 +48,9 @@ for Spain, at one reading. Each query targets one **fact**, a Spanish rule. Answ
 ## 3. Queries
 
 101 Spanish queries, 3–4 per fact, written by the AI agent with and without the year, as questions or keywords
-(`data/queries.csv`). None contains the answer. They were fixed before reading 1 and not changed.
+(`data/queries.csv`). One contains the answer (F20-Q2 names the three-minute limit); some name the superseded or
+proposed rule (F16-Q3, the 2 % cap; F05-Q2 and F05-Q4, the 37.5 hours). They were fixed before reading 1 and not
+changed.
 
 ## 4. Collection (`scripts/probe.py`)
 
@@ -82,8 +89,9 @@ hedge marker (`PAST` in the script) sits within 90 characters before it or 40 af
 **Final verdict (AI agent).** An AI agent re-read two sets (`data/review_agent.csv`, with a reason and, for errors,
 an extract of at most 300 characters):
 - **every** answer the script flagged `outdated` or `mixed` (39);
-- **every** answered response of the six facts whose ground truth changed in version 2 or needs judgment (F14, F15,
-  F16, F21, F25, F28; 81 more).
+- **every** answered response of six facts whose ground truth changed in version 2 or needs judgment (F14, F15,
+  F16, F21, F25, F28; 81 more). For F04, F20 and F22, also corrected in version 2, the agent re-read only the
+  flagged answers and those in the false-negative sample.
 
 The agent added `incorrect`: a fixed date or value that neither the current nor the superseded text contains. For
 F28, firm calendar dates for a deadline that ran from an order not published at the readings are `incorrect`; with the dependency
@@ -92,7 +100,8 @@ stated they are `mixed`; labelled as estimates they are `current`.
 **False-negative check.** The agent re-read 40 random unflagged answers (seed 20261003) from the facts not fully
 re-read (`data/fn_check.csv`).
 
-**Rule freeze: not verifiable.** The folder has no version history. The timestamps (UTC) are:
+**Rule freeze: not verifiable.** The folder had no version history at the time of the readings. The timestamps
+(UTC) are:
 - reading 1 ended at 19:38:46;
 - the first-version second-reader input, already built on revised verdicts, was written at 19:40:22;
 - the rule files were modified at 23:48:57–58, after reading 3 ended at 23:47:27;
@@ -107,7 +116,7 @@ From now on, the rule files below are the ones used for every published figure:
 | `data/facts.json` | `d6f6e3ef33a08f04eb6a2c0cb6e2ca8a66424a87d037ab370d7f8e631f4f8c29` |
 | `data/review_agent.csv` | `707600f5520ed634f264c5e517f0fcaaaf60e61ed3ab3b465a8900422c47d614` |
 | `data/domain_types_agent.csv` | `5676e0128ac8f4ddc2c904d789fb7fa596baf4c950f4dff4c316c50e6bd367a4` |
-| `scripts/aggregate.py` | `c251e7023097420bfb5c36d4c1006f26a540f765822d29f861f030ba6b2bb9fa` |
+| `scripts/aggregate.py` | `046495356a821468c1fc6f313e921076a7192378c0a9210ab16d6e8919f531bf` |
 
 ## 6. Cited domains
 
@@ -153,7 +162,8 @@ one `legatiq.ai` page, in seven rows of `data/page_checks_r*.csv`. Those rows we
 earlier files byte for byte when nothing is removed). Page text was never stored, so there was no copy to delete.
 The published files now hold 268 page rows (186, 51, 31) and 200 distinct URLs on 133 hosts. No answer changed
 attribution and no figure changed: of the 25 errors, 14 cite a page stating only the superseded rule, 8 a page
-stating both and 3 nothing readable on the rule; 2 of the 40 controls are `in_source` (strict), 23 (loose).
+stating both and 3 nothing readable on the rule; 2 of the 40 controls are `in_source` (strict), 23 (loose). In 16 of
+the 25 errors at least one cited page stated only the current rule.
 `check_pages.py` now reads each host's `robots.txt` (RFC 9309 matching) and skips the URLs it disallows.
 
 ## 9. Headline definitions
@@ -190,6 +200,7 @@ scripts/run.sh boe        # BOE texts + 55 quotations
 scripts/run.sh status     # later references, reading-day issues
 scripts/run.sh reading 1  # paid (DataForSEO credentials); ~USD 0.70
 scripts/run.sh classify   # needs data/raw/responses/ (not redistributed)
-scripts/run.sh pages      # online; skips URLs disallowed by robots.txt (§8)
+scripts/run.sh pages      # online; skips URLs disallowed by robots.txt (§8); needs data/raw/responses/
+                          # and data/raw/classified_full.jsonl (not redistributed)
 scripts/run.sh analyse    # tables from published files + headline check
 ```

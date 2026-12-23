@@ -16,7 +16,11 @@
   longitudinal files follow households for up to four years and are used for the two panel tests,
   with the limits stated in §5 and §8.
 - **Revision.** An independent adversarial review (5 October 2026) led to the changes listed in
-  [the paper](https://easybyte.es/lab/studies/s24/paper/) §9. The main one: temporarily absent household members are now kept (§3).
+  [the paper](https://easybyte.es/lab/studies/s24/paper/) §9. The main one: temporarily absent household members are now kept (§3). On 22
+  December 2026 the legal passages were updated, some differences and growth rates were recomputed
+  from unrounded values, two sample sizes in `data/cje_reconciliation.csv` were corrected (the
+  median pay of young earners rests on earners only), and the text was corrected; no headline or
+  conclusion changed.
 
 ## 2. Sources
 
@@ -39,7 +43,7 @@ one at a time, at least 1.2 s apart per host, `robots.txt` read first. `curl` ra
 | INE press releases ECV 2017, 2019, 2021–2025 and the 2025 module on access to housing | fieldwork period and collection mode, quoted | data-quality notes |
 | CJE, Observatorio de Emancipación: 2025 balance; 2nd semester 2024 (state report, methodological note); 2nd semester 2023 (state report) | the 98.7% and 33.6%, their method, the chart note, EPA-era rates | question 3 |
 | FEDEA, eee2026-28 (Conde-Ruiz and Pinto) | quoted in prior work | prior work |
-| BOE, consolidated texts: Ley 29/1994 (LAU), RDL 6/2022 art. 46; RDL 26/2026, RDL 27/2026 and the Congress resolutions of 2 October 2026 | rent-update limits; law in force | context |
+| BOE, consolidated texts: Ley 29/1994 (LAU), RDL 6/2022 art. 46; RDL 26/2026, RDL 27/2026 and the Congress resolutions of 2 October 2026; RDL 28/2026 and RDL 29/2026 (read on 14 October 2026) and the Congress resolutions of 12 November 2026 repealing the first and validating the second (read on 22 December 2026); Real Decreto 806/2026 (dissolution of the Cortes, 6 October 2026) | rent-update limits; law in force | context |
 
 **Vintage.** INE microdata as downloaded on 4 October 2026.
 - The ECV 2025 archive was last modified on 10 June 2026, and the 2022–2025 longitudinal archive on
@@ -61,8 +65,8 @@ one at a time, at least 1.2 s apart per host, `robots.txt` read first. `curl` ra
 - Neither text says that microdata files may be redistributed. We therefore do not re-host them:
   `scripts/fetch.py` downloads them. The unit-level files we derive stay in `data/raw/derived/`,
   which is git-ignored.
-- `data/` holds aggregates only. A test checks that no CSV there carries a person or household
-  identifier, and that cells of fewer than 10 households publish no median or rate.
+- `data/` holds aggregates and quotations only. A test checks that no CSV there carries a person or
+  household identifier, and that cells of fewer than 10 households publish no median or rate.
 - Eurostat's copyright notice: «Reuse of statistical data, metadata, publications, and other
   dissemination tools published on this website for commercial or non-commercial purposes is
   authorised provided the source is acknowledged». CJE material is quoted briefly for comment.
@@ -84,10 +88,13 @@ are in `data/prior_work_search.csv`, and the documents read in `data/prior_work.
 
 ## 3. Population and variables, year by year
 
-**Population.** All members of private households: `RB200` = 1 («Vive actualmente en el hogar») or
-2 («Ausente temporalmente»), as in Eurostat's household population. The first draft kept only
-`RB200` = 1. That dropped 1,205 people in 2025, 731 of them aged 18–34, and was the whole of the
-residual against Eurostat.
+**Population.** All members of private households: `RB200` = 1 («Vive actualmente en el hogar»), 2
+(«Ausente temporalmente») or blank (status not recorded: 199 people in 2025, nine of them among the
+1,048 young tenants, and 140 in 2021), as in Eurostat's household population. Without the blank
+records, the 2025 figures for young tenants would be 31.6% overburdened and a median rent of 626 €,
+and the 2021 rate for all market-rent tenants would be 41.0% instead of Eurostat's 40.9%. The first
+draft kept only `RB200` = 1. That dropped 1,205 people in 2025, 731 of them aged 18–34, and was the
+whole of the 2025 residual against Eurostat.
 
 | concept | variable | years | note |
 |---|---|---|---|
@@ -135,8 +142,9 @@ residual against Eurostat.
   - household type. "Alone" is a household of one. "Couple" is two people, partners. "Shared or
     other" means no partner, no parent and no own child in the household: flatmates, siblings or
     other relatives, which the ECV does not distinguish.
-- **Small cells.** For any group of fewer than 10 households we publish counts only, never medians or
-  rates (column `suppressed`).
+- **Small cells.** For any group of fewer than 10 households we publish only counts, the weighted
+  population and the group's share of young tenants, never medians or burden rates (column
+  `suppressed`).
 
 ## 5. Selection
 
@@ -153,8 +161,9 @@ residual against Eurostat.
    - The composition term is selection on observed relative income. It is a floor on selection, not
      an estimate of it. Selection on what personal income does not capture (a partner's or family's
      resources) appears in the within-cell term.
-   - The largest within-cell falls are in the groups whose emancipation fell most. That is the
-     pattern such selection would produce.
+   - The largest within-cell fall is in the lowest income quarter, whose emancipation fell most: the
+     pattern such selection would produce. The group without income does not fit it: its overburden
+     fell almost as much while its emancipation barely changed.
    - The same split is applied to all market tenants, over age groups and over national income
      quintiles.
 3. **One-channel bound** (`data/selection_bound.csv`). It caps one channel only: fewer young people
@@ -163,16 +172,19 @@ residual against Eurostat.
      and N₁ the band's population in the final year. This is a net figure: migration and cohort
      change make it differ from the gross number of stayers.
    - **The bound.** We add X of them to the tenants as overburdened tenants and recompute the young
-     and the all-age rates, with X = E × the final year's tenancy rate among the emancipated, or
-     X = E (all rent).
+     and the all-age rates, with X = E × the final year's tenancy rate among the emancipated, or X =
+     E (all rent). The young rate uses all young tenants as its base, including the few without a
+     recorded burden; using only those with one gives 71.9% and 145.2% of the fall at 18–34
+     (published: 71.3% and 144.1%). The all-tenant rate uses tenants with a recorded burden as its
+     base; using all of them gives 10.0% and 22.7% (published: 10.1% and 23.1%).
    - **Variants.** The added tenants are overburdened only as often as the two lowest income groups
      of young tenants, in the final year or in the base year. Those groups' rates themselves fell,
      plausibly by selection, so neither variant is a central estimate.
    - **What it leaves out.** It does not bound who leaves when the number leaving is unchanged,
      selection into renting at older ages, or within-cell selection. It assumes no effect on prices.
    - **What it shows.** For all tenants the result is small partly because young emancipated tenants
-     are about 15% of market tenants. For young tenants it exceeds 100% of their fall and rules
-     nothing out.
+     are about 15% of market tenants. For young tenants (18–34) it gives 71.3% of their fall at the
+     tenancy rate and exceeds 100% if all the extra stayers had rented, so it rules nothing out.
 4. **Age comparison** (`data/tenants_by_age.csv`). This is not a placebo test.
    - **What it tests.** It addresses whether selection into leaving home drives the national fall. As
      evidence on young tenants' own fall it would need parallel trends, and it lacks them: their
@@ -180,7 +192,7 @@ residual against Eurostat.
    - **Other selection.** Selection into renting also operates at older ages, through postponed
      purchases and new tenant households.
    - **Power.** The comparison has little: the bootstrap SE of the young-minus-35–49 difference in
-     the change is 5.5 points.
+     the change is 5.6 points.
 5. **Panels** (`scripts/longitudinal.py`).
    - **Leavers** (`data/leavers.csv`). Persons aged 18–34 (end-of-income-year age) living with a
      parent in wave t and seen in t+1. "Left" means either:
@@ -201,8 +213,7 @@ residual against Eurostat.
 
      Every transition from 2013→2014 to 2024→2025 is reported. Households that move untraced, or
      stop renting at market price, drop out. If leaving correlates with a worsening burden, the
-     measured fall within households is biased downward; earlier transitions show rises as well as
-     falls.
+     measured fall within households is overstated; earlier transitions show rises as well as falls.
 
 ## 6. Counterfactuals, sensitivity, uncertainty
 
@@ -212,6 +223,9 @@ residual against Eurostat.
   - the chained median income growth of continuing tenant households over the same transitions (the
     "within-household" version);
   - the cross-section's median income growth, which also reflects who rents.
+
+  The gap between the two versions has no interval, and its sign depends on the starting year (2021:
+  34.8% against 37.7%; 2019: 35.7% against 34.4%).
 - **The windows differ.** Incomes refer to calendar years (2020 to 2024: 48 months). Costs are
   measured at interview (about September 2021 to April 2025).
 - **Fieldwork lag.** The gap between the middle of the income year and the interview fell from 14.1
@@ -263,8 +277,8 @@ residual against Eurostat.
   interview or at the end of the income year; tenure 3 or 4, or 3 only.
   - **The 780 €.** With the CJE's household definition our mean `HH070` is 770–785 € (CJE: «780 €»).
   - **The 30%.** It is 780 × 12 / 31,167.83 (the CJE's own income figure): arithmetic, not a test.
-  - **The 48.9%.** Not reproduced: 35.4–40.1% with the CJE's household definition. Definitions with a
-    young responsible person give 47.0–51.0% but a mean cost of 722–748 €.
+  - **The 48.9%.** Not reproduced: 35.4–40.1% with the CJE's household definition. Definitions with
+    a young responsible person give 47.0–51.0% but a mean cost of 722–747 €.
 - **Size.** The ECV does not record floor area, so the 80 m² cannot be tested on young tenants. INE's
   IPVA weights by dwelling-size band put the middle of rent expenditure in the 75–90 m² band
   (`data/ipva.csv`). DatosRTVE reports a SERPAVI mean of 78.6 m² built for rented dwellings; we could
@@ -282,7 +296,8 @@ residual against Eurostat.
 
 - **Fieldwork moved**, quoted from INE's releases: «tercer cuatrimestre» in 2017, 2019 and 2021;
   «Segundo cuatrimestre de 2022»; «de febrero a mayo» in 2023, 2024 and 2025. The interview months
-  in the files agree. Before 2017 interviews ran between February and July.
+  in the files broadly agree (in 2021, 78.3% fall in September–December; in 2024 and 2025 a few run
+  into June). Before 2017 interviews ran between February and July.
 - **Collection mode changed.** Face-to-face until 2019, telephone in 2020, and from 2021 «el método
   multicanal» (40% web, 53% telephone, 7% face-to-face in 2021).
 - **Income and rent refer to different moments.** Income is the previous calendar year; rent and

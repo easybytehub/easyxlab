@@ -124,7 +124,8 @@ def extract(year: int) -> int:
     out = []
     for r in R:
         # RB200: 1 «Vive actualmente en el hogar», 2 «Ausente temporalmente». Eurostat's household
-        # population keeps both; so do we (the first draft kept only 1, see METHOD §3).
+        # population keeps both, and the few records with RB200 blank; so do we (the first draft
+        # kept only 1, see METHOD §3).
         if r.get("RB200", "1") not in ("1", "2", ""):
             continue
         pid = r["RB030"]

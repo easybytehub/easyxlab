@@ -974,7 +974,6 @@ site-a,2026-09-29,ClaudeBot,verified,5
 site-a,2026-09-29,DuckDuckBot,verified,1
 site-a,2026-09-29,GPTBot,verified,1
 site-a,2026-09-29,Googlebot,verified,44
-site-a,2026-09-29,OAI-SearchBot,spoofed,1
 site-a,2026-09-29,OAI-SearchBot,verified,23
 site-a,2026-09-29,PerplexityBot,verified,43
 site-a,2026-09-29,YandexBot,verified,1
@@ -1006,8 +1005,7 @@ site-a,2026-10-01,DuckDuckBot,verified,4
 site-a,2026-10-01,GPTBot,spoofed,4
 site-a,2026-10-01,GPTBot,verified,3
 site-a,2026-10-01,Google-Extended,spoofed,5
-site-a,2026-10-01,Google-special,spoofed,4
-site-a,2026-10-01,Googlebot,spoofed,10
+site-a,2026-10-01,Googlebot,spoofed,9
 site-a,2026-10-01,Googlebot,verified,20
 site-a,2026-10-01,Meta-ExternalAgent,unverifiable,10
 site-a,2026-10-01,MistralAI-User,spoofed,15

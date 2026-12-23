@@ -11,6 +11,3 @@ site-b,ChatGPT-User,OpenAI,user-fetch,ranges,verified,24,24,1.0,0,0,0,https://pl
 site-b,DuckDuckBot,DuckDuckGo,search-engine,ranges,verified,7,3,2,0,0,0,https://duckduckgo.com/duckduckgo-help-pages/results/duckduckbot
 site-b,Claude-User,Anthropic,user-fetch,ranges,verified,2,1,2,1,1,0,https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler
 site-b,DuckAssistBot,DuckDuckGo,user-fetch,ranges,verified,2,2,1.0,1,1,0,https://duckduckgo.com/duckduckgo-help-pages/results/duckduckbot
-site-b,Google-special,Google,other,ranges+fcrdns,spoofed,1,1,1,0,0,0,https://developers.google.com/search/docs/crawling-indexing/verifying-googlebot
-site-b,Googlebot,Google,search-engine,ranges+fcrdns,spoofed,1,1,1,0,0,0,https://developers.google.com/search/docs/crawling-indexing/verifying-googlebot
-site-b,OAI-SearchBot,OpenAI,search-index,ranges,spoofed,1,1,1,0,0,0,https://platform.openai.com/docs/bots

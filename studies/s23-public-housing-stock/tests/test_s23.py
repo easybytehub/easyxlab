@@ -1,6 +1,7 @@
 """Unit tests for the S23 parsers and checks (python3 -m unittest discover -s tests).
 They run offline on literal fragments of the sources."""
-import os, sys, unittest
+import csv, os, sys, unittest
+from collections import Counter
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 import ovs_tables as O
@@ -81,6 +82,64 @@ class TestRobots(unittest.TestCase):
         g = R.parse("User-agent: *\nDisallow: /search\n")
         self.assertTrue(R.allowed(g, "EasyxLab-research", "/news/search?q=x&format=rss"))  # Bing News RSS
         self.assertFalse(R.allowed(g, "EasyxLab-research", "/search?q=x"))
+
+
+class TestPublishedCounts(unittest.TestCase):
+    """Counts that a closing review found missing or wrong (22 December 2026)."""
+
+    def rows(self, name):
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", name), encoding="utf-8") as f:
+            return list(csv.DictReader(f))
+
+    def test_municipal_bases_and_gaps(self):
+        m = self.rows("ovs_municipal_2023.csv")
+        spain = next(int(r["population"]) for r in self.rows("ovs_eu_table.csv") if r["bulletin"] == "2024" and r["country"] == "España")
+        rental = sum(int(r["rental"] or 0) for r in m if r["has_data"])
+        self.assertEqual([round(rental * spain / b) for b in (24500000, 24252216)], [118419, 119629])
+        gap = [int(r["population_2023"]) for r in m if not r["has_data"]]
+        self.assertEqual((len(gap), sum(gap)), (228, 9037079))
+        self.assertEqual(spain - sum(int(r["population_2023"]) for r in m), 14347669)
+
+    def test_spain_in_the_eu_tables(self):
+        es = {r["bulletin"]: int(r["social_dwellings"]) for r in self.rows("ovs_eu_table.csv") if r["country"] == "España"}
+        self.assertEqual(es, {"2020": 452040, "2024": 596693})
+
+    def test_documents_that_name_the_ecv(self):
+        named = [r["id"] for r in self.rows("figures.csv") if "Encuesta de Condiciones de Vida" in r["cited_source"]]
+        self.assertEqual(named, ["ES-08", "ES-10"])
+
+    def test_the_commissions_two_bases_in_2026(self):
+        es22 = next(r for r in self.rows("figures.csv") if r["id"] == "ES-22")
+        self.assertIn("of households", es22["quote"])
+        self.assertIn("1.5–1.7% of the total housing stock", es22["notes"])
+        rec = next(r for r in self.rows("reconciliation.csv") if "ES-22" in r["figures"])
+        self.assertIn("«of the total housing stock», which 318,000 does not reproduce (1.2%)", rec["explanation"])
+
+    def test_the_title_search_that_was_cut(self):
+        n = Counter(r["query"] for r in self.rows("catalogue_search.csv"))
+        self.assertEqual(n["habitatge"], 1000)
+        self.assertEqual([q for q, k in n.items() if k >= 1000], ["habitatge"])
+
+    def test_boe_hits_are_agreements_not_inventories(self):
+        hits = [r["titulo"] for r in self.rows("boe_title_hits.csv")]
+        self.assertEqual(len(hits), 6)
+        self.assertTrue(all("Facilidad para promoción de vivienda social" in t for t in hits))
+        boe = next(r for r in self.rows("art32_search.csv") if r["route"] == "BOE")
+        self.assertIn("6 titles match the pattern, 6 of them ICO", boe["result"])
+        self.assertIn("Not caught by the pattern: BOE-B-2026-7707", boe["result"])
+
+
+    def test_wording_of_the_sources(self):
+        law = next(r for r in self.rows("art32_search.csv") if r["route"] == "Law in force")
+        self.assertIn("none of the 26 later entries", law["result"])
+        art = next(r for r in self.rows("art32_text.csv") if r["block"] == "a3-4")["text"]
+        self.assertIn("sede electrónica prevista en el artículo 38 de la Ley 40/2015", art)
+        self.assertNotIn("Ministerio", art)
+        fig = {r["id"]: r for r in self.rows("figures.csv")}
+        self.assertEqual(fig["ES-30"]["value"], ">40,000")
+        self.assertIn("Housing Europe", fig["ES-05"]["cited_source"])
+        rec = next(r for r in self.rows("reconciliation.csv") if r["figures"] == "ES-05, ES-13")
+        self.assertIn("does not say where Spain's 2.5 comes from", rec["explanation"])
 
 
 if __name__ == "__main__":

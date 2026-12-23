@@ -1,0 +1,345 @@
+{
+  "registered_in": "PROTOCOL.md §7",
+  "freeze": {
+    "commit": "321bce1",
+    "utc": "2026-10-04T12:56:50+00:00",
+    "predictions_sha256": {
+      "predictions_q2_2026.csv": "2c8d663d64f1e186911ce943d4ee7cc129090269657fe8b4f5de5618eaa9f646",
+      "predictions_q2_2026_spec.json": "722a2731ea23acdaee51760339c8f6c13c09025b4ac0ebf49ed0a176962b32fb"
+    }
+  },
+  "published_utc": "2026-10-16T07:30:39+00:00",
+  "out_of_sample": true,
+  "label": "out-of-sample",
+  "not_out_of_sample_because": [],
+  "test": {
+    "model": "Δg_p(2026Q2) = a + b3'·W3 + b2'·W2 + u, weights B_2024, HC3, as H1a",
+    "b": 0.7134486617496844,
+    "se_hc3": 0.5328130787840369,
+    "df": 38,
+    "n": 41,
+    "p_one_sided": 0.09425933023669233,
+    "p_two_sided": 0.18851866047338467,
+    "p_perm": 0.04889511048895111,
+    "ci95_low": -0.36517502539668845,
+    "ci95_high": 1.792072348896057,
+    "intercept": -0.32035664758009036
+  },
+  "conditions": {
+    "transient_spec_met": false,
+    "transient_met": false,
+    "persistent_met": false
+  },
+  "classification": "undetermined",
+  "classification_spec": "undetermined",
+  "classification_rule": {
+    "transient": "b3' > 0, one-sided HC3 p <= 0.05 and permutation p <= 0.05 (§7: same inference as §6.1)",
+    "transient_spec": "b3' > 0 with one-sided p <= 0.05 (predictions_q2_2026_spec.json, literal)",
+    "persistent": "ci95_high < -b3_H1a/2 = 0.614631",
+    "both": "§7 sets no precedence: if both conditions hold, both are reported",
+    "otherwise": "undetermined"
+  },
+  "h1a_verdict": "inconclusive",
+  "reading": "H1a is inconclusive, so by §7 b3' is reported as a replication of that result, not read as transient or persistent (the formal rule would give: undetermined)",
+  "rmse": {
+    "pred_dev_transient": 0.417203058891412,
+    "pred_dev_persistent": 0.42148869391907856,
+    "pred_dev_transient_h1a": 0.4414734981154322
+  },
+  "n_scored": 41,
+  "not_scored": [
+    "AVILA",
+    "CACERES",
+    "CUENCA",
+    "OURENSE",
+    "PALENCIA",
+    "SALAMANCA",
+    "SEGOVIA",
+    "SORIA",
+    "TERUEL"
+  ],
+  "missing_in_release": [],
+  "missing_sheets": [],
+  "national_dg_weighted_mean": 0.1970559157568165,
+  "revisions": {
+    "national": {
+      "locked": 4005.0,
+      "q2_release": 4011.0,
+      "rel_change": 0.00149812734082397,
+      "flag": false
+    },
+    "rule": "national |change| >= 5%; province |change| >= 10% and >= 10 evictions",
+    "provinces_flagged": [],
+    "provinces_without_q1_value": [],
+    "watched": {
+      "ASTURIAS": {
+        "province": "ASTURIAS",
+        "locked": 48.0,
+        "q2_release": 48.0,
+        "change": 0.0,
+        "rel_change": 0.0,
+        "flag": false
+      },
+      "CASTELLON": {
+        "province": "CASTELLON",
+        "locked": 24.0,
+        "q2_release": 24.0,
+        "change": 0.0,
+        "rel_change": 0.0,
+        "flag": false
+      },
+      "GIPUZKOA": {
+        "province": "GIPUZKOA",
+        "locked": 14.0,
+        "q2_release": 19.0,
+        "change": 5.0,
+        "rel_change": 0.35714285714285715,
+        "flag": false
+      }
+    }
+  },
+  "h1a_q2_vintage": {
+    "b": -1.2407882901897687,
+    "se_hc3": 0.8992963486465351,
+    "df": 38,
+    "n": 41,
+    "p_one_sided": 0.08786709364515191,
+    "p_two_sided": 0.17573418729030382,
+    "p_perm": 0.044795520447955206,
+    "ci95_low": -3.061318570017158,
+    "ci95_high": 0.5797419896376206,
+    "intercept": 0.4413347607084168
+  },
+  "national_level": {
+    "P-TOT": {
+      "2025Q1": 7334.0,
+      "2025Q2": 6960.0,
+      "2026Q1": 4011.0,
+      "2026Q2": 4474.0
+    },
+    "SC-REC": {
+      "2025Q1": 13563.0,
+      "2025Q2": 13628.0,
+      "2026Q1": 16167.0,
+      "2026Q2": 17276.0
+    },
+    "SC-POS": {
+      "2025Q1": 6598.0,
+      "2025Q2": 8075.0,
+      "2026Q1": 7696.0,
+      "2026Q2": 8972.0
+    }
+  },
+  "national_yoy_2026Q2": {
+    "P-TOT": -0.357183908045977,
+    "SC-REC": 0.2676841796301732,
+    "SC-POS": 0.11108359133126933
+  },
+  "release_notes": {
+    "series_provincias_2T2026.xlsx": {
+      "sheets": [
+        "Introducción",
+        "Definiciones y conceptos",
+        "Concursos persona jurídica prov",
+        "Concursos pers.nat.empresa prov",
+        "Concursos per.nat no empre prov",
+        "Total concursos Provincia",
+        "Concursos declarados Provincia",
+        "Con.declarados concluidos prov",
+        "Concursos Convenio Provincia",
+        "Concursos Liquidación provincia",
+        "E.R.E's provincia",
+        "Consecutivos tramite prov",
+        "Consecutivos declarados prov",
+        "Consecutivos declar conclu prov",
+        "Concursos sin masa",
+        "PEM pers.natural provincia",
+        "PEM persona jurídica provincia",
+        "Total PEM provincia",
+        "PEM provincia aperturados",
+        "PEM de continuación provincia",
+        "PEM de liquidación provincia ",
+        "Despidos presentados Provincia ",
+        "Recl. Cantidad por provincias",
+        " Ej.Hipot por provincias",
+        "Monitorios por provincias ",
+        "Lanzamientos SC recibidos prov ",
+        "Lanzamientos SC c.positivo prov",
+        "Lanzamientos pract. Total prov",
+        "Lanzamientos E.hipotecaria prov",
+        "Lanzamientos L.A.U. prov",
+        "Lanzamientos. Otros prov",
+        "Ver. pos.ocupas"
+      ],
+      "note_sheets": {},
+      "keyword_cells": [
+        {
+          "sheet": "Definiciones y conceptos",
+          "text": "Procedimientos ejecutivos tramitados en los Juzgados de Primera Instancia Instrucción que permiten exigir el pago de las deudas garantizadas por prenda o hipoteca al acreedor con escritura de hipoteca a su favor, debidamente inscrita en el Registro de la Propiedad."
+        },
+        {
+          "sheet": "Definiciones y conceptos",
+          "text": "Procedimientos especiales, tramitados en los Juzgados de Primera Instancia y Juzgados de Primera Instancia e Instrucción, previstos para la reclamación del pago de deudas dinerarias de cualquier importe, liquidas, determinadas, vencidas y exigibles, cuando dichas deudas se acrediten en determinados documentos, incluyendo las certificaciones de impago de cantidades debidas en concepto de gastos comunes de comunidades de propietarios de inmuebles urbanos."
+        },
+        {
+          "sheet": "Definiciones y conceptos",
+          "text": "En las localidades donde existen servicios comunes con funciones de actos de comunicación y ejecución, estos reciben de los Juzgados de Primera Instancia y Juzgados de Primera Instancia e Instrucción el encargo de practicar los lanzamientos. Al no existir este tipo de servicios en todos los partidos judiciales, el dato que se obtiene de los mismos tiene interés para seguir la evolución histórica pero no para conocer el volumen total de lanzamientos. El dato recogido en los juzgados de primera instancia y de primera instancia e instrucción (disponible desde el 1T de 2013) si debe ser exhaustivo, pero no ofrece una evolución anterior al primer trimestre de 2013 (cuando se incluyó por primera vez en los boletines estadísticos). Se dispone de los lanzamientos practicados, y desglosado según se deriven de ejecuciones hipotecarias, de procedimientos de la Ley de arrendamientos Urbanos (principalmente corresponderán a alquileres impagados) o a otras causas (laudos arbitrales, procesos de familia, etc.). EN NINGUN CASO DEBE SUMARSE EL NUMERO DE LOS PRACTICADOS POR LOS JUZGADOS DE PRIMERA INSTANCIA CON EL DE LOS PRACTICADOS EN LOS SERVICIOS COMUNES."
+        },
+        {
+          "sheet": "Definiciones y conceptos",
+          "text": "Son procedimientos tramitados por los Juzgados de Primera Instancia, que permiten, en los supuestos de ocupación ilegal de viviendas, a la persona física, que sea propietaria o poseedora legítima por otro título, a las entidades sin ánimo de lucro con derecho a poseerla y las entidades públicas propietarias o poseedoras legítimas de vivienda social, pedir la inmediata recuperación de la plena posesión de una vivienda o parte de ella, siempre que se hayan visto privados de ella sin su consentimiento."
+        }
+      ]
+    },
+    "series_tsj_2T2026.xlsx": {
+      "sheets": [
+        "Introducción",
+        "Definiciones y conceptos",
+        "Concursos persona juridica TSJ",
+        "Concursos pers.nat empresa TSJ",
+        "Concursos pers.nat no empre TSJ",
+        "Total concursos TSJ",
+        "Concursos declarados TSJ",
+        "Con. declarados concluidos TSJ",
+        "Concursos Convenio TSJ",
+        "Concursos Liquidación TSJ",
+        "E.R.E's TSJ",
+        "Consecutivos tramite TSJ",
+        "Consecutivos declarados TSJ",
+        "Consecutivos declar conclu  TSJ",
+        "Concursos sin masa",
+        "PEM TSJ personas jurídicas TSJ",
+        "PEM TSJ personas naturales",
+        "Total PEM TSJ",
+        "PEM aperturados TSJ",
+        "PEM de continuación TSJ",
+        "PEM de liquidación TSJ",
+        "Despidos presentados TSJ",
+        "Recl. cantidad TSJ",
+        "Ej. Hipot. presentados TSJ ",
+        "Monitorios presentados TSJ  ",
+        "Lanzamientos SC recibidos TSJ",
+        "Lanzamientos con Cump ptivo TSJ",
+        "Lanzamientos practic. total TSJ",
+        "Lanzamientos E.hipotecaria TSJ",
+        "Lanzamientos L.A.U  TSJ",
+        "Lanzamientos. Otros TSJ",
+        "Ver. pos.ocupas"
+      ],
+      "note_sheets": {},
+      "keyword_cells": [
+        {
+          "sheet": "Definiciones y conceptos",
+          "text": "Procedimientos ejecutivos tramitados en los Juzgados de Primera Instancia Instrucción que permiten exigir el pago de las deudas garantizadas por prenda o hipoteca al acreedor con escritura de hipoteca a su favor, debidamente inscrita en el Registro de la Propiedad."
+        },
+        {
+          "sheet": "Definiciones y conceptos",
+          "text": "Procedimientos especiales, tramitados en los Juzgados de Primera Instancia y Juzgados de Primera Instancia e Instrucción, previstos para la reclamación del pago de deudas dinerarias de cualquier importe, liquidas, determinadas, vencidas y exigibles, cuando dichas deudas se acrediten en determinados documentos, incluyendo las certificaciones de impago de cantidades debidas en concepto de gastos comunes de comunidades de propietarios de inmuebles urbanos."
+        },
+        {
+          "sheet": "Definiciones y conceptos",
+          "text": "En las localidades donde existen servicios comunes con funciones de actos de comunicación y ejecución, estos reciben de los Juzgados de Primera Instancia y Juzgados de Primera Instancia e Instrucción el encargo de practicar los lanzamientos. Al no existir este tipo de servicios en todos los partidos judiciales, el dato que se obtiene de los mismos tiene interés para seguir la evolución histórica pero no para conocer el volumen total de lanzamientos. El dato recogido en los juzgados de primera instancia y de primera instancia e instrucción (disponible desde el 1T de 2013) si debe ser exhaustivo, pero no ofrece una evolución anterior al primer trimestre de 2013 (cuando se incluyó por primera vez en los boletines estadísticos). Se dispone de los lanzamientos practicados, y desglosado según se deriven de ejecuciones hipotecarias, de procedimientos de la Ley de arrendamientos Urbanos (principalmente corresponderán a alquileres impagados) o a otras causas (laudos arbitrales, procesos de familia, etc.). EN NINGUN CASO DEBE SUMARSE EL NUMERO DE LOS PRACTICADOS POR LOS JUZGADOS DE PRIMERA INSTANCIA CON EL DE LOS PRACTICADOS EN LOS SERVICIOS COMUNES."
+        },
+        {
+          "sheet": "Definiciones y conceptos",
+          "text": "Son procedimientos tramitados por los Juzgados de Primera Instancia, que permiten, en los supuestos de ocupación ilegal de viviendas, a la persona física, que sea propietaria o poseedora legítima por otro título, a las entidades sin ánimo de lucro con derecho a poseerla y las entidades públicas propietarias o poseedoras legítimas de vivienda social, pedir la inmediata recuperación de la plena posesión de una vivienda o parte de ella, siempre que se hayan visto privados de ella sin su consentimiento."
+        },
+        {
+          "sheet": "Concursos pers.nat no empre TSJ",
+          "text": "atribuye la competencia de los concursos de persona natural que no sean empresarios a los juzgados de primera instancia"
+        },
+        {
+          "sheet": "PEM TSJ personas naturales",
+          "text": "atribuye la competencia de los concursos de persona natural que no sean empresarios a los juzgados de primera instancia"
+        }
+      ]
+    },
+    "release_2026T2.xlsx": {
+      "sheets": [
+        "Introducción",
+        "Resumen",
+        "Definiciones y conceptos",
+        "Concursos TSJ pers. jurid. ",
+        "Concursos TSJ pers. nat.empres",
+        "Concursos TSJ pers. nat.no emp ",
+        "Total concursos TSJ",
+        "Concursos declarados TSJ",
+        "Concursos Convenio TSJ",
+        "Concursos Liquidación TSJ",
+        "E.R.E's TSJ",
+        "Concurs.sin masa declarados TSJ",
+        "PEM TSJ persona jurídica",
+        "PEM TSJ  persona natural",
+        "PEM presentados TSJ total",
+        "PEM aperturados TSJ",
+        "PEM de continuación TSJ",
+        "PEM de liquidación TSJ",
+        "Despidos presentados TSJ",
+        "Recl. cantidad TSJ",
+        "Ej. Hipot. presentados TSJ ",
+        "Monitorios presentados TSJ  ",
+        "Lanzamientos SC recibidos TSJ",
+        "Lanzamientos con Cump ptivo TSJ",
+        "Lanzamientos practic. total TSJ",
+        "Lanzamientos E.hipotecaria TSJ",
+        "Lanzamientos L.A.U  TSJ",
+        "Lanzamientos. Otros TSJ",
+        "Verb. pos. ocupas",
+        "Anexo suspensión lanzamientos",
+        "Provincias",
+        "Nota falta datos"
+      ],
+      "note_sheets": {
+        "Nota falta datos": [
+          "Partidos judiciales con falta de información a fecha de cierre del informe ( 14/10/2026)",
+          "Estella-Lizarra"
+        ]
+      },
+      "keyword_cells": [
+        {
+          "sheet": "Definiciones y conceptos",
+          "text": "Procedimientos ejecutivos tramitados en los Juzgados de Primera Instancia Instrucción que permiten exigir el pago de las deudas garantizadas por prenda o hipoteca al acreedor con escritura de hipoteca a su favor, debidamente inscrita en el Registro de la Propiedad."
+        },
+        {
+          "sheet": "Definiciones y conceptos",
+          "text": "Procedimientos especiales, tramitados en los Juzgados de Primera Instancia y Juzgados de Primera Instancia e Instrucción, previstos para la reclamación del pago de deudas dinerarias de cualquier importe, liquidas, determinadas, vencidas y exigibles, cuando dichas deudas se acrediten en determinados documentos, incluyendo las certificaciones de impago de cantidades debidas en concepto de gastos comunes de comunidades de propietarios de inmuebles urbanos."
+        },
+        {
+          "sheet": "Definiciones y conceptos",
+          "text": "En las localidades donde existen servicios comunes con funciones de actos de comunicación y ejecución, estos reciben de los Juzgados de Primera Instancia y Juzgados de Primera Instancia e Instrucción el encargo de practicar los lanzamientos. Al no existir este tipo de servicios en todos los partidos judiciales, el dato que se obtiene de los mismos tiene interés para seguir la evolución histórica pero no para conocer el volumen total de lanzamientos. El dato recogido en los juzgados de primera instancia y de primera instancia e instrucción (disponible desde el 1T de 2013) si debe ser exhaustivo, pero no ofrece una evolución anterior al primer trimestre de 2013 (cuando se incluyó por primera vez en los boletines estadísticos). Se dispone de los lanzamientos practicados, y desglosado según se deriven de ejecuciones hipotecarias, de procedimientos de la Ley de arrendamientos Urbanos (principalmente corresponderán a alquileres impagados) o a otras causas (laudos arbitrales, procesos de familia, etc.). EN NINGUN CASO DEBE SUMARSE EL NUMERO DE LOS PRACTICADOS POR LOS JUZGADOS DE PRIMERA INSTANCIA CON EL DE LOS PRACTICADOS EN LOS SERVICIOS COMUNES."
+        },
+        {
+          "sheet": "Definiciones y conceptos",
+          "text": "Son procedimientos tramitados por los Juzgados de Primera Instancia, que permiten, en los supuestos de ocupación ilegal de viviendas, a la persona física, que sea propietaria o poseedora legítima por otro título, a las entidades sin ánimo de lucro con derecho a poseerla y las entidades públicas propietarias o poseedoras legítimas de vivienda social, pedir la inmediata recuperación de la plena posesión de una vivienda o parte de ella, siempre que se hayan visto privados de ella sin su consentimiento."
+        }
+      ]
+    }
+  },
+  "files": {
+    "published_utc": "2026-10-16T07:30:39+00:00",
+    "published_source": "earliest HTTP Last-Modified of the files",
+    "fetched_utc": "2026-10-19T17:40:35+00:00",
+    "files": {
+      "series_provincias_2T2026.xlsx": {
+        "source": "https://www.poderjudicial.es/stfls/ESTADISTICA/FICHEROS/Crisis/Series - Efecto de la crisis en los organos judiciales por provincias 2T-2026.xlsx",
+        "last_modified_utc": "2026-10-16T07:30:39+00:00",
+        "bytes": 2055265,
+        "sha256": "5f3b4ebb9082ad215dd89a7a65dbac2097d99a5c1884591e3a1fe1a6c8bc1595"
+      },
+      "series_tsj_2T2026.xlsx": {
+        "source": "https://www.poderjudicial.es/stfls/ESTADISTICA/FICHEROS/Crisis/Series - Efecto de la crisis en los organos judiciales por TSJ 2T-2026.xlsx",
+        "last_modified_utc": "2026-10-16T07:30:39+00:00",
+        "bytes": 982393,
+        "sha256": "4fe82e565f993978e6249db97dd1c4bc9ec588f1d33418e6532e16af38a92e4f"
+      },
+      "release_2026T2.xlsx": {
+        "source": "https://www.poderjudicial.es/stfls/ESTADISTICA/FICHEROS/Crisis/Datos sobre el efecto de la crisis en los organos judiciales 2T-2026- con Microempresas.xlsx",
+        "last_modified_utc": "2026-10-16T07:30:39+00:00",
+        "bytes": 632392,
+        "sha256": "ed7ead2da63efa17bf41cae3855a0c9e2a2d39cdd2f1516e74b5ae7d46e14b4c"
+      }
+    },
+    "optional_missing": []
+  },
+  "fetched_within_7_days": true
+}

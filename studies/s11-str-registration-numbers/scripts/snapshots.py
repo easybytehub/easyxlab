@@ -1,5 +1,6 @@
 """Inside Airbnb snapshots used by S11 (the last scrape before and the first after 20 May 2026).
-Dates are Inside Airbnb's publishDate, which is also the folder name on data.insideairbnb.com."""
+Dates are Inside Airbnb's publishDate, the day each scrape began (some rows were read later: data/reading_dates.csv),
+which is also the folder name on data.insideairbnb.com."""
 ROOT = "https://data.insideairbnb.com/"
 SNAPSHOTS = [
     # area key, Inside Airbnb path, before (March 2026), after (June 2026)

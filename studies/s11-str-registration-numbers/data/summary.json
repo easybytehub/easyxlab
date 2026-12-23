@@ -23,14 +23,14 @@
    "not_found_frozen_rule_ci95": "12.4–14.2",
    "wrong_form_R1_eligible": 556,
    "wrong_form_R1": 157,
-   "wrong_form_R1_expected_by_chance": 5.7,
+   "wrong_form_R1_expected_by_chance": 5.743,
    "wrong_form_R2_eligible": 558,
    "wrong_form_R2": 0,
    "wrong_form_R2_expected_by_chance": 0.0,
    "wrong_form_R3_eligible": 0,
    "wrong_form_R3": 0,
    "wrong_form_R3_expected_by_chance": 0.0,
-   "wrong_form_expected_by_chance": 5.7,
+   "wrong_form_expected_by_chance": 5.743,
    "found_any_municipality": 4655,
    "distinct_numbers": 4975,
    "distinct_not_found": 482,
@@ -59,14 +59,14 @@
    "not_found_frozen_rule_ci95": "12.5–14.2",
    "wrong_form_R1_eligible": 645,
    "wrong_form_R1": 168,
-   "wrong_form_R1_expected_by_chance": 6.7,
+   "wrong_form_R1_expected_by_chance": 6.663,
    "wrong_form_R2_eligible": 642,
    "wrong_form_R2": 0,
    "wrong_form_R2_expected_by_chance": 0.0,
    "wrong_form_R3_eligible": 0,
    "wrong_form_R3": 0,
    "wrong_form_R3_expected_by_chance": 0.0,
-   "wrong_form_expected_by_chance": 6.7,
+   "wrong_form_expected_by_chance": 6.663,
    "found_any_municipality": 5270,
    "distinct_numbers": 5670,
    "distinct_not_found": 571,
@@ -95,14 +95,14 @@
    "not_found_frozen_rule_ci95": "5.6–6.5",
    "wrong_form_R1_eligible": 41,
    "wrong_form_R1": 28,
-   "wrong_form_R1_expected_by_chance": 0.4,
+   "wrong_form_R1_expected_by_chance": 0.423,
    "wrong_form_R2_eligible": 563,
    "wrong_form_R2": 143,
-   "wrong_form_R2_expected_by_chance": 7.9,
+   "wrong_form_R2_expected_by_chance": 7.872,
    "wrong_form_R3_eligible": 0,
    "wrong_form_R3": 0,
    "wrong_form_R3_expected_by_chance": 0.0,
-   "wrong_form_expected_by_chance": 8.3,
+   "wrong_form_expected_by_chance": 8.295,
    "found_any_municipality": 9241,
    "distinct_numbers": 9250,
    "distinct_not_found": 392,
@@ -131,14 +131,14 @@
    "not_found_frozen_rule_ci95": "5.8–6.7",
    "wrong_form_R1_eligible": 43,
    "wrong_form_R1": 29,
-   "wrong_form_R1_expected_by_chance": 0.4,
+   "wrong_form_R1_expected_by_chance": 0.444,
    "wrong_form_R2_eligible": 691,
    "wrong_form_R2": 155,
-   "wrong_form_R2_expected_by_chance": 8.8,
+   "wrong_form_R2_expected_by_chance": 8.785,
    "wrong_form_R3_eligible": 0,
    "wrong_form_R3": 0,
    "wrong_form_R3_expected_by_chance": 0.0,
-   "wrong_form_expected_by_chance": 9.2,
+   "wrong_form_expected_by_chance": 9.229,
    "found_any_municipality": 10877,
    "distinct_numbers": 10842,
    "distinct_not_found": 502,
@@ -245,8 +245,8 @@
    "wrong_form_R2_expected_by_chance": 0.0,
    "wrong_form_R3_eligible": 162,
    "wrong_form_R3": 147,
-   "wrong_form_R3_expected_by_chance": 20.8,
-   "wrong_form_expected_by_chance": 20.8,
+   "wrong_form_R3_expected_by_chance": 20.849,
+   "wrong_form_expected_by_chance": 20.849,
    "found_any_municipality": 4669,
    "distinct_numbers": 4496,
    "distinct_not_found": 191,
@@ -281,8 +281,8 @@
    "wrong_form_R2_expected_by_chance": 0.0,
    "wrong_form_R3_eligible": 222,
    "wrong_form_R3": 205,
-   "wrong_form_R3_expected_by_chance": 28.6,
-   "wrong_form_expected_by_chance": 28.6,
+   "wrong_form_R3_expected_by_chance": 28.571,
+   "wrong_form_expected_by_chance": 28.571,
    "found_any_municipality": 5207,
    "distinct_numbers": 4939,
    "distinct_not_found": 196,
@@ -1795,7 +1795,7 @@
    "min_nights_le4_pct": 14.1,
    "min_nights_le4_ci95": "7.6–24.6",
    "min_nights_le31": 52,
-   "min_nights_le31_pct": 81.2,
+   "min_nights_le31_pct": 81.3,
    "reviews_ltm_ge12": 3,
    "reviews_ltm_ge12_pct": 4.7,
    "median_reviews_ltm": 2.0,
@@ -1911,7 +1911,7 @@
    "category": "exempt",
    "n": 144,
    "min_nights_le4": 9,
-   "min_nights_le4_pct": 6.2,
+   "min_nights_le4_pct": 6.3,
    "min_nights_le4_ci95": "3.3–11.5",
    "min_nights_le31": 93,
    "min_nights_le31_pct": 64.6,
@@ -3415,21 +3415,21 @@
    },
    "valencia 2026-03-28": {
     "listings": 2567,
-    "in_range_chance_match_pct": 1.1,
+    "in_range_chance_match_pct": 9.6,
     "full_format_chance_match_pct": 0.1,
     "not_found": 218,
-    "not_found_above_highest_registry_number": 13,
+    "not_found_above_highest_registry_number": 51,
     "not_found_frozen_rule": 218,
-    "not_found_frozen_rule_above_highest_registry_number": 13
+    "not_found_frozen_rule_above_highest_registry_number": 51
    },
    "valencia 2026-06-26": {
     "listings": 3117,
-    "in_range_chance_match_pct": 1.1,
+    "in_range_chance_match_pct": 9.6,
     "full_format_chance_match_pct": 0.1,
     "not_found": 294,
-    "not_found_above_highest_registry_number": 16,
+    "not_found_above_highest_registry_number": 71,
     "not_found_frozen_rule": 294,
-    "not_found_frozen_rule_above_highest_registry_number": 16
+    "not_found_frozen_rule_above_highest_registry_number": 71
    },
    "malaga 2026-03-31": {
     "listings": 5041,
@@ -3582,7 +3582,7 @@
   "wrong_form_R1": 185,
   "wrong_form_R2": 143,
   "wrong_form_R3": 147,
-  "wrong_form_expected_by_chance": 34.8,
+  "wrong_form_expected_by_chance": 34.887,
   "not_found_ci95": [
    6.1,
    6.7
@@ -3608,7 +3608,7 @@
    6.09124290855555,
    6.6717071410621305
   ],
-  "wrong_form_expected_by_chance_full": 34.800000000000004
+  "wrong_form_expected_by_chance_full": 34.88783673945772
  },
  "h1_pooled_after": {
   "shown": 31222,
@@ -3620,7 +3620,7 @@
   "wrong_form_R1": 197,
   "wrong_form_R2": 155,
   "wrong_form_R3": 205,
-  "wrong_form_expected_by_chance": 44.5,
+  "wrong_form_expected_by_chance": 44.463,
   "not_found_ci95": [
    6.3,
    6.9
@@ -3646,7 +3646,7 @@
    6.346695078049273,
    6.898237285919421
   ],
-  "wrong_form_expected_by_chance_full": 44.5
+  "wrong_form_expected_by_chance_full": 44.46333666271029
  },
  "spain_before": {
   "areas": "barcelona girona valencia malaga sevilla madrid",
@@ -3716,6 +3716,14 @@
   "regional_exempt_seasonal": 9601
  },
  "listings_total": 227224,
+ "wrong_form_R2_after": {
+  "matched": 155,
+  "HUTB_shown_HUTG_registered": 152
+ },
+ "matching_coverage": {
+  "well_formed_usable_series": 84929,
+  "with_match_outcome": 84929
+ },
  "listings_total_active": 133505,
  "barcelona_after": {
   "snapshot": "2026-06-24",
@@ -3729,9 +3737,12 @@
  },
  "snapshots": {
   "before_max_ymd": 20260331,
-  "after_min_ymd": 20260620,
+  "spain_after_min_ymd": 20260620,
+  "all_after_min_ymd": 20260614,
   "after_month": "June 2026",
-  "after_max_ymd": 20260630
+  "after_max_ymd": 20260630,
+  "before_last_read_ymd": 20260407,
+  "after_last_read_ymd": 20260703
  },
  "dates": {
   "reg_2024_1028_applies": "20 May 2026",
@@ -3746,11 +3757,11 @@
   ],
   "rd_1312_2024_effect": "1 July 2025",
   "nyc_registry_file": "25 June 2025",
-  "registry_copy_ymd": {
+  "registry_rows_updated_ymd": {
    "rtc": 20260731,
    "gva": 20261003,
    "rta": 20261003
   },
-  "registry_copy_min_ymd": 20260731
+  "registry_rows_updated_min_ymd": 20260731
  }
 }

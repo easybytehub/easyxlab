@@ -14,7 +14,7 @@ Variants (all restricted to the AOIs in the province of Valencia; see s19lib.NON
   earlier_versions  as 'all' with version 1 of the two products re-issued with changes to the
                  delineation or map (AOI03 GRA, AOI02 DEL), where version 1 is still downloadable
   gva_footprint  the Generalitat Valenciana's 'Huella inundación' (ICV), an independent footprint
-                 (CC BY-NC-ND 4.0: used for a sensitivity count only, never redistributed)
+                 (CC BY-NC-ND 4.0: used for counts only, one of the two extents of the headline range; never redistributed)
 Buffered versions of 'all' (+/-10 m, +/-25 m) are built for the edge sensitivity.
 """
 import glob

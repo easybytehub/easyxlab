@@ -43,7 +43,7 @@ def wilson(k, n, z=1.96):
 
 
 def pct(k, n):
-    return round(100 * k / n, 1) if n >= 10 else None
+    return (2000 * k + n) // (2 * n) / 10 if n >= 10 else None  # round half up, in integers
 
 
 def row_share(k, n):
@@ -87,7 +87,7 @@ def load_registries():
     meta = {}
     for r in csv.DictReader(open("data/raw/registries/rtc_min.csv", encoding="utf-8")):
         reg["catalonia"][r["number"].strip().upper()] = {"muni": norm_muni(r["municipality"]), "type": r["type"],
-                                                        "control": r["extra"], "prov": r["province"]}
+                                                        "muni_raw": norm_muni_raw(r["municipality"]), "control": r["extra"], "prov": r["province"]}
     for r in csv.DictReader(open("data/raw/registries/gva_min.csv", encoding="utf-8")):
         reg["valencia"][r["number"].strip().upper()] = {"muni": norm_muni(r["municipality"]), "type": "VUT",
                                                        "date": r["date"]}
@@ -132,6 +132,24 @@ def load_registries():
 #       city, so a match would carry almost no evidence.
 WF_AREAS = {"R1": {"barcelona", "girona"}, "R2": {"barcelona", "girona"}, "R3": {"malaga"}}
 HUT_PREFIXES = ("HUTB", "HUTG", "HUTT", "HUTL", "HUTCC", "HUTTE", "HUTVA")
+
+
+def series_of(region, key):
+    """Series and number of a registry key, for the in-range chance match (§6 of METHOD)."""
+    if region == "catalonia":
+        return key.split("-")[0], int(key.split("-")[1])
+    if region == "valencia":  # the GVA numbers each province on its own (-V, -A, -CS): 2026-10-15
+        return "CV-VUT-" + key.split("-")[-1], int(key[6:13])
+    if region == "andalucia":
+        t, pp, n = key.split("/")
+        return f"{t}/{pp}", int(n)
+    return "OSE", int(key[-7:])
+
+
+# National number as written in the licence field; hosts also type it in lower case (2026-10-15)
+NATIONAL_RE = re.compile(r"ES(?:FC|HF)(?:TU|NT)[0-9A-Za-z/\-]*", re.I)
+# Catalan number at the end of a national TU number: "HUT<prov>-" + 7 digits or 6 digits and a suffix
+EMBEDDED_HUT_RE = re.compile(r"ES(?:FC|HF)TU[0-9A-Za-z/\-]*?(HUT[A-Z]{1,2})-?(\d{7}|\d{6}-\d{1,3})(?:<|$)", re.I)
 
 
 class WrongForm:
@@ -272,8 +290,19 @@ def main():
                                 population=pop, category=cat, **row_share(c.get(cat, 0), len(rs))))
     write_csv(f"{D}/categories.csv", out)
 
+    # ---------------- reading_dates.csv: listings by the day each was read (last_scraped)
+    reading = []
+    for (area, d), rows in rows_all.items():
+        for day in sorted({r["last_scraped"] for r in rows}):
+            rs = [r for r in rows if r["last_scraped"] == day]
+            act = [r for r in rs if r["active"] == "1"]
+            reading.append(dict(area=area, snapshot=d, period=snap_label[(area, d)], last_scraped=day, listings=len(rs), active=len(act),
+                                h1_listings="" if area in ("madrid", "nyc") else
+                                sum(r["reg_status"] == "ok" and r["reg_open"] == "1" and r["reg_tourist"] == "1" for r in act)))
+    write_csv(f"{D}/reading_dates.csv", reading)
+
     # ---------------- h1: tourist-dwelling numbers vs registry (Spain), and all open series
-    h1, h1s = [], []
+    h1, h1s, wf_exp_full = [], [], {}
     for (area, d), rows in rows_all.items():
         if area in ("madrid", "nyc"):
             continue
@@ -300,8 +329,11 @@ def main():
         for rule in ("R1", "R2", "R3"):
             rec[f"wrong_form_{rule}_eligible"] = elig.get(rule, 0)
             rec[f"wrong_form_{rule}"] = wfr.get(rule, 0)
-            rec[f"wrong_form_{rule}_expected_by_chance"] = round(exp.get(rule, 0.0), 1)
-        rec["wrong_form_expected_by_chance"] = round(sum(exp.values()), 1)
+            # three decimals, so that sums of these columns round as the unrounded sums do
+            # (one decimal gave 6.7 + 9.2 + 28.6 = 44.5 for an unrounded 44.46; relectura 2026-10-15)
+            rec[f"wrong_form_{rule}_expected_by_chance"] = round(exp.get(rule, 0.0), 3)
+        rec["wrong_form_expected_by_chance"] = round(sum(exp.values()), 3)
+        wf_exp_full[(area, d)] = sum(exp.values())
         found_any = c.get("in_registry", 0) + c.get("in_registry_other_municipality", 0)
         rec["found_any_municipality"] = found_any
         dn = {r["reg_key"] for r in td}
@@ -426,15 +458,6 @@ def main():
     # number BELOW THE REGISTRY'S HIGHEST NUMBER would be "found" there; averaged over listings.
     # For comparison, the same share over the whole range the format allows (all 6-digit HUT
     # numbers, 7-digit CV-VUT and OSE numbers, 5-digit VUT numbers or the series maximum if higher).
-    def series_of(region, key):
-        if region == "catalonia":
-            return key.split("-")[0], int(key.split("-")[1])
-        if region == "valencia":
-            return "CV-VUT", int(key[6:13])
-        if region == "andalucia":
-            t, pp, n = key.split("/")
-            return f"{t}/{pp}", int(n)
-        return "OSE", int(key[-7:])
     FORMAT_MAX = {"catalonia": 999999, "valencia": 9999999, "andalucia": 99999, "nyc": 9999999}
     dens = defaultdict(Counter); top = Counter()
     for region in ("catalonia", "valencia", "andalucia", "nyc"):
@@ -493,27 +516,35 @@ def main():
     diag["valencia_format_vs_found"] = {f"{k[0]} {k[1]} found={k[2]}": v for k, v in sorted(vm.items())}
     diag["andalucia_series_vs_found"] = {f"{k[0]} {k[1]} {k[2]} found={k[3]}": v for k, v in sorted(am.items())}
     # duplicates among active listings
+    # (every series, hotels and hostels included; the tourist_ columns: tourist-dwelling numbers alone)
     dup = []
     for (area, d), rows in rows_all.items():
         act = [r for r in rows if r["active"] == "1" and r["reg_status"] == "ok"]
-        by = defaultdict(list)
-        for r in act:
-            by[r["reg_key"]].append(r)
-        multi = {k: v for k, v in by.items() if len(v) > 1}
-        multihost = {k: v for k, v in multi.items() if len({r["host_id"] for r in v}) > 1}
-        dup.append(dict(area=area, snapshot=d, period=snap_label[(area, d)], active_with_number=len(act),
-                        distinct_numbers=len(by), numbers_on_2plus_listings=len(multi),
-                        listings_sharing_a_number=sum(len(v) for v in multi.values()),
-                        numbers_on_2plus_hosts=len(multihost),
-                        listings_sharing_across_hosts=sum(len(v) for v in multihost.values())))
+        rec = dict(area=area, snapshot=d, period=snap_label[(area, d)])
+        for prefix, rs in (("", act), ("tourist_", [r for r in act if r["reg_tourist"] == "1"])):
+            by = defaultdict(list)
+            for r in rs:
+                by[r["reg_key"]].append(r)
+            multi = {k: v for k, v in by.items() if len(v) > 1}
+            multihost = {k: v for k, v in multi.items() if len({r["host_id"] for r in v}) > 1}
+            rec.update({prefix + "active_with_number": len(rs),
+                        prefix + "distinct_numbers": len(by), prefix + "numbers_on_2plus_listings": len(multi),
+                        prefix + "listings_sharing_a_number": sum(len(v) for v in multi.values()),
+                        prefix + "numbers_on_2plus_hosts": len(multihost),
+                        prefix + "listings_sharing_across_hosts": sum(len(v) for v in multihost.values())})
+        dup.append(rec)
     write_csv(f"{D}/duplicates.csv", dup)
-    # evidence for deviations 1 and 2 (METHOD.md §9), recomputed on every run
+    # evidence for deviations 1, 2 and 8 (METHOD.md §9), recomputed on every run
     dev = {}
     for (area, d), rows in rows_all.items():
+        if area != "nyc":
+            tu = [r for r in rows if r["active"] == "1" and r["cat"] == "national_tu_only"]
+            dev[f"{area} {d} national_tu_only with an Exempt regional statement"] = [
+                sum(r["reg_status"] == "exempt" for r in tu), len(tu)]
         if area == "girona":
             td = [r for r in rows if r["active"] == "1" and r["reg_status"] == "ok" and r["reg_tourist"] == "1" and r["reg_open"] == "1"]
             other_raw = sum(1 for r in td if r["cat"].startswith("in_registry")
-                            and r["_hit"]["muni"] != norm_muni_raw(r["municipality"]))
+                            and r["_hit"]["muni_raw"] != norm_muni_raw(r["municipality"]))
             dev[f"girona {d} other municipality without aliases"] = [other_raw, len(td)]
         if area in ("malaga", "sevilla"):
             pr = [r for r in rows if r["active"] == "1" and r["reg_status"] == "ok" and r["reg_kind"] in AND_PARTIAL]
@@ -574,8 +605,8 @@ def main():
         for r in rows:
             if r["active"] == "1" and r["nat_kind"] in ("national-TU", "national-NT"):
                 raw = r["license_raw"]
-                m = re.search(r"(ES(?:FC|HF)(?:TU|NT)[0-9A-Za-z/\-]+)", raw)
-                tail = m.group(1)[6:] if m else ""
+                m = NATIONAL_RE.search(raw)
+                tail = m.group(0)[6:] if m else ""
                 lt[(r["nat_kind"], "letters after prefix" if re.search(r"[A-Za-z]", tail) else "digits only")] += 1
     diag["national_number_tail"] = {f"{k[0]} {k[1]}": v for k, v in sorted(lt.items())}
 
@@ -589,10 +620,10 @@ def main():
             if not (r["active"] == "1" and r["nat_kind"] == "national-TU" and r["reg_status"] == "ok"
                     and r["reg_tourist"] == "1"):
                 continue
-            m = re.search(r"ES(?:FC|HF)TU[0-9A-Za-z/\-]*?(HUT[A-Z]{1,2})-?(\d{7}|\d{6}-\d{1,3})(?:<|$)", r["license_raw"])
+            m = EMBEDDED_HUT_RE.search(r["license_raw"])
             if not m:
                 continue
-            k = f"{m.group(1)}-{int(m.group(2)[:6]):06d}"
+            k = f"{m.group(1).upper()}-{int(m.group(2)[:6]):06d}"
             group = {"in_registry": "found", "registered_wrong_form": "wrong form", "not_found": "not found"}.get(r["cat"], "other")
             if k == r["reg_key"]:
                 rel = "embeds the number shown"
@@ -608,9 +639,19 @@ def main():
         for r in rows:
             if r["active"] == "1" and r.get("_hit", {}).get("rule") == "R3":
                 digits = r["reg_key"].split("/")[-1]
-                m = re.search(r"ES(?:FC|HF)(?:TU|NT)[0-9A-Za-z/\-]*", r["license_raw"])
+                m = NATIONAL_RE.search(r["license_raw"])
                 r3[(area, d, "national number ends with the same six digits" if m and re.search(r"\D" + digits + "$", m.group(0)) else "other")] += 1
     diag["malaga_extra_digit_in_national_number"] = {" | ".join(k): v for k, v in sorted(r3.items())}
+    # R2 cases among H1 listings: the HUT prefix shown and the one under which the same number is
+    # registered in the listing's municipality (relectura 2026-10-15; the first in HUT_PREFIXES order)
+    r2 = Counter()
+    for (area, d), rows in rows_all.items():
+        for r in rows:
+            if r["active"] == "1" and r["reg_tourist"] == "1" and r.get("_hit", {}).get("rule") == "R2":
+                p, n = r["reg_key"].split("-")
+                q = next(q for q in HUT_PREFIXES if q != p and int(n) in wf.cat_muni[(q, norm_muni(r["municipality"]))])
+                r2[(area, d, f"{p} shown, {q} registered")] += 1
+    diag["wrong_form_R2_prefixes"] = {" | ".join(k): v for k, v in sorted(r2.items())}
     json.dump(diag, open(f"{D}/diagnostics.json", "w"), indent=1, ensure_ascii=False)
 
     # ---------------- sources.json (snapshots)
@@ -643,7 +684,7 @@ def main():
                           "not_found", "not_found_frozen_rule", "wrong_form_R1", "wrong_form_R2", "wrong_form_R3"):
                     tot[k] += rec[k]
                 tot["wrong_form_expected_by_chance"] += rec["wrong_form_expected_by_chance"]
-        S[f"h1_pooled_{period}"] = {k: (round(v, 1) if isinstance(v, float) else v) for k, v in tot.items()}
+        S[f"h1_pooled_{period}"] = {k: (round(v, 3) if isinstance(v, float) else v) for k, v in tot.items()}
         for k in ("not_found", "in_registry", "registered_wrong_form", "not_found_frozen_rule", "in_registry_other_municipality"):
             S[f"h1_pooled_{period}"][k + "_ci95"] = wilson(tot[k], tot["shown"])
     # pooled Spain, active listings, before and after: annulled-national-only, any national, exempt statements
@@ -658,14 +699,27 @@ def main():
             "five_areas_active": len(act5),
             "five_areas_national_tu_only": row_share(sum(r["cat"] == "national_tu_only" for r in act5), len(act5))}
     S["listings_total"] = sum(len(v) for v in rows_all.values())
+    r2a = {k: v for k, v in r2.items() if snap_label[(k[0], k[1])] == "after"}
+    S["wrong_form_R2_after"] = {"matched": sum(r2a.values()),
+                                "HUTB_shown_HUTG_registered": sum(v for k, v in r2a.items()
+                                                                  if k[2] == "HUTB shown, HUTG registered")}
+    # «we matched every well-formed number of a series with a usable open registry» (relectura
+    # 2026-10-15): such numbers, read from the extract's flags, against those that classify() gave
+    # a match outcome; all listings, both snapshots, every area
+    usable = [r for rows in rows_all.values() for r in rows if r["reg_status"] == "ok" and r["reg_open"] == "1"
+              and not (r["region"] == "andalucia" and r["reg_kind"] in AND_PARTIAL)]
+    S["matching_coverage"] = {"well_formed_usable_series": len(usable),
+                              "with_match_outcome": sum(r["cat"] in ("in_registry", "in_registry_other_municipality",
+                                                                     "registered_wrong_form", "not_found",
+                                                                     "after_registry_date") for r in usable)}
     S["listings_total_active"] = sum(sum(r["active"] == "1" for r in v) for v in rows_all.values())
     # ---------------- figures the abstract quotes (added 2026-10-05; full precision)
     for period in ("before", "after"):
         P = S[f"h1_pooled_{period}"]
         P["not_found_share"] = P["not_found"] / P["shown"]
         P["not_found_ci95_full"] = list(wilson_full(P["not_found"], P["shown"]))
-        P["wrong_form_expected_by_chance_full"] = sum(rec["wrong_form_expected_by_chance"] for rec in h1
-                                                      if rec["period"] == period)
+        P["wrong_form_expected_by_chance_full"] = sum(v for (a, d), v in wf_exp_full.items()
+                                                      if snap_label[(a, d)] == period)
     S["spain_after"]["regional_exempt_seasonal"] = sum(int(r["n"]) for r in ex if r["period"] == "after"
                                                        and r["field"] == "regional" and r["reason"] == "seasonal rental")
     bcn_after = next(f"{a} {d}" for a, d in snap_label if a == "barcelona" and snap_label[(a, d)] == "after")
@@ -674,23 +728,31 @@ def main():
     pa = [v for v in pair.values() if "h1_not_found_before" in v]
     S["paired_not_found"] = {"areas": len(pa), "before": sum(v["h1_not_found_before"] for v in pa),
                              "same_number_still_not_found_after": sum(v["same_number_still_not_found_after"] for v in pa)}
+    # before_max and after_max over all seven areas; the earliest June snapshot is New York's
+    # (all_after_min) and, in Spain, Madrid's (spain_after_min)
     spain = [(a, d) for a, d in snap_label if a != "nyc"]
-    before_max = max(d for a, d in spain if snap_label[(a, d)] == "before")
-    after_min = min(d for a, d in spain if snap_label[(a, d)] == "after")
-    after_max = max(d for a, d in spain if snap_label[(a, d)] == "after")
+    ymd = lambda d: int(d.replace("-", ""))
+    before_max = max(d for a, d in snap_label if snap_label[(a, d)] == "before")
+    all_after_min = min(d for a, d in snap_label if snap_label[(a, d)] == "after")
+    spain_after_min = min(d for a, d in spain if snap_label[(a, d)] == "after")
+    after_max = max(d for a, d in snap_label if snap_label[(a, d)] == "after")
     after_month = {d[:7] for a, d in spain if snap_label[(a, d)] == "after" and a != "madrid"}
     assert after_month == {"2026-06"}, after_month
-    S["snapshots"] = {"before_max_ymd": int(before_max.replace("-", "")), "after_min_ymd": int(after_min.replace("-", "")),
-                      "after_month": "June 2026", "after_max_ymd": int(after_max.replace("-", ""))}
+    S["snapshots"] = {"before_max_ymd": ymd(before_max), "spain_after_min_ymd": ymd(spain_after_min),
+                      "all_after_min_ymd": ymd(all_after_min), "after_month": "June 2026",
+                      "after_max_ymd": ymd(after_max),
+                      "before_last_read_ymd": ymd(max(r["last_scraped"] for r in reading if r["period"] == "before")),
+                      "after_last_read_ymd": ymd(max(r["last_scraped"] for r in reading if r["period"] == "after"))}
     # legal dates (paper §2) and the New York registry file (data/sources_registries.json, «as of June 25, 2025»)
     S["dates"] = {"reg_2024_1028_applies": "20 May 2026", "reg_2024_1028_applies_day": "20 May",
                   "reg_2024_1028_applies_ymd": 20260520, "reg_2024_1028": "2024/1028",
                   "ts_judgments_months": "May and June 2026", "ts_judgments": ["19 May", "21 May", "1 June 2026"],
                   "rd_1312_2024_effect": "1 July 2025", "nyc_registry_file": "25 June 2025"}
-    # the date of each Spanish registry copy (data/sources_registries.json): the publisher's
-    # «rows updated» date where it gives one (RTC), else the API's last update (OpenRTA), else the
-    # download (the GVA file is regenerated daily). Added 2026-10-05: «one registry copy serves both
-    # snapshots» is checked against these, not read off the prose.
+    # the date the rows of each Spanish registry copy were last updated (data/sources_registries.json):
+    # the publisher's «rows updated» date where it gives one (RTC), else the API's last update
+    # (OpenRTA), else the download (the GVA file is regenerated daily). All three were downloaded on
+    # 2026-10-03. Added 2026-10-05: «one registry copy serves both snapshots» is checked against
+    # these, not read off the prose; keys renamed from registry_copy_* on 2026-10-19.
     srcs = json.load(open(f"{D}/sources_registries.json"))
     def copy_ymd(m):
         if m.get("rows_updated_utc"):
@@ -700,8 +762,8 @@ def main():
         else:
             t = m["fetched_utc"]
         return int(t[:10].replace("-", ""))
-    S["dates"]["registry_copy_ymd"] = {k: copy_ymd(srcs[k]) for k in ("rtc", "gva", "rta")}
-    S["dates"]["registry_copy_min_ymd"] = min(S["dates"]["registry_copy_ymd"].values())
+    S["dates"]["registry_rows_updated_ymd"] = {k: copy_ymd(srcs[k]) for k in ("rtc", "gva", "rta")}
+    S["dates"]["registry_rows_updated_min_ymd"] = min(S["dates"]["registry_rows_updated_ymd"].values())
     json.dump(S, open(f"{D}/summary.json", "w"), indent=1, ensure_ascii=False)
     print("ok")
 

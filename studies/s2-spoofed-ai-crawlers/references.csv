@@ -25,4 +25,8 @@ doc-commoncrawl,url,https://commoncrawl.org/ccbot,reachable,2026-10-05,Common Cr
 doc-duckduckgo,url,https://duckduckgo.com/duckduckgo-help-pages/results/duckduckbot,reachable,2026-10-05,DuckDuckGo method
 doc-mistral,url,https://docs.mistral.ai/robots/,reachable,2026-10-05,Mistral method
 doc-yandex,url,https://yandex.com/support/webmaster/robot-workings/check-yandex-robots.html,reachable,2026-10-05,Yandex FCrDNS method
-doc-amazon,url,https://developer.amazon.com/amazonbot,reachable,2026-10-05,"Amazon lists (JavaScript-rendered, verdict indeterminate)"
+doc-amazon,url,https://developer.amazon.com/amazonbot,reachable,2026-12-22,"Amazon lists (JSON embedded in web pages on 2026-10-02, plain JSON files by 2026-12-22; not applied by the tool; verdict indeterminate)"
+doc-google-verify,url,https://developers.google.com/search/docs/crawling-indexing/verifying-googlebot,reachable,2026-12-23,Google's manual and list checks; host names of each class of crawler
+doc-google-cloud-ptr,url,https://docs.cloud.google.com/compute/docs/instances/create-ptr-record,reachable,2026-12-23,default reverse-DNS name of Google Cloud machines
+doc-bing-blog,url,https://blogs.bing.com/webmaster/2012/8/How-to-Verify-that-Bingbot-is-Bingbot/,reachable,2026-12-23,Bing's reverse-DNS suffix
+doc-cloudflare-sampling,url,https://developers.cloudflare.com/analytics/graphql-api/sampling/,reachable,2026-12-23,counts of sampled datasets are extrapolated estimates

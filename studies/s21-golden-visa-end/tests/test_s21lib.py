@@ -43,6 +43,15 @@ class Measures(unittest.TestCase):
         self.assertAlmostEqual(L.rel_change(50, 100, 10, 10), -50.0)
         self.assertAlmostEqual(L.rel_change(50, 100, 5, 10), 0.0)
 
+    def test_half_up(self):
+        self.assertEqual(f"{0.0625:.3f}", "0.062")  # the binary rounding the check used to apply
+        self.assertEqual(L.half_up(1 / 16, 3), "0.063")
+        self.assertEqual(L.half_up(-0.0625, 3), "-0.063")
+        self.assertEqual(L.half_up(0.3125, 2), "0.31")
+        self.assertEqual(L.half_up(0.0163, 2, plus=True), "+0.02")
+        self.assertEqual(L.half_up(-0.001, 2), "0.00")
+        self.assertEqual(L.half_up(36, 0), "36")
+
     def test_rank_p(self):
         plac = [1, 2, 3, 4]
         self.assertAlmostEqual(L.rank_p(0, plac, "lower"), 1 / 5)

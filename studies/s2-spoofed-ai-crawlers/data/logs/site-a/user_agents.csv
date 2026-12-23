@@ -2,7 +2,7 @@ site,bot,verdict,user_agent,requests
 site-a,Bingbot,verified,"Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm) Chrome/116.0.1938.76 Safari/537.36",1721
 site-a,ChatGPT-User,verified,"Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot",811
 site-a,ClaudeBot,verified,"Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)",785
-site-a,Googlebot,spoofed,Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html),680
+site-a,Googlebot,spoofed,Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html),679
 site-a,OAI-SearchBot,verified,"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.4; +https://openai.com/searchbot",606
 site-a,Amazonbot,indeterminate,Mozilla/5.0 (compatible; Amazonbot/0.1; +https://developer.amazon.com/support/amazonbot),515
 site-a,ChatGPT-User,spoofed,"Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot",487

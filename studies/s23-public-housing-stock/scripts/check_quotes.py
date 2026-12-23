@@ -50,6 +50,9 @@ def quotes(path):
 
 
 def main():
+    if not os.path.isdir(RAW):  # the public package has no data/raw/
+        print("data/raw/ is absent: quotations not checked (run scripts/run.sh fetch)")
+        sys.exit(0)
     srcs = sources()
     texts = []
     for s in srcs:

@@ -588,10 +588,124 @@
       "lapse1_end": "4 February",
       "final_lapse": "28 February"
     },
+    "suspension_q1_2025": {
+      "quarter": "Q1-2025",
+      "days": 90,
+      "days_in_force": 83
+    },
     "dates": {
       "protocol_registered": "4 October 2026",
       "q2_2026_release": "16 October 2026",
       "pre_filing_negotiation_from": "April 2025"
     }
+  },
+  "q2_2026": {
+    "note": "Added 2026-10-19 by scripts/summarize.py from data/q2_2026.json (scripts/q2.py) and the Q2-2026 province series it hashed: the out-of-sample test of PROTOCOL.md §7 and the figures the text quotes. The keys above this block are unchanged.",
+    "published": "16 October 2026",
+    "published_utc": "2026-10-16T07:30:39+00:00",
+    "fetched": "19 October 2026",
+    "out_of_sample": true,
+    "test": {
+      "b": 0.7134486617496844,
+      "se_hc3": 0.5328130787840369,
+      "df": 38,
+      "n": 41,
+      "p_one_sided": 0.09425933023669233,
+      "p_two_sided": 0.18851866047338467,
+      "p_perm": 0.04889511048895111,
+      "ci95_low": -0.36517502539668845,
+      "ci95_high": 1.792072348896057
+    },
+    "persistent_threshold": 0.6146306264264176,
+    "conditions": {
+      "transient_spec_met": false,
+      "transient_met": false,
+      "persistent_met": false
+    },
+    "classification": "undetermined",
+    "classification_spec": "undetermined",
+    "h1a_verdict": "inconclusive",
+    "rmse": {
+      "pred_dev_transient": 0.417203058891412,
+      "pred_dev_persistent": 0.42148869391907856,
+      "pred_dev_transient_h1a": 0.4414734981154322
+    },
+    "n_scored": 41,
+    "not_scored_n": 9,
+    "revisions": {
+      "national_locked": 4005,
+      "national_q2_release": 4011,
+      "national_rel_change": 0.00149812734082397,
+      "provinces_flagged_n": 0,
+      "watched": {
+        "ASTURIAS": {
+          "locked": 48,
+          "q2_release": 48
+        },
+        "CASTELLON": {
+          "locked": 24,
+          "q2_release": 24
+        },
+        "GIPUZKOA": {
+          "locked": 14,
+          "q2_release": 19
+        }
+      }
+    },
+    "h1a_q2_vintage": {
+      "b": -1.2407882901897687,
+      "se_hc3": 0.8992963486465351,
+      "df": 38,
+      "n": 41,
+      "p_one_sided": 0.08786709364515191,
+      "p_two_sided": 0.17573418729030382,
+      "p_perm": 0.044795520447955206,
+      "ci95_low": -3.061318570017158,
+      "ci95_high": 0.5797419896376206
+    },
+    "national_level": {
+      "P-TOT": {
+        "2025Q1": 7334,
+        "2025Q2": 6960,
+        "2026Q1": 4011,
+        "2026Q2": 4474
+      },
+      "SC-REC": {
+        "2025Q1": 13563,
+        "2025Q2": 13628,
+        "2026Q1": 16167,
+        "2026Q2": 17276
+      },
+      "SC-POS": {
+        "2025Q1": 6598,
+        "2025Q2": 8075,
+        "2026Q1": 7696,
+        "2026Q2": 8972
+      }
+    },
+    "national_yoy_2026Q2": {
+      "P-TOT": -0.357183908045977,
+      "SC-REC": 0.2676841796301732,
+      "SC-POS": 0.11108359133126933
+    },
+    "p_tot_series": {
+      "quarters": 54,
+      "levels": {
+        "2020Q2": 1383,
+        "2025Q3": 4839,
+        "2026Q1": 4011,
+        "2026Q2": 4474
+      },
+      "quarters_below_2026Q2": 2,
+      "lowest_excl_2020Q2_2026Q1_2026Q2": 4839,
+      "lowest_excl_2020Q2_2026Q1_2026Q2_label": "2025Q3"
+    },
+    "no_data_note": {
+      "close": "14 October 2026",
+      "districts": [
+        "Estella-Lizarra"
+      ]
+    },
+    "keyword_cells": 14
   }
 }

@@ -25,7 +25,7 @@ FIELDS = ["host", "country", "wikidata", "crux_rank_bucket", "robots_state", "ro
           "content_usage_lines", "content_usage_unnamed_root", "content_usage_header", "tdmrep_file_state",
           "tdmrep_file_any_reservation", "tdmrep_file_root", "tdmrep_header", "tdmrep_meta", "tdmrep_policy_any",
           "nl_reservation", "nl_prohibition", "noai", "llms_txt", "home_status", "home_final_host", "checked_utc",
-          "content_usage_values", "rescan_d5", "deleted_after_collection"]
+          "content_usage_values", "rescan_d5", "deleted_after_collection", "tdmrep_file_status"]
 
 
 def wilson(k, n, z=1.96):
@@ -38,8 +38,13 @@ def wilson(k, n, z=1.96):
     return [round(100 * (c - h), 1), round(100 * (c + h), 1)]
 
 
+def pct1(k, n):
+    """100k/n to one decimal, half up. round() works on the binary float and gives 9.2 for 74/800 = 9.25%."""
+    return (2000 * k + n) // (2 * n) / 10 if n else None
+
+
 def share(k, n):
-    return dict(k=k, n=n, pct=round(100 * k / n, 1) if n else None, ci95=wilson(k, n))
+    return dict(k=k, n=n, pct=pct1(k, n), ci95=wilson(k, n))
 
 
 def build():
@@ -81,7 +86,8 @@ def build():
             content_usage_values=";".join(rb.get("content_usage") or [])[:120],
             rescan_d5=int(bool(r.get("rescan_d5"))),
             deleted_after_collection={True: "d2"}.get(r["read"].get("deleted_after_collection"),
-                                                      r["read"].get("deleted_after_collection") or "")))
+                                                      r["read"].get("deleted_after_collection") or ""),
+            tdmrep_file_status=tdm.get("status") or ""))
     rows.sort(key=lambda d: (d["country"], d["host"]))
     with open(os.path.join(DATA, "records.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS, lineterminator="\n", extrasaction="ignore")
@@ -110,7 +116,7 @@ def summary():
              robots_states=dict(Counter(r["robots_state"] for r in recs)), fully_read=nf, robots_only=len(part),
              robots_only_deleted=dict(Counter(r["deleted_after_collection"] for r in part if r["deleted_after_collection"])),
              rescanned_d5=sum(I(r, "rescan_d5") for r in recs))
-    # --- headline: fully read sites (exact for that subset)
+    # --- headline: fully read sites (no comment stopped us; some channels were refused, see channel_answers)
     S["full"] = dict(classes={c: share(cf[c], nf) for c in CLASSES},
                      named_any=share(len(named(full)), nf),
                      named_no_agnostic=share(sum(r["class"] != "agnostic_reservation" for r in named(full)), len(named(full))),
@@ -120,7 +126,7 @@ def summary():
     # --- all sites with robots.txt: agnostic & TDMRep are minima, the named-only class a maximum
     S["all"] = dict(classes={c: share(ca[c], n) for c in CLASSES + PARTIAL},
                     agnostic_min=share(agn(ok), n),
-                    named_any=share(len(named(ok)), n),           # exact: robots.txt was read everywhere
+                    named_any=share(len(named(ok)), n),           # a refused robots.txt counts as no block
                     named_no_agnostic_max=share(sum(r["class"] != "agnostic_reservation" for r in named(ok)), len(named(ok))),
                     named_only_max=share(ca["named_bots_only"] + ca["named_bots_robots_only_partial"], n),
                     none_max=share(ca["none_stated"] + ca["none_stated_robots_only_partial"], n),
@@ -134,6 +140,22 @@ def summary():
                             contradictions=sum(I(r, "contradiction") for r in fz))
     S["contradictions_by_rule"] = dict(current_rule=sum(I(r, "contradiction") for r in full), frozen_rule=S["frozen_rule"]["contradictions"])
     S["full_home_not_observed"] = [r["host"] for r in full if not r["home_status"] or not r["home_status"].isdigit()]
+    # "Fully read" = no comment stopped us, not that every channel answered. A 4xx other than 404/410, or a 202 with
+    # a challenge page, says nothing about the file: such a channel counts as "no reservation" without having been seen.
+    unseen = lambda s: s == "202" or (s.startswith("4") and s not in ("404", "410"))  # noqa: E731
+    home200 = [r for r in full if r["home_status"] == "200"]
+    refused = [r for r in full if unseen(r["robots_status"])]
+    S["channel_answers"] = dict(
+        robots_status_all=dict(Counter(r["robots_status"] for r in ok).most_common()),
+        home_status_full=dict(Counter(r["home_status"] or "none" for r in full).most_common()),
+        home_not_200=nf - len(home200),
+        robots_refused_full=len(refused),
+        robots_refused_none_stated=sum(r["class"] == "none_stated" for r in refused),
+        all_three_refused=sum(unseen(r["tdmrep_file_status"]) and unseen(r["home_status"]) for r in refused),
+        tdmrep_file_refused=sum(unseen(r["tdmrep_file_status"]) for r in full),
+        tdmrep_file_states=dict(Counter(r["tdmrep_file_state"] for r in full).most_common()),
+        agnostic_home_200=share(agn(home200), len(home200)),
+        agnostic_robots_not_refused=share(agn(full) - agn(refused), nf - len(refused)))
     S["agnostic_by_channel_full"] = {
         "robots_star_disallow_root": share(sum(I(r, "unnamed_blocked_root") for r in full), nf),
         "tdmrep_any_channel": share(len(tdm(full)), nf),
@@ -188,7 +210,7 @@ def summary():
                    comment_statement=sum(I(r, "nl_reservation") or I(r, "nl_prohibition") for r in okc),
                    contradiction=sum(I(r, "contradiction") for r in fc))
         a = c["agnostic_reservation"]
-        row["agnostic_pct_full"] = round(100 * a / len(fc), 1) if len(fc) >= 30 else ""
+        row["agnostic_pct_full"] = pct1(a, len(fc)) if len(fc) >= 30 else ""
         row["agnostic_ci95_full"] = "-".join(str(x) for x in wilson(a, len(fc))) if len(fc) >= 30 else ""
         countries.append(row)
     with open(os.path.join(DATA, "by_country.csv"), "w", newline="") as f:
@@ -234,7 +256,7 @@ def summary():
                           robots_txt=names("robots_txt"), tdmrep=names("tdmrep"), content_signal=names("content_signal"),
                           content_usage=names("content_usage_aipref"), noai=names("noai_meta"))
     S["providers"]["read_on"] = S["providers"]["read_on"][0] if len(S["providers"]["read_on"]) == 1 else S["providers"]["read_on"]
-    for name in ("independent_audit_v2.json", "independent_audit_v3.json", "request_audit.json", "deviation_d7.json"):
+    for name in ("independent_audit_v2.json", "independent_audit_v3.json", "request_audit.json", "deviation_d7.json", "deviation_d9.json"):
         S[name.split(".")[0]] = {k: v for k, v in json.load(open(os.path.join(DATA, name))).items()
                                  if k not in ("hosts", "evidence", "first_request_not_robots_hosts")}
     v2s, v3s = S["independent_audit_v2"]["sample"], S["independent_audit_v3"]["sample"]
@@ -245,14 +267,17 @@ def summary():
     ra, d7 = S["request_audit"], json.load(open(os.path.join(DATA, "deviation_d7.json")))
     by_dev = {k.split()[0]: v for k, v in ra["breach_requests_by_deviation"].items()}
     S["access"] = dict(d1_requests=by_dev["D1"], d2_requests=by_dev["D2"], d2_sites=S["deviation_d2"]["n_hosts"],
+                       d2_sites_requested=ra["d2_sites_with_requests_beyond_robots"],
+                       robots_only_sites_requested=ra["nl_hosts_with_requests_beyond_robots"],
                        d4_requests=by_dev["D4"], d4_sites=len(json.load(open(os.path.join(DATA, "deviation_d4.json")))["hosts"]),
+                       d9_requests=by_dev["D9"], d9_sites=len(json.load(open(os.path.join(DATA, "deviation_d9.json")))["hosts"]),
                        d7_requests=by_dev["D7"], d7_sites=d7["n_hosts"],
                        d7_sites_mediahuis_notice=sum(v.startswith("is not to be used for the purposes of text and data mining")
                                                      for v in d7["evidence"].values()),
                        breaches_declared=1 + len(by_dev),  # D0 (the scouting pilot, not in the request log) + the logged ones
                        logged_beyond_robots=ra["requests_beyond_robots_to_nl_hosts"],
                        logged_beyond_robots_attributed=sum(ra["requests_beyond_robots_to_nl_hosts_by_deviation"].values()),
-                       logged_before_robots=ra["requests_to_those_hosts"])
+                       logged_before_robots=ra["requests_before_robots"])
     json.dump(S, open(os.path.join(DATA, "summary.json"), "w"), indent=1, ensure_ascii=False)
     print(json.dumps({k: S[k] for k in ["frame_hosts", "robots_obtained", "fully_read", "robots_only", "full", "all",
                                         "tdmrep", "sensitivity", "comments", "llms_txt", "bands"]}, indent=None)[:6000])

@@ -1,14 +1,14 @@
 site,verdict,category,path,requests
-site-a,verified,page,(site page),3901
-site-a,spoofed,page,(site page),2409
-site-a,verified,robots.txt,(site page),859
-site-a,verified,home,(site page),800
-site-a,verified,sitemap,(site page),643
-site-a,indeterminate,page,(site page),418
-site-a,unverifiable,page,(site page),350
-site-a,spoofed,asset,(site page),177
-site-a,verified,asset,(site page),149
-site-a,spoofed,home,(site page),81
+site-a,verified,page,(other path),3901
+site-a,spoofed,page,(other path),2404
+site-a,verified,robots.txt,(other path),859
+site-a,verified,home,(other path),800
+site-a,verified,sitemap,(other path),643
+site-a,indeterminate,page,(other path),418
+site-a,unverifiable,page,(other path),350
+site-a,spoofed,asset,(other path),177
+site-a,verified,asset,(other path),149
+site-a,spoofed,home,(other path),80
 site-a,spoofed,vuln-probe,/api/config,70
 site-a,spoofed,vuln-probe,/env.js,51
 site-a,spoofed,vuln-probe,/settings.json,50
@@ -18,7 +18,7 @@ site-a,spoofed,vuln-probe,/config.json,47
 site-a,spoofed,vuln-probe,/openapi.json,46
 site-a,spoofed,vuln-probe,/secrets.json,46
 site-a,spoofed,vuln-probe,/api/env,44
-site-a,unverifiable,asset,(site page),44
+site-a,unverifiable,asset,(other path),44
 site-a,spoofed,vuln-probe,/app/.env,43
 site-a,spoofed,vuln-probe,/graphql,41
 site-a,spoofed,vuln-probe,/v1/graphql,41
@@ -43,7 +43,7 @@ site-a,spoofed,vuln-probe,/public/.env,30
 site-a,spoofed,vuln-probe,/app-config.json,30
 site-a,spoofed,vuln-probe,/actuator/configprops,29
 site-a,spoofed,vuln-probe,/api/openapi.json,29
-site-a,indeterminate,home,(site page),29
+site-a,indeterminate,home,(other path),29
 site-a,spoofed,vuln-probe,/.well-known/jwks.json,28
 site-a,spoofed,vuln-probe,/@fs/proc/self/environ,28
 site-a,spoofed,vuln-probe,/@fs/src/.env,28
@@ -84,14 +84,14 @@ site-a,spoofed,vuln-probe,/@fs/..%252f..%252f..%252f..%252f..%252froot/.env,16
 site-a,spoofed,vuln-probe,/server/.env,16
 site-a,spoofed,vuln-probe,/@fs/root/.aws/credentials,16
 site-a,spoofed,vuln-probe,/media../.env,16
-site-a,indeterminate,asset,(site page),16
+site-a,indeterminate,asset,(other path),16
 site-a,spoofed,vuln-probe,/proc/self/cmdline,16
 site-a,spoofed,vuln-probe,/wp/.env,15
 site-a,spoofed,vuln-probe,/@fs/root/.env,15
 site-a,spoofed,vuln-probe,/@fs/home/ubuntu/.aws/credentials,15
 site-a,spoofed,vuln-probe,/@fs/app/.env.local,15
 site-a,spoofed,vuln-probe,/configuration.js,15
-site-a,unverifiable,robots.txt,(site page),15
+site-a,unverifiable,robots.txt,(other path),15
 site-a,spoofed,vuln-probe,/uploads../.env,15
 site-a,spoofed,vuln-probe,/img../.env,15
 site-a,spoofed,vuln-probe,/actuator/heapdump,14
@@ -99,9 +99,9 @@ site-a,spoofed,vuln-probe,/telescope/requests,14
 site-a,spoofed,vuln-probe,/v1/.env,14
 site-a,spoofed,vuln-probe,/.docker/.env,14
 site-a,spoofed,vuln-probe,/admin/_payload.json,14
-site-a,spoofed,robots.txt,(site page),13
+site-a,spoofed,robots.txt,(other path),13
 site-a,spoofed,vuln-probe,/instance/config.py,13
-site-a,spoofed,sitemap,(site page),13
+site-a,spoofed,sitemap,(other path),13
 site-a,spoofed,vuln-probe,/keys/service-account.json,13
 site-a,spoofed,vuln-probe,/css../.env,13
 site-a,spoofed,vuln-probe,/api/.env.bak,13
@@ -171,7 +171,7 @@ site-a,spoofed,vuln-probe,/app_dev.php/_profiler,7
 site-a,spoofed,vuln-probe,/@fs/..%252f..%252f..%252f..%252f..%252fproc/self/environ,7
 site-a,spoofed,vuln-probe,/images../.env,7
 site-a,spoofed,vuln-probe,/site/.env,7
-site-a,verified,feed,(site page),6
+site-a,verified,feed,(other path),6
 site-a,indeterminate,vuln-probe,/secrets.json,6
 site-a,indeterminate,vuln-probe,/api/env,6
 site-a,unverifiable,vuln-probe,/api/config,6
@@ -298,7 +298,7 @@ site-a,spoofed,vuln-probe,/home/node/.aws/credentials,4
 site-a,spoofed,vuln-probe,/cgi-bin/test,4
 site-a,indeterminate,vuln-probe,/production/.env,4
 site-a,indeterminate,vuln-probe,/config.json,4
-site-a,unverifiable,home,(site page),4
+site-a,unverifiable,home,(other path),4
 site-a,spoofed,vuln-probe,/.well-known/webmcp,4
 site-a,spoofed,vuln-probe,/.well-known/webmcp.json,4
 site-a,spoofed,vuln-probe,/.well-known/mcp.json,4
@@ -323,7 +323,7 @@ site-a,unverifiable,vuln-probe,/graphql,3
 site-a,spoofed,vuln-probe,/admin/credentials.json,3
 site-a,unverifiable,vuln-probe,/admin/.env,3
 site-a,indeterminate,vuln-probe,/app-config.json,3
-site-a,unverifiable,sitemap,(site page),3
+site-a,unverifiable,sitemap,(other path),3
 site-a,indeterminate,vuln-probe,/firebase-config.json,3
 site-a,indeterminate,vuln-probe,/@fs/..%252f..%252f..%252f..%252f..%252fproc/self/environ,3
 site-a,indeterminate,vuln-probe,/.gcloud/credentials.json,3
